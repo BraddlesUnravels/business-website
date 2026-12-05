@@ -1,4 +1,5 @@
 import type { DocumentHeadValue } from "@builder.io/qwik-city";
+import { siteConfig } from "~/config/site";
 
 type SeoInput = {
   title: string;
@@ -7,7 +8,7 @@ type SeoInput = {
   type?: "website" | "article";
 };
 
-const siteName = "Bradley Laskey — Full Stack Developer";
+const siteName = `${siteConfig.name} — ${siteConfig.professionalTitle}`;
 const configuredSiteUrl = import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
 
 export const createSeoHead = ({

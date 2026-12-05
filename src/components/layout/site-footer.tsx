@@ -1,11 +1,9 @@
 import { component$ } from "@builder.io/qwik";
 import { ContentContainer } from "../ui/container";
-import { siteConfig } from "~/config/site";
+import { contactLinks, siteConfig } from "~/config/site";
 import { LuGithub, LuLinkedin, LuMail } from "@qwikest/icons/lucide";
 import { Typography } from "../ui/typography";
 import { version } from "../../../package.json";
-
-const year = new Date().getFullYear();
 
 const socialLinks = [
   {
@@ -20,7 +18,7 @@ const socialLinks = [
   },
   {
     icon: LuMail,
-    href: `mailto:${siteConfig.email}`,
+    href: contactLinks.email,
     label: "Email",
   },
 ];
@@ -29,20 +27,24 @@ export default component$(() => {
   return (
     <footer class="border-t border-zinc-800">
       <ContentContainer>
-        <div class="flex items-center py-5 lg:grid lg:grid-cols-2 lg:items-end lg:gap-8">
-          <div id="site-footer-author" class="hidden flex-col gap-1 lg:flex">
+        <div class="flex flex-col gap-4 py-5 lg:grid lg:grid-cols-2 lg:items-end lg:gap-8">
+          <div id="site-footer-author" class="flex flex-col gap-1">
             <Typography variant="small" tone="default" class="text-zinc-100">
-              Bradley Laskey
+              {siteConfig.name}
             </Typography>
             <Typography variant="small" tone="default" class="text-zinc-100">
-              Full Stack Developer
+              {siteConfig.professionalTitle}
+              {" · "}
+              <span id="site-footer-abn" class="text-zinc-400">
+                ABN {siteConfig.abn}
+              </span>
             </Typography>
           </div>
           <div
             id="site-footer-social-links"
-            class="flex w-full min-w-0 flex-row items-center justify-between lg:flex-col lg:items-stretch"
+            class="flex w-full min-w-0 flex-col gap-1 lg:items-end"
           >
-            <div class="flex min-w-0 flex-1 flex-nowrap justify-between gap-3 overflow-x-auto text-xs sm:justify-start sm:gap-5 sm:text-sm lg:mt-0.5 lg:justify-end">
+            <div class="flex min-w-0 flex-wrap gap-3 text-xs sm:gap-5 sm:text-sm lg:justify-end">
               {socialLinks.map((link) => (
                 <div key={link.label} class="shrink-0">
                   <a
@@ -56,17 +58,10 @@ export default component$(() => {
                 </div>
               ))}
             </div>
-            <div id="site-footer-version" class="hidden justify-end sm:flex">
-              <Typography
-                variant="small"
-                tone="muted"
-                class="mt-0.5 text-zinc-100"
-              >
-                {year} ·{" "}
-                <span class="hidden md:inline lg:hidden">Bradley Laskey</span> v
-                {version}
-              </Typography>
-            </div>
+            <Typography id="site-footer-legal" variant="small" tone="muted">
+              &copy; {new Date().getFullYear()} {siteConfig.name} &mdash; v
+              {version}
+            </Typography>
           </div>
         </div>
       </ContentContainer>

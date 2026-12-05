@@ -152,16 +152,21 @@ existing detail route; check mobile menu, reduced motion and reflow.
 
 ### Section and interaction map
 
-| Section                   | Anchor                                 | Primary interaction                                                                                   |
-| ------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| H01 Hero                  | Existing intro anchor where compatible | Discuss your project → `/#contact`; View my work → `/#selected-projects`                              |
-| H02 Services              | `services`                             | Nine readable entries, no inert service buttons                                                       |
-| H03 Consultation          | `consultation`                         | Arrange a free consultation → `/#contact`                                                             |
-| H04 Concept to Production | `process`                              | Let's discuss your idea → `/#contact`                                                                 |
-| H05 Selected projects     | `selected-projects`                    | Existing cards and routes                                                                             |
-| H06 Why work with me      | `why-work-with-me`                     | Fifteen readable reasons                                                                              |
-| H07 Technical credibility | `technical-credibility`                | Existing technology carousel, consultation link, demo case study and verified public repository links |
-| H08 Contact               | `contact`                              | Confirmed `tel:` and `mailto:` links                                                                  |
+Owner revision, 6 December 2026: remove the proposed H07 "Discuss your
+technology requirements" button. Keep the consultation context and the other
+homepage contact actions. Place the carousel pause control above the carousel,
+aligned to the end and styled in emerald.
+
+| Section                   | Anchor                                 | Primary interaction                                                                                      |
+| ------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| H01 Hero                  | Existing intro anchor where compatible | Discuss your project → `/#contact`; View my work → `/#selected-projects`                                 |
+| H02 Services              | `services`                             | Nine readable entries, no inert service buttons                                                          |
+| H03 Consultation          | `consultation`                         | Arrange a free consultation → `/#contact`                                                                |
+| H04 Concept to Production | `process`                              | Let's discuss your idea → `/#contact`                                                                    |
+| H05 Selected projects     | `selected-projects`                    | Existing cards and routes                                                                                |
+| H06 Why work with me      | `why-work-with-me`                     | Fifteen readable reasons                                                                                 |
+| H07 Technical credibility | `technical-credibility`                | Existing technology carousel, consultation context, demo case study and verified public repository links |
+| H08 Contact               | `contact`                              | Confirmed `tel:` and `mailto:` links                                                                     |
 
 ### Non-functional requirements and constraints
 
@@ -186,15 +191,15 @@ existing detail route; check mobile menu, reduced motion and reflow.
 
 ## Success criteria
 
-| ID     | Observable acceptance evidence                                                                                                                                                                                                                                                                                       |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SC-001 | All eight sections appear in order; exact approved wording, 3 hero proof points, 9 service entries, 6 stages, 15 reasons and 4 credibility areas; no internal notes or placeholders.                                                                                                                                 |
-| SC-002 | All listed CTAs and shared navigation reach their intended destination; verified telephone and email links are usable.                                                                                                                                                                                               |
-| SC-003 | Selected-project baseline comparison shows unchanged flags/order/cards/media/routes; existing carousel is rendered once in H07, retains verified entries and identifies experience rather than a capability restriction; consultation link works; demo gate regression check passes; public evidence links verified. |
-| SC-004 | Browser evidence at 375/390, 768, 1440 and 200% zoom shows readable reflow, keyboard operation, visible focus and no unintended overflow; carousel remains readable and accessible with reduced motion and no animation-dependent essential content.                                                                 |
-| SC-005 | Homepage business website title and description verified; canonical behaviour remains safe; shared recruitment remnants and unresolved site-wide issues reported.                                                                                                                                                    |
-| SC-006 | Applicable formatting, lint, strict type check, build, unit and browser checks pass; any baseline failures or NOT RUN checks explicitly recorded and unresolved required checks prevent unqualified acceptance.                                                                                                      |
-| SC-007 | Separate review confirms scope, copy fidelity, evidence, links and no unauthorised dependency, project-data, analytics, security or deployment changes. Owner receives local preview and review report.                                                                                                              |
+| ID     | Observable acceptance evidence                                                                                                                                                                                                                                                                                                                                  |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SC-001 | All eight sections appear in order; exact approved wording, 3 hero proof points, 9 service entries, 6 stages, 15 reasons and 4 credibility areas; no internal notes or placeholders.                                                                                                                                                                            |
+| SC-002 | All listed CTAs and shared navigation reach their intended destination; verified telephone and email links are usable.                                                                                                                                                                                                                                          |
+| SC-003 | Selected-project baseline comparison shows unchanged flags/order/cards/media/routes; existing carousel is rendered once in H07, retains verified entries and identifies experience rather than a capability restriction; consultation context remains and the separate contact actions work; demo gate regression check passes; public evidence links verified. |
+| SC-004 | Browser evidence at 375/390, 768, 1440 and 200% zoom shows readable reflow, keyboard operation, visible focus and no unintended overflow; carousel remains readable and accessible with reduced motion and no animation-dependent essential content.                                                                                                            |
+| SC-005 | Homepage business website title and description verified; canonical behaviour remains safe; shared recruitment remnants and unresolved site-wide issues reported.                                                                                                                                                                                               |
+| SC-006 | Applicable formatting, lint, strict type check, build, unit and browser checks pass; any baseline failures or NOT RUN checks explicitly recorded and unresolved required checks prevent unqualified acceptance.                                                                                                                                                 |
+| SC-007 | Separate review confirms scope, copy fidelity, evidence, links and no unauthorised dependency, project-data, analytics, security or deployment changes. Owner receives local preview and review report.                                                                                                                                                         |
 
 Business enquiry generation is the intended outcome; no conversion-rate or
 revenue target is claimed or required to accept this local implementation.
