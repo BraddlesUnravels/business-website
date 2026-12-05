@@ -21,7 +21,7 @@ Governing document: [constitution.md](../../.specify/memory/constitution.md). Se
 | Case studies                 | AutoDash pilot first; owner selects final featured work after individual editorial review.                                                                                                                                                                                                  |
 | Editorial                    | Natural Australian English; first-person singular; commercial and editorial principles guide selection, not compulsory headings or coverage.                                                                                                                                                |
 | Technology                   | Qwik/Qwik City, TypeScript, Tailwind CSS, Bun; existing Docker, GitHub Actions and Azure/Bicep approach where applicable.                                                                                                                                                                   |
-| Methodology                  | SDD adopted in principle; detailed Spec Kit governance and constitution pending ratification.                                                                                                                                                                                               |
+| Methodology                  | Constitution owner-ratified 5 December 2026; Spec Kit v1.4.8 Copilot integration verified. Detailed standards and other project refinements retain their separate review status.                                                                                                            |
 
 Source: owner decisions recorded in `business-website-review-handoff(1).md`
 (historical handoff), the [homepage content](../../specs/001-business-homepage/references/business-homepage-content.md)
@@ -31,7 +31,9 @@ The HTML wireframes are illustrative proposals.
 
 ## Architectural constraints
 
-The following wording is carried forward from the proposed constitution to express the approved stack and proposed architectural guardrails. The stack itself is already agreed; detailed guardrails remain subject to ratification.
+The following wording reflects the ratified constitution and approved stack;
+it does not authorise speculative architecture or changes beyond an approved
+feature.
 
 - Preserve the established Qwik/Qwik City, TypeScript, Tailwind CSS and Bun
   application stack and existing Docker, GitHub Actions and Azure/Bicep
@@ -76,8 +78,8 @@ approved decisions. Neither authorises implementation independently.
 | Content ownership          | Resolve catalog/module overrides and public Markdown duplication through a later implementation decision; do not silently remove inherited content.                                 |
 | Information architecture   | Agree site-wide relationship among services, projects, demonstrations, approach and contact; not a commitment to new routes.                                                        |
 | Design                     | Reuse existing visual language; establish responsive and information hierarchy rules; wireframes remain proposals.                                                                  |
-| Agent governance           | Ratify scope, review proportionality, delegation and escalation.                                                                                                                    |
-| Spec Kit                   | Confirm installed integration and templates before adopting exact commands or paths.                                                                                                |
+| Agent governance           | Review detailed standards for consistency with the ratified scope, proportionality, delegation and escalation principles.                                                           |
+| Spec Kit                   | v1.4.8 Copilot integration and templates verified; review future upgrades before adopting changed commands or paths.                                                                |
 | Deployment isolation       | Previously inspected inherited release configuration pointed at `qwik-website`; verify actual current targets/permissions before authorising release. No misdeployment established. |
 | SEO/runtime                | Previously identified canonical, sitemap, robots and origin-allowlist concerns; verify actual behaviour in release-readiness work.                                                  |
 | Recruitment remnants       | Audit shared navigation, metadata, footer and public content when site-wide conversion is authorised.                                                                               |
@@ -86,36 +88,32 @@ approved decisions. Neither authorises implementation independently.
 No changes to approved copy, featured selection, application, repository
 instructions, infrastructure or deployment are made by this register.
 
-## Proposed constitutional decisions for owner review
+## Constitution ratification record
 
-1. Expand the six original principles to eight to distinguish readability,
-   contracts/ownership, UX, agent/security responsibilities and verification.
-2. Keep detailed development conventions in the seven standards; use the
-   constitution to establish governing expectations and resolve conflicts.
-3. Maintain the adopted stack as a project constraint; exact versions and
-   commands live in repository configuration.
-4. Apply full specification/plan/tasks/analysis to material implementation,
-   not every editorial draft or routine correction.
-5. Allow agents to choose reversible technical details and undertake delegated
-   branch operations; retain explicit authority boundaries for owner-controlled
-   integration, publication, deployment, infrastructure and destructive work.
-   This relaxes the earlier proposal's absolute separate-authorisation rule
-   for every push; no push is currently authorised.
-6. Require separate review for material implementation; do not prescribe a
-   multi-agent reviewer loop or particular review mechanism without a later
-   workflow decision.
-7. Retain version 1.0.0 as an unratified initial proposal. Record actual
-   ratification and amend only through owner approval thereafter.
+The owner ratified the revised constitution on 5 December 2026 as its initial
+version 1.0.0. The adopted governance distinguishes eight enduring principles
+from detailed development standards, applies full SDD artifacts to material
+implementation, permits reversible in-scope technical decisions, and retains
+explicit authority boundaries for owner-controlled integration, publication,
+release, infrastructure and destructive work. Material implementation
+requires a separate review pass. The constitution does not independently
+authorise a feature or a push.
 
 ## Next high-level specifications (proposals, not authorised work)
 
-After constitution review, define the minimum necessary project-level
-decisions for information architecture, site-wide design and UX, content
-ownership, and development workflow/agent integration. Reuse the existing
-homepage visual specification rather than regenerate it from scratch.
-Release-readiness decisions and case-study implementation remain separate
-workstreams. Do not begin implementation without explicit authorisation.
+If separately authorised, define only the project-level decisions needed for
+information architecture, site-wide design and UX, content ownership, and
+development workflow/agent integration. Reuse the existing homepage visual
+specification rather than regenerate it from scratch. Release-readiness
+decisions and case-study implementation remain separate workstreams.
 
 ## Adoption and implementation boundary
 
-These four documents form a proposed planning baseline. The seven individual development standards are unchanged. The existing homepage copy, visual specification and wireframes remain separate feature-level source artifacts. No repository layout, branch operation, feature implementation, publication or deployment is authorised by this package.
+These four documents record the planning baseline; the constitution is
+ratified and the other document statuses remain as stated above. The seven
+individual development standards are unchanged. The existing homepage copy,
+visual specification and wireframes remain separate feature-level source
+artifacts. This register does not itself grant feature approval: the owner has
+separately approved local implementation of `001-business-homepage`, as
+recorded in its plan. That approval does not authorise a push, merge,
+publication, release, deployment or work outside the feature scope.

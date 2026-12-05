@@ -18,7 +18,7 @@ subject to release isolation checks.
 
 ## Run it locally
 
-Install Bun 1.3.12, the version pinned in [package.json](package.json), then run
+Install Bun 1.4.5, the version pinned in [package.json](package.json), then run
 these commands from the repo root.
 
 ```sh
@@ -41,9 +41,9 @@ current implementation and environment before changing it.
 | [Homepage feature](specs/001-business-homepage/spec.md)                                   | Requirements; linked plan, tasks and original references.      |
 | [Agent instructions](AGENTS.md)                                                           | Repository instruction entry point.                            |
 
-The homepage package is prepared for review and local implementation once
-approved. It does not mean the homepage has been implemented or released.
-Follow the feature documents and the authority recorded in the constitution.
+The homepage package is approved for local implementation. It does not mean
+the homepage has been implemented or released. Follow the feature documents
+and the authority recorded in the constitution and plan.
 
 ## Working on the site
 

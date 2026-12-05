@@ -1,9 +1,14 @@
 # Implementation Plan: Business website homepage
 
 **Feature:** `001-business-homepage` | **Date:** 5 December 2026  
-**Status:** Proposed implementation plan; ready for local execution once approved  
+**Status:** Owner-approved 5 December 2026 for local implementation only  
 **Inputs:** [Specification](spec.md), [approved copy](references/business-homepage-content.md), [visual specification](references/business-project-visual-spec.md), [wireframes](references/business-homepage-wireframes.html)  
 **Execution:** [Tasks](tasks.md) · [Verification](quickstart.md)
+
+**Approval scope:** Implement `001-business-homepage` locally against this
+specification, plan and task list. This does not authorise a push, merge,
+publication, release, infrastructure, DNS, permission changes or work outside
+the feature scope.
 
 ## Summary
 
@@ -18,8 +23,8 @@ the approved source. Do not change historical project claims or release targets.
 | Item        | Decision / inspected baseline                                                                                   |
 | ----------- | --------------------------------------------------------------------------------------------------------------- |
 | Repository  | `BraddlesUnravels/business-website`; inspect local branch, origin and current HEAD before editing.              |
-| Framework   | Qwik/Qwik City 1.20.0, TypeScript, Tailwind v4 (observed remote manifest; local version authoritative).         |
-| Toolchain   | Bun 1.3.12 as pinned in `package.json`; frozen lockfile install.                                                |
+| Framework   | Qwik/Qwik City 1.20.4, TypeScript, Tailwind v4 (as pinned in the local manifest).                               |
+| Toolchain   | Bun 1.4.5 as pinned in `package.json`; frozen lockfile install.                                                 |
 | Storage     | Existing checked-in typed content; no new persistence, service or API.                                          |
 | Tests       | Vitest under `test/`; Playwright under `playwright/` against production build.                                  |
 | Rendering   | Existing SSR and resumability; static content requires no new client state.                                     |
@@ -43,26 +48,25 @@ review unless the owner authorizes regeneration.
 ## Constitution Check
 
 Read the [constitution](../../.specify/memory/constitution.md) and applicable
-[standards](../../docs/governance/development-standards.md). All gates below
-are design-level checks, not proof of an implemented feature. Ratification and
-owner approval are pending; confirm before execution. Re-evaluate after the
-actual local inspection and in the final review.
+[standards](../../docs/governance/development-standards.md). The constitution
+was ratified and this plan approved for local implementation on 5 December 2026. All gates below are design-level checks, not proof of an implemented
+feature. Re-evaluate after actual local inspection and in the final review.
 
-| Principle                  | Design-level disposition / required evidence                                                                                            |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| I Commercial purpose       | Satisfied in design by FR-001–005, 007, 009–011; verify direct enquiry paths.                                                           |
-| II Evidence                | FR-006, 008, 012 preserve source, qualify evidence and prohibit invented claims; verify all copy and evidence links.                    |
-| III SDD                    | Spec, plan, tasks and acceptance checks provided; resolve scope conflicts and confirm approvals/installed integration before execution. |
-| IV Readability             | Use visible page composition and responsibility-based extraction; inspect diff, avoid new abstractions and dependencies.                |
-| V Contracts and ownership  | Typed content, shared contact values and existing catalog ownership; verify no duplicated runtime sources, no unnecessary state.        |
-| VI UX                      | Native links, responsive/reflow checks and existing design; obtain browser and keyboard evidence.                                       |
-| VII Security and isolation | Confirm local repo, preserve gate, no production operations. Inherited release target is a separate blocker to deployment.              |
-| VIII Verification          | Explicit test tasks, integrated checks, separate review and actual outcomes required.                                                   |
+| Principle                  | Design-level disposition / required evidence                                                                                     |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| I Commercial purpose       | Satisfied in design by FR-001–005, 007, 009–011; verify direct enquiry paths.                                                    |
+| II Evidence                | FR-006, 008, 012 preserve source, qualify evidence and prohibit invented claims; verify all copy and evidence links.             |
+| III SDD                    | Spec, plan, tasks and acceptance checks provided; resolve newly discovered conflicts before affected implementation.             |
+| IV Readability             | Use visible page composition and responsibility-based extraction; inspect diff, avoid new abstractions and dependencies.         |
+| V Contracts and ownership  | Typed content, shared contact values and existing catalog ownership; verify no duplicated runtime sources, no unnecessary state. |
+| VI UX                      | Native links, responsive/reflow checks and existing design; obtain browser and keyboard evidence.                                |
+| VII Security and isolation | Confirm local repo, preserve gate, no production operations. Inherited release target is a separate blocker to deployment.       |
+| VIII Verification          | Explicit test tasks, integrated checks, separate review and actual outcomes required.                                            |
 
-No constitutional exception proposed. Unresolved contact and governance
-conditions must be reported; the affected acceptance criteria cannot be marked
-as passed without evidence. Unrelated release readiness does not block local
-preview work after approval.
+No constitutional exception proposed. Public contact confirmation and
+provisional H07 review remain open; affected acceptance criteria cannot be
+marked as passed without evidence. Unrelated release readiness does not block
+the approved local implementation.
 
 ## Design and file responsibilities
 

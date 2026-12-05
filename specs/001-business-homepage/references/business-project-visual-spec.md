@@ -489,7 +489,7 @@ flowchart TD
   L --> M[STOP: no push or deployment]
 ```
 
-Preflight: verify origin, branch, current SHA and working-tree state. Read `AGENTS.md`, `.github/copilot-instructions.md`, `.github/skills/portfolio-content/SKILL.md`, applicable standards under `docs/governance/standards/`, and current source/configuration. Confirm Bun pin (historical `bun@1.3.12`), actual scripts, existing components, routes, contacts, assets, demo gate and baseline failures. Preserve unrelated work; no reset to historical commit. Verify deployment actions cannot target the original site before enabling anything; no infrastructure changes authorised.
+Preflight: verify origin, branch, current SHA and working-tree state. Read `AGENTS.md`, `.github/copilot-instructions.md`, `.github/skills/portfolio-content/SKILL.md`, applicable standards under `docs/governance/standards/`, and current source/configuration. Confirm Bun pin (`bun@1.4.5`), actual scripts, existing components, routes, contacts, assets, demo gate and baseline failures. Preserve unrelated work; no reset to historical commit. Verify deployment actions cannot target the original site before enabling anything; no infrastructure changes authorised.
 
 | Test gate  | Acceptance evidence                                                                                                                            |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |

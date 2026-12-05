@@ -2,7 +2,7 @@
 
 This is the independent software engineering business website, adapted from a
 server-rendered Qwik City portfolio. Use the pinned Bun toolchain
-(`bun@1.3.12`); confirm the current pin in `package.json`. Do not substitute npm
+(`bun@1.4.5`); confirm the current pin in `package.json`. Do not substitute npm
 commands. The original employment website and repository are out of scope.
 Use `business-website` as the project identity; the current independent
 service offering does not define the permanent business model. Do not expand

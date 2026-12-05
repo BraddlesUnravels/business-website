@@ -1,6 +1,6 @@
 # business-website — Development standards
 
-**Status:** Proposed integration of owner-supplied standards, 5 December 2026. Pending ratification and repository integration.
+**Status:** Proposed development standards, 5 December 2026. The constitution is ratified; these detailed standards remain subject to separate owner review.
 
 Governing document: [constitution.md](../../.specify/memory/constitution.md), particularly Principles III–VIII. The individual standards are preserved verbatim in the accompanying `standards/` directory. This document is their index and project workflow companion, not a replacement for them.
 
@@ -137,4 +137,8 @@ or approval needed, if any.
 
 ## Repository integration
 
-Use existing repository instructions and verified scripts rather than inventing paths or commands. Exact Spec Kit integration is pending verification. Commercial and editorial guidance owns the editorial workflow; this document governs engineering integration and verification. See [project-level decisions](project-level-decisions.md) for unresolved adoption decisions.
+Use existing repository instructions and verified scripts rather than inventing paths or commands. The Spec Kit v1.4.8 Copilot integration and checkout-local feature selector are
+verified. Commercial and editorial guidance owns the editorial workflow; this
+document describes proposed engineering integration and verification. See
+[project-level decisions](project-level-decisions.md) for unresolved adoption
+decisions.

@@ -1,8 +1,8 @@
 # business-website Constitution
 
-**Version:** 1.0.0 — revised proposal (not ratified)  
+**Version:** 1.0.0 — ratified  
 **Prepared:** 5 December 2026  
-**Ratification:** Pending owner approval
+**Ratification:** Owner-ratified 5 December 2026
 
 This constitution governs the development and operation of the independent
 software engineering business website. It establishes durable project
@@ -261,7 +261,8 @@ must be resolved through a compliant solution or an explicit owner-ratified
 amendment before acceptance. Unaffected work need not be blocked by an
 unrelated unresolved matter.
 
-This draft is a revision of an unratified initial 1.0.0 proposal, not an
-amendment to a ratified constitution. Record the actual ratification date and
-verify repository instructions, Spec Kit templates and standards integration
-before treating it as binding.
+The owner ratified this revised initial constitution on 5 December 2026 as
+version 1.0.0. This is its first ratification, not an amendment to a
+previously ratified constitution. Ratification establishes binding principles
+but does not itself grant feature, publication or release authority; see
+explicitly scoped approvals in the relevant feature artifacts.

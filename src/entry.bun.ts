@@ -114,6 +114,14 @@ Bun.serve({
 
       if (!canServePrecompressed) return staticResponse;
 
+      if (staticResponse.status === 200) {
+        const identityFile = Bun.file(
+          new URL(`../dist${pathname}`, import.meta.url),
+        );
+        // Bun infers this for GET file streams, but not after HEAD drops the body.
+        staticResponse.headers.set("Content-Length", String(identityFile.size));
+      }
+
       const gzipFile = Bun.file(
         new URL(`./gzip${pathname}.gz`, import.meta.url),
       );

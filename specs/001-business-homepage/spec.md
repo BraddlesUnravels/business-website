@@ -2,7 +2,7 @@
 
 **Feature:** `001-business-homepage`  
 **Created:** 5 December 2026  
-**Status:** Ready for owner review and local implementation authorisation  
+**Status:** Owner-approved 5 December 2026 for local implementation  
 **Target:** `business-website`, route `/`  
 **Related:** [Plan](plan.md) · [Tasks](tasks.md) · [Verification](quickstart.md)
 
@@ -21,10 +21,12 @@ Read the [constitution](../../.specify/memory/constitution.md),
 [project decisions](../../docs/governance/project-level-decisions.md),
 [commercial guidance](../../docs/governance/commercial-and-editorial-guidance.md)
 and [development standards](../../docs/governance/development-standards.md).
-The governing constitution is still a proposal until the owner ratifies it.
-This spec preserves earlier approved decisions; new implementation proposals
-are not retroactive approvals. Local implementation starts only after the
-owner approves this package and confirms applicable governance.
+The governing constitution was ratified by the owner on 5 December 2026. This
+spec preserves earlier approved decisions; new implementation proposals are
+not retroactive approvals. The owner approved this package for local
+implementation on 5 December 2026, within the scope recorded in the linked
+plan. This approval does not authorise publication, push, merge, release,
+infrastructure, DNS, permission changes or out-of-scope work.
 
 ### Source of truth
 
@@ -208,16 +210,16 @@ readiness remain separate work. Do not remove original routes or source data.
 
 ## Dependencies and open decisions
 
-- Owner approval of this feature package and ratification or confirmation of
-  governing instructions are entry gates, not represented as completed.
+- Owner approval of this feature package and constitutional ratification are
+  recorded. No release or out-of-scope authority is implied.
 - Confirm public phone/email before accepting FR-009; repository email was
   observed but telephone was not in inspected configuration. No assumed mailbox.
 - Technical credibility wording and final layout remain provisional until
   preview review. Initial selected-project display is intentionally retained.
-- Confirm local Spec Kit installation and active feature path; no scaffold was
-  found on inspected remote main. Do not overwrite a locally installed setup.
+- Local Spec Kit v1.4.8 Copilot integration and active feature selection are
+  verified; preserve the installed setup and existing feature artifacts.
 - Navigation proposal: Services, Selected Work and Contact as primary links;
   retain useful About/GitHub access and project routes. Hide employment-only
   résumé/SEEK links from the shared visible homepage-facing navigation/footer
-  if present, without deleting assets/routes. This limited alignment is a
-  proposed implementation decision included for owner approval of the package.
+  if present, without deleting assets/routes. This limited alignment is
+  included in the owner's approval for local implementation of this package.

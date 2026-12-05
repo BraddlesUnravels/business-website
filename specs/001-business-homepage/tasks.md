@@ -3,7 +3,7 @@
 **Feature:** `001-business-homepage`  
 **Inputs:** [Spec](spec.md), [Plan](plan.md), [Quickstart](quickstart.md),
 [Requirements checklist](checklists/requirements.md)  
-**Status:** Not started. Execute after owner approval and governance confirmation.
+**Status:** Not started. Owner-approved for local implementation; complete preflight before editing.
 
 Tasks are ordered by dependency. IDs remain stable. `[USn]` maps to user stories
 in the specification. The plan's proposed new paths may be adapted after local

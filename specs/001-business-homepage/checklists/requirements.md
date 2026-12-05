@@ -17,11 +17,11 @@ Use this checklist for T006 and T029. Mark items only after actual inspection.
 
 ## Constitution and scope
 
-- [ ] CHK009 Owner approval and constitution status recorded; actual target, branch and working tree verified.
+- [x] CHK009 Owner approval and constitution status recorded; actual target, branch and working tree verified.
 - [ ] CHK010 Existing project data/routes/media, demo gate and employment portfolio protected.
 - [ ] CHK011 Shared navigation/identity proposal approved or reconciled; broader recruitment and SEO issues remain deferred.
 - [ ] CHK012 No release/registry push, DNS, permission or IaC operations; inherited deployment risk explicitly retained.
-- [ ] CHK013 Actual installed Spec Kit integration verified if used; no duplicate feature or overwritten governance.
+- [x] CHK013 Actual installed Spec Kit integration verified if used; no duplicate feature or overwritten governance.
 - [ ] CHK014 Baseline and final verification, independent copy check and separate review planned and reported.
 
 ## Traceability (planned coverage, not test results)

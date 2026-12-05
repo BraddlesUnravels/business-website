@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Build stage
-FROM oven/bun:1.3.12-slim AS build
+FROM oven/bun:1.4.5-slim AS build
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ ARG PUBLIC_GA_MEASUREMENT_ID
 RUN bun run build.docker
 
 # Production stage
-FROM oven/bun:1.3.12-slim AS production
+FROM oven/bun:1.4.5-slim AS production
 
 WORKDIR /app
 
