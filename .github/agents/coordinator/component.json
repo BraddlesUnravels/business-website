@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "agent/coordinator",
+  "description": "Delegate an approved implementation plan to the relevant specialists, manage dependencies and independent review, and verify the integrated revision for developer handoff.",
+  "requires": ["standard/review-iteration", "standard/review-and-handoff"]
+}

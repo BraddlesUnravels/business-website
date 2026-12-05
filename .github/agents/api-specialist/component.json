@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "agent/api-specialist",
+  "description": "Use for HTTP endpoints, RPC procedures, validation, authorisation, error translation and compatibility changes affecting API consumers.",
+  "requires": [
+    "standard/agent-operation",
+    "standard/api-contracts",
+    "standard/application-security",
+    "standard/async-and-reliability",
+    "standard/optional-values",
+    "standard/readability",
+    "standard/review-iteration",
+    "standard/testing"
+  ]
+}

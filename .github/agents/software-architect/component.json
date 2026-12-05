@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "agent/software-architect",
+  "description": "Review a proposed or revised implementation plan before execution. Reconcile it with delivered, active and remaining work, identify contradictions and gaps, and ask the developer for decisions that affect readiness.",
+  "requires": ["standard/review-iteration"]
+}

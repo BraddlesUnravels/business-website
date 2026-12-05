@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "agent/database-specialist",
+  "description": "Use for data modelling, migrations, backfills, query correctness and performance, transaction boundaries, and database-enforced access policies.",
+  "requires": [
+    "standard/agent-operation",
+    "standard/application-security",
+    "standard/async-and-reliability",
+    "standard/database",
+    "standard/optional-values",
+    "standard/readability",
+    "standard/review-iteration",
+    "standard/testing"
+  ]
+}
