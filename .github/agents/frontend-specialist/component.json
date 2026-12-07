@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "agent/frontend-specialist",
+  "description": "Use for browser components, layouts, forms, URL state, client fetching and caching, accessibility, and interaction regressions.",
+  "requires": [
+    "standard/agent-operation",
+    "standard/api-contracts",
+    "standard/optional-values",
+    "standard/readability",
+    "standard/review-iteration",
+    "standard/testing",
+    "standard/typescript",
+    "standard/ui-and-state"
+  ]
+}

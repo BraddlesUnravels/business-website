@@ -123,6 +123,10 @@ test("production server should negotiate compression for the homepage and its bu
       assert.ok(path, `Expected ${name} in production HTML`);
       const { identity, gzip } = await checkVariants(path);
       assert.match(gzip.headers["cache-control"] ?? "", /\bimmutable\b/);
+      assert.equal(
+        identity.headers["content-length"],
+        String(identity.body.length),
+      );
       assert.equal(gzip.headers["content-length"], String(gzip.body.length));
       assert.ok(
         gunzipSync(gzip.body).equals(identity.body),

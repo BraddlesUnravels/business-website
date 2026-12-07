@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "agent/repository-scaffolder",
+  "description": "Create or extend a repository foundation from an approved brief, verify the documented setup from a clean checkout, and resolve independent review findings.",
+  "requires": ["standard/review-iteration"]
+}

@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "agent/independent-reviewer",
+  "description": "Independently review an exact candidate, send structured findings to its author, verify each resolution, and escalate persistent issues to the developer.",
+  "requires": ["standard/review-iteration", "standard/review-and-handoff"]
+}

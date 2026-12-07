@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Business website homepage — interface wireframe</title>
+    <style>
+      @container (min-width:751px) {
+        #technical-credibility .grid.services {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      .carousel-track {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 12px 0;
+      }
+      .carousel-track span {
+        background: white;
+        border: 1px solid #aebbc6;
+        border-radius: 4px;
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: #e8ebee;
+        color: #26313b;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      button,
+      a {
+        font: inherit;
+      }
+      a {
+        color: inherit;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #35698e;
+        outline-offset: 3px;
+      }
+      .board {
+        max-width: 1320px;
+        margin: auto;
+        padding: 24px;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      .topbar h1 {
+        font-size: 25px;
+        margin: 0 0 5px;
+      }
+      .topbar p {
+        margin: 0;
+        max-width: 72ch;
+        color: #52616d;
+      }
+      .switch {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .switch button {
+        padding: 9px 14px;
+        border: 1px solid #8b98a3;
+        background: #fff;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .switch button[aria-pressed="true"] {
+        background: #344957;
+        color: #fff;
+        border-color: #344957;
+      }
+      .overview {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+        margin: 0 0 22px;
+      }
+      .overview a {
+        border: 1px solid #b9c4cd;
+        background: #f7f9fa;
+        padding: 8px;
+        text-decoration: none;
+        font-size: 12px;
+      }
+      .overview b {
+        display: block;
+        font-size: 13px;
+      }
+      .preview-shell {
+        overflow: auto;
+        padding: 0 0 15px;
+      }
+      .preview {
+        max-width: 1060px;
+        margin: auto;
+        background: #fff;
+        border: 1px solid #aebbc6;
+        container-type: inline-size;
+        scroll-margin-top: 12px;
+      }
+      .preview.mobile {
+        width: 390px;
+        max-width: 100%;
+      }
+      .preview.tablet {
+        width: 768px;
+        max-width: 100%;
+      }
+      .site-header,
+      .site-footer {
+        padding: 15px 24px;
+        background: #eff2f4;
+        border-bottom: 1px solid #b9c4cd;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .site-header nav {
+        display: flex;
+        gap: 14px;
+        font-size: 13px;
+      }
+      .mobile-nav {
+        display: none;
+      }
+      .site-footer {
+        border-top: 1px solid #b9c4cd;
+        border-bottom: 0;
+        color: #52616d;
+        font-size: 13px;
+      }
+      .page section {
+        padding: 30px 34px;
+        border-bottom: 1px solid #c5cfd7;
+        scroll-margin-top: 12px;
+      }
+      .section-tag {
+        font: 600 11px/1.4 system-ui;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #345d78;
+        margin-bottom: 18px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .section-tag span {
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 400;
+        color: #5b6b77;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        font-weight: 650;
+        color: #52616d;
+        margin-bottom: 10px;
+      }
+      .page h1 {
+        font-size: clamp(28px, 5cqw, 49px);
+        line-height: 1.13;
+        letter-spacing: -0.035em;
+        margin: 0 0 20px;
+      }
+      .page h2 {
+        font-size: clamp(23px, 3.5cqw, 33px);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        margin: 0 0 14px;
+      }
+      .page h3 {
+        font-size: 16px;
+        line-height: 1.3;
+        margin: 0 0 8px;
+      }
+      .page p {
+        max-width: 76ch;
+        margin: 0 0 12px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0;
+      }
+      .button {
+        display: inline-block;
+        padding: 8px 12px;
+        border: 1px solid #7f919e;
+        border-radius: 5px;
+        background: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 3px 4px 3px 0;
+      }
+      .button.primary {
+        background: #344957;
+        color: #fff;
+        border-color: #344957;
+      }
+      .proof {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        border-top: 1px solid #bac6ce;
+        padding-top: 14px;
+        margin-top: 22px;
+      }
+      .proof b {
+        font-size: 19px;
+        display: block;
+      }
+      small {
+        display: block;
+        color: #52616d;
+        font-size: 12px;
+      }
+      .grid {
+        display: grid;
+        gap: 12px;
+        align-items: stretch;
+        margin-top: 18px;
+      }
+      .grid.services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid.reasons,
+      .grid.stages {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .card {
+        padding: 15px;
+        border: 1px solid #becbd3;
+        border-radius: 5px;
+        background: #f9fafb;
+        min-width: 0;
+      }
+      .card p {
+        font-size: 13px;
+        margin: 0 0 8px;
+      }
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      .number {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: #526b7c;
+        font-weight: 650;
+        margin-bottom: 8px;
+      }
+      .callout {
+        padding: 20px;
+        border: 1px solid #8ea5b5;
+        background: #eef3f6;
+        border-radius: 5px;
+      }
+      .stages {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 18px;
+      }
+      .placeholder {
+        padding: 16px;
+        border: 2px dashed #9aaab5;
+        background: #f5f6f7;
+      }
+      .placeholder p {
+        font-size: 13px;
+      }
+      .ghost {
+        display: grid;
+        place-items: center;
+        text-align: center;
+        min-height: 85px;
+        background: #e3e7ea;
+        border: 1px dashed #9aaab5;
+        padding: 8px;
+        font-size: 12px;
+        color: #53636f;
+      }
+      .chips {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .chips span {
+        padding: 4px 7px;
+        border: 1px solid #becbd3;
+        font-size: 11px;
+        background: white;
+        border-radius: 4px;
+      }
+      .annotation {
+        color: #516775;
+        font-size: 12px;
+        border-left: 3px solid #9cb1bf;
+        padding-left: 9px;
+        margin-top: 14px;
+      }
+      .page .card .button {
+        font-size: 12px;
+      }
+      @container (max-width:750px) {
+        .grid.reasons,
+        .grid.stages {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .page section {
+          padding: 24px;
+        }
+      }
+      @container (max-width:520px) {
+        .site-header {
+          padding: 12px 16px;
+        }
+        .site-header nav {
+          display: none;
+        }
+        .mobile-nav {
+          display: block;
+          font-size: 12px;
+        }
+        .page section {
+          padding: 22px 16px;
+        }
+        .grid.services,
+        .grid.reasons,
+        .grid.stages {
+          grid-template-columns: 1fr;
+        }
+        .proof {
+          grid-template-columns: 1fr;
+        }
+        .proof div {
+          border-bottom: 1px solid #dbe1e5;
+          padding: 6px 0;
+        }
+        .actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .button {
+          margin-right: 0;
+        }
+        .card {
+          padding: 13px;
+        }
+        .section-tag {
+          flex-wrap: wrap;
+        }
+        .callout {
+          padding: 15px;
+        }
+      }
+      @media (max-width: 650px) {
+        .board {
+          padding: 12px;
+        }
+        .overview {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .topbar h1 {
+          font-size: 20px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="board">
+      <div class="topbar">
+        <div>
+          <h1>Business website homepage · interface wireframe</h1>
+          <p>
+            Content and layout reference for the implementation agent. Not
+            production code or approved branding. All 9 offerings, 6 stages and
+            15 reasons are represented; selected projects are schematic and
+            technical copy is provisional. Existing technology carousel retained
+            as examples of experience, not a fixed stack. Choose a preview
+            width.
+          </p>
+        </div>
+        <div class="switch" aria-label="Preview width">
+          <button data-mode="desktop" aria-pressed="true">Desktop</button
+          ><button data-mode="tablet" aria-pressed="false">Tablet</button
+          ><button data-mode="mobile" aria-pressed="false">Mobile</button>
+        </div>
+      </div>
+      <nav class="overview" aria-label="Wireframe section index">
+        <a href="#top"><b>H01 · Hero</b>Approved</a
+        ><a href="#services"><b>H02 · Services</b>Approved</a
+        ><a href="#consultation"><b>H03 · Free advice</b>Approved</a
+        ><a href="#process"><b>H04 · Concept to Production</b>Approved</a
+        ><a href="#selected-projects"><b>H05 · Selected work</b>Deferred</a
+        ><a href="#why-work-with-me"><b>H06 · Why work with me?</b>Approved</a
+        ><a href="#technical-credibility"
+          ><b>H07 · Technical credibility</b>Provisional wording</a
+        ><a href="#contact"><b>H08 · Contact</b>Approved</a>
+      </nav>
+      <div class="preview-shell">
+        <div class="preview desktop" id="preview">
+          <header class="site-header">
+            <b>Bradley Laskey</b>
+            <nav aria-label="Proposed navigation">
+              <a href="#services">Services</a
+              ><a href="#selected-projects">Selected Work</a
+              ><a href="#contact">Contact</a>
+            </nav>
+            <span class="mobile-nav">☰ Existing mobile nav</span>
+          </header>
+          <div class="page">
+            <section id="top">
+              <div class="section-tag">
+                H01 <span>Approved copy · proposed layout</span>
+              </div>
+              <div class="eyebrow">
+                BRADLEY LASKEY · INDEPENDENT SOFTWARE ENGINEER
+              </div>
+              <h1>I think in business problems.<br />I build in code.</h1>
+              <p>
+                I help businesses and agencies build, integrate and modernise
+                software, incorporating emerging technologies such as AI and
+                intelligent automation where they deliver practical business
+                value.
+              </p>
+              <p>
+                With over five years of commercial experience, I can take
+                ownership of complete projects, work alongside your existing
+                development team or provide ongoing support for the systems your
+                business relies on.
+              </p>
+              <div class="actions">
+                <a class="button primary" href="#contact"
+                  >Discuss your project</a
+                ><a class="button" href="#selected-projects">View my work</a>
+              </div>
+              <div class="proof">
+                <div><b>5+ years</b><small>Commercial development</small></div>
+                <div><b>End-to-end</b><small>Software delivery</small></div>
+                <div><b>Melbourne</b><small>Australian-based</small></div>
+              </div>
+            </section>
+            <section id="services">
+              <div class="section-tag">
+                H02 <span>8 paid + 1 advice · all copy retained</span>
+              </div>
+              <div class="eyebrow">SERVICES</div>
+              <h2>How I can help</h2>
+              <p>
+                From individual development tasks to complete application
+                delivery, I offer flexible software engineering services
+                tailored to your business and project requirements.
+              </p>
+              <div class="services grid">
+                <article class="card">
+                  <div class="number">01</div>
+                  <h3>Custom Application Development</h3>
+                  <p>
+                    Whether you have an idea for a new application or need
+                    software tailored to your business, I can turn your
+                    requirements into a functional, secure and maintainable
+                    solution. I can work with you at any stage of development,
+                    from exploring an initial idea to building and releasing a
+                    complete application.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">02</div>
+                  <h3>Systems Integration</h3>
+                  <p>
+                    Disconnected systems create unnecessary work, inconsistent
+                    data and missed opportunities. I connect applications,
+                    databases and third-party platforms through custom API
+                    integrations, reducing duplicate data entry, improving
+                    information flow and streamlining business processes.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">03</div>
+                  <h3>AI Integration &amp; Automation</h3>
+                  <p>
+                    I help businesses and agencies identify where AI and
+                    automation can deliver practical value. From integrating AI
+                    services and intelligent assistants into applications to
+                    automating complex workflows, I develop solutions that
+                    extend software capabilities and reduce manual workloads.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">04</div>
+                  <h3>Software Modernisation</h3>
+                  <p>
+                    I work with existing and legacy codebases to resolve
+                    technical debt, improve application performance, strengthen
+                    security and modernise outdated software architecture while
+                    maintaining continuity of business operations.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">05</div>
+                  <h3>Web Development</h3>
+                  <p>
+                    I build modern, responsive websites and web applications
+                    with an emphasis on performance, accessibility, search
+                    engine visibility and integration with the systems your
+                    business relies on.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">06</div>
+                  <h3>Cloud Infrastructure &amp; Deployment</h3>
+                  <p>
+                    I help businesses and agencies deploy applications to the
+                    cloud, modernise existing infrastructure and automate
+                    software releases. Using containerisation, infrastructure as
+                    code and CI/CD, I establish reliable, secure and
+                    maintainable production environments.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">07</div>
+                  <h3>Contract Development &amp; Support</h3>
+                  <p>
+                    Access experienced development expertise without committing
+                    to a permanent hire. I provide flexible support for project
+                    delivery, increased workloads, technical challenges and the
+                    ongoing improvement of existing applications, working
+                    independently or alongside your existing team.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">08</div>
+                  <h3>Product Discovery &amp; Solution Design</h3>
+                  <p>
+                    Turn an initial idea or business problem into a clearly
+                    defined software solution. I work with you to gather
+                    requirements, explore technical options, map workflows,
+                    develop prototypes and document a practical development plan
+                    before committing to a full application build.
+                  </p>
+                </article>
+                <article class="card full">
+                  <div class="number">09</div>
+                  <h3>Technical Advice &amp; Consultation</h3>
+                  <p>
+                    Not sure where to start or which technology is right for
+                    your project? Making informed technical decisions early can
+                    save considerable time and money. I&#x27;m happy to discuss
+                    your ideas, answer your questions and help you explore your
+                    options.
+                  </p>
+                  <p>
+                    Free initial phone consultation, with no obligation to
+                    proceed.
+                  </p>
+                </article>
+              </div>
+            </section>
+            <section id="consultation">
+              <div class="section-tag">
+                H03 <span>No published duration · contact CTA</span>
+              </div>
+              <div class="callout">
+                <div class="eyebrow">FREE INITIAL CONSULTATION</div>
+                <h2>Not sure where to start?</h2>
+                <p>
+                  You don&#x27;t need a technical specification or a fully
+                  developed idea to get in touch.
+                </p>
+                <p>
+                  Whether you&#x27;re exploring a new application, considering
+                  AI and automation, or dealing with an existing software
+                  problem, I&#x27;m happy to talk through your options and offer
+                  practical advice.
+                </p>
+                <p>
+                  The initial phone consultation is free, with no obligation to
+                  proceed.
+                </p>
+                <a class="button primary" href="#contact"
+                  >Arrange a free consultation</a
+                >
+              </div>
+            </section>
+            <section id="process">
+              <div class="section-tag">
+                H04 <span>Six stages · clients may engage at any stage</span>
+              </div>
+              <div class="eyebrow">FROM CONCEPT TO PRODUCTION</div>
+              <h2>Bring me your ideas.</h2>
+              <p>
+                You don&#x27;t need a technical background, detailed
+                specification or a fully developed plan to get started.
+              </p>
+              <p>
+                I can work with you from the earliest stages of an idea, helping
+                you define what your software needs to achieve, explore possible
+                solutions and turn your concept into a working application.
+              </p>
+              <ol class="stages grid">
+                <li class="card">
+                  <div class="number">01</div>
+                  <h3>Discover</h3>
+                  <p>
+                    Understand your idea, business objectives, requirements and
+                    challenges.
+                  </p>
+                </li>
+                <li class="card">
+                  <div class="number">02</div>
+                  <h3>Define</h3>
+                  <p>
+                    Map workflows, establish requirements, document the scope
+                    and identify technical options.
+                  </p>
+                </li>
+                <li class="card">
+                  <div class="number">03</div>
+                  <h3>Prototype</h3>
+                  <p>
+                    Explore the proposed solution and refine the experience
+                    before committing to full development.
+                  </p>
+                </li>
+                <li class="card">
+                  <div class="number">04</div>
+                  <h3>Develop</h3>
+                  <p>
+                    Build, test and document your software, keeping you involved
+                    throughout development.
+                  </p>
+                </li>
+                <li class="card">
+                  <div class="number">05</div>
+                  <h3>Deploy</h3>
+                  <p>
+                    Release your application into production and establish the
+                    infrastructure it needs to operate.
+                  </p>
+                </li>
+                <li class="card">
+                  <div class="number">06</div>
+                  <h3>Evolve</h3>
+                  <p>
+                    Provide ongoing support, maintenance and improvements as
+                    your requirements change.
+                  </p>
+                </li>
+              </ol>
+              <div class="callout">
+                <h3>It starts with a conversation.</h3>
+                <p>
+                  Tell me what you have in mind. Your initial phone consultation
+                  is free, with no obligation to proceed.
+                </p>
+                <a class="button primary" href="#contact"
+                  >Let&#x27;s discuss your idea</a
+                >
+              </div>
+            </section>
+            <section id="selected-projects">
+              <div class="section-tag">
+                H05
+                <span>Deferred · actual site must not render placeholder</span>
+              </div>
+              <h2>Selected projects</h2>
+              <div class="placeholder">
+                <b>Existing project display</b>
+                <p>
+                  Wireframe placeholder only. Reuse actual project component,
+                  cards, ordering, routes and media. Final selection deferred.
+                </p>
+                <div class="services grid">
+                  <div class="ghost">Existing project presentation</div>
+                  <div class="ghost">Existing project presentation</div>
+                </div>
+              </div>
+            </section>
+            <section id="why-work-with-me">
+              <div class="section-tag">
+                H06 <span>15 reasons · no silent consolidation</span>
+              </div>
+              <div class="eyebrow">WORKING TOGETHER</div>
+              <h2>Why work with me?</h2>
+              <p>
+                You don&#x27;t need to know what technology you need or have
+                every requirement worked out before approaching me. Part of my
+                role is to help you understand your options, identify what will
+                deliver the most value and avoid spending money on software that
+                doesn&#x27;t address your actual needs.
+              </p>
+              <p>
+                Having worked in both business management and software
+                development, I bring an understanding of how technology
+                decisions affect the people, processes and finances behind a
+                business.
+              </p>
+              <div class="reasons grid">
+                <article class="card">
+                  <div class="number">01</div>
+                  <h3>Speak directly with your developer</h3>
+                  <p>
+                    You&#x27;ll work directly with me throughout your project.
+                    There&#x27;s no need to pass your requirements through
+                    multiple people before they reach the person building your
+                    software.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">02</div>
+                  <h3>I understand business, not just technology</h3>
+                  <p>
+                    Having worked in both commercial management and software
+                    development, I understand the importance of budgets,
+                    deadlines, customer experience and efficient business
+                    operations. These considerations influence the software I
+                    recommend and build.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">03</div>
+                  <h3>Plain English, not technical jargon</h3>
+                  <p>
+                    You don&#x27;t need to understand programming to work with
+                    me. I&#x27;ll explain your options, the reasons behind
+                    technical decisions and any associated costs or limitations
+                    in terms that make sense to you.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">04</div>
+                  <h3>Make the most of your budget</h3>
+                  <p>
+                    Sometimes improving an existing application makes more sense
+                    than replacing it. I&#x27;ll help you understand your
+                    options and recommend an approach that considers your
+                    requirements, budget and long-term objectives.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">05</div>
+                  <h3>Know where your project stands</h3>
+                  <p>
+                    I&#x27;ll keep you informed throughout development,
+                    communicate potential problems early and discuss changes to
+                    requirements, costs or delivery expectations before moving
+                    forward.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">06</div>
+                  <h3>Security from the beginning</h3>
+                  <p>
+                    Security is a consideration throughout development, rather
+                    than something added at the end. I consider how your
+                    information is stored, who can access it and how your
+                    application can be protected against unauthorised access.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">07</div>
+                  <h3>Software you can continue building on</h3>
+                  <p>
+                    Your software should remain useful long after its initial
+                    release. I consider documentation, maintainability and
+                    future development so that your application can continue to
+                    evolve, whether I&#x27;m supporting it or another developer
+                    takes over.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">08</div>
+                  <h3>Flexible to your requirements</h3>
+                  <p>
+                    Whether you need help with a small development task, a
+                    complete application or additional expertise within an
+                    existing team, I can adapt my involvement to suit your
+                    project.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">09</div>
+                  <h3>Support beyond the initial release</h3>
+                  <p>
+                    Your business and its requirements will change over time. I
+                    can continue working with you after deployment, maintaining
+                    your application, resolving technical issues and developing
+                    new features as needed.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">10</div>
+                  <h3>Honest technical advice</h3>
+                  <p>
+                    If I believe there is a simpler, less expensive or more
+                    suitable solution, I&#x27;ll tell you. Even if it means less
+                    development work.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">11</div>
+                  <h3>Working with what you already have</h3>
+                  <p>
+                    You don&#x27;t necessarily need to replace your existing
+                    technology. I can work within your current systems and
+                    improve them incrementally.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">12</div>
+                  <h3>No unnecessary complexity</h3>
+                  <p>
+                    I choose technology based on what your project needs, rather
+                    than introducing complexity for its own sake.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">13</div>
+                  <h3>Your involvement matters</h3>
+                  <p>
+                    I&#x27;ll involve you in important decisions and give you
+                    opportunities to review the software as it develops.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">14</div>
+                  <h3>Technology-independent thinking</h3>
+                  <p>
+                    I don&#x27;t approach every project with a predetermined
+                    technology stack. I assess the requirements before
+                    recommending the tools best suited to the job.
+                  </p>
+                </article>
+                <article class="card">
+                  <div class="number">15</div>
+                  <h3>Respect for your business</h3>
+                  <p>
+                    I understand that development work often takes place
+                    alongside everyday business operations. I consider how
+                    changes can be introduced without unnecessary disruption.
+                  </p>
+                </article>
+              </div>
+            </section>
+            <section id="technical-credibility">
+              <div class="section-tag">
+                H07
+                <span
+                  >Four approved areas · existing carousel required · wording
+                  and layout provisional</span
+                >
+              </div>
+              <h2>Engineering in practice</h2>
+              <p>
+                For those who want to explore the technical side of my work,
+                these examples show technologies I have worked with and how I
+                approach building, testing and deploying software.
+              </p>
+              <div class="services grid">
+                <article class="card full">
+                  <h3>Technologies and expertise</h3>
+                  <p>
+                    These are some of the technologies I’ve worked with across
+                    front-end development, APIs, databases and cloud
+                    infrastructure. I choose technologies to suit the project,
+                    not the other way around. If you use something different or
+                    aren’t sure what you need, we can discuss your requirements
+                    and explore suitable options during the free initial phone
+                    consultation.
+                  </p>
+                  <div
+                    class="ghost"
+                    role="img"
+                    aria-label="Illustrative placement of existing technology carousel"
+                  >
+                    <div>
+                      <b>Existing TechnologyCarousel</b>
+                      <div class="carousel-track" aria-hidden="true">
+                        <span>TypeScript</span><span>React</span
+                        ><span>Next.js</span><span>Qwik</span
+                        ><span>Node.js</span><span>SQL Server</span
+                        ><span>Docker</span><span>Azure</span>
+                      </div>
+                      <small
+                        >Illustrative entries only · production reuses the
+                        existing carousel and its verified catalogue.</small
+                      >
+                    </div>
+                  </div>
+                  <a class="button" href="#contact"
+                    >Discuss your technology requirements</a
+                  >
+                </article>
+                <article class="card">
+                  <h3>Engineering standards</h3>
+                  <p>
+                    I consider testing, application security, documentation and
+                    maintainability throughout development, with repeatable
+                    deployment processes and appropriate checks before software
+                    goes live.
+                  </p>
+                  <div class="chips">
+                    <span>Testing</span><span>Security</span
+                    ><span>Documentation</span><span>Delivery</span>
+                  </div>
+                </article>
+                <article class="card">
+                  <h3>Live demonstrations</h3>
+                  <p>
+                    Explore a working example of how I build software. My
+                    access-control demonstration shows how an application can
+                    enforce different user permissions at both the server and
+                    database levels.
+                  </p>
+                  <span class="button" role="presentation"
+                    >Explore the Access Control Demo</span
+                  ><small>Existing invitation gate retained</small>
+                </article>
+                <article class="card">
+                  <h3>Public repositories</h3>
+                  <p>
+                    For a closer look at my engineering practices, selected
+                    public repositories provide examples of my application code,
+                    automated tests, infrastructure definitions and deployment
+                    workflows.
+                  </p>
+                  <span class="button" role="presentation"
+                    >View the Access Control Demo repository</span
+                  ><span class="button" role="presentation"
+                    >View the Azure infrastructure repository</span
+                  >
+                </article>
+              </div>
+            </section>
+            <section id="contact">
+              <div class="section-tag">
+                H08 <span>Approved copy · contact details to verify</span>
+              </div>
+              <div class="eyebrow">LET&#x27;S WORK TOGETHER</div>
+              <h2>Let&#x27;s talk about what you need.</h2>
+              <p>
+                Whether you have an idea for a new application, a business
+                problem that needs solving or an existing project that could
+                benefit from additional expertise, I&#x27;d like to hear from
+                you.
+              </p>
+              <p>
+                Get in touch to discuss your requirements, explore your options
+                and see how I can help.
+              </p>
+              <p>
+                Your initial phone consultation is free, with no obligation to
+                proceed.
+              </p>
+              <div class="actions">
+                <span class="button primary" role="presentation"
+                  >Give me a call</span
+                ><span class="button" role="presentation"
+                  >Send me an email</span
+                >
+              </div>
+              <small>Based in Melbourne, Australia</small>
+              <div class="annotation">
+                Wireframe contact controls only. Production uses verified tel:
+                and mailto: links.
+              </div>
+            </section>
+          </div>
+          <footer class="site-footer">
+            <span>Existing site footer · reuse and audit</span
+            ><span>Wireframe only</span>
+          </footer>
+        </div>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll("[data-mode]").forEach((b) =>
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll("[data-mode]")
+            .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          document.getElementById("preview").className =
+            "preview " + b.dataset.mode;
+        }),
+      );
+    </script>
+  </body>
+</html>

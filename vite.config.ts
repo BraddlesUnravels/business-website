@@ -13,14 +13,12 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import pkg from "./package.json";
 import { ssrAssets } from "./src/config/ssr-assets";
 import { PARTYTOWN_LIBRARY_PATH } from "./src/config/partytown";
-
+import { join } from "path";
 type PkgDep = Record<string, string>;
-
 const { dependencies = {}, devDependencies = {} } = pkg as {
   dependencies?: PkgDep;
   devDependencies?: PkgDep;
 };
-
 function errorOnDuplicatesPkgDeps(
   devDependencies: PkgDep,
   dependencies: PkgDep,
@@ -74,6 +72,7 @@ export default defineConfig(({ mode }): UserConfig => {
       ssrAssets(),
       tsconfigPaths({ root: "." }),
       tailwindcss(),
+      partytownVite({ dest: join(__dirname, "dist", "~partytown") }),
     ],
     optimizeDeps: {
       exclude: [],
