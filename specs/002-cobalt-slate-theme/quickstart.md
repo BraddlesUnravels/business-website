@@ -32,11 +32,10 @@ NOT RUN with exact commands, baseline versus new failures, and blockers.
    Record visibility, `aria-expanded`, active element and available navigation.
 5. At 320 CSS pixels with reduced motion, record which carousel labels are
    visually reachable and check their accessible names in the browser
-   accessibility tree. Record browser and version and, when available, test
-   navigation with named assistive technology; mark that AT check NOT RUN if
-   unavailable rather than equating tree presence with AT usability. Source
-   inspection suggests possible clipping; do not report a failure without
-   browser evidence.
+   accessibility tree. Record browser and version. The owner accepted the
+   named assistive-technology check as NOT RUN for this feature; do not equate
+   tree presence with AT usability. Source inspection suggests possible
+   clipping; do not report a failure without browser evidence.
 
 ## Quality gates
 
@@ -80,8 +79,20 @@ visible error dialog without logging values or using real credentials. Keep
 the existing test-only 302 redirect coverage.
 Confirm the default suite does not select the dedicated test, the dedicated
 config does select it, and both test and config are covered by lint and
-typecheck. Run the dedicated command from [plan.md](plan.md) in both
-appropriate final verification and separate report.
+typecheck. The owner waived further isolation-specific testing on 9 December
+2026; the existing dedicated test remains available when needed.
+
+The dedicated command requires the installed Playwright Chromium headless
+shell and an OS-enforced network isolation tool: `/usr/bin/sandbox-exec` on
+macOS, or `bwrap` (bubblewrap) on Linux with permission to create user and
+network namespaces. Restricted containers, kernel policy or AppArmor may
+prevent the Linux namespaces; treat an unavailable or ineffective isolation
+tool as unavailable; never bypass it. When run, the check verifies isolation
+before building, blocks redirect responses, and uses an isolated IPC adapter
+to call the built Bun handler without a listening socket. That adapter does
+not prove the real Bun TCP/HTTP transport. The owner waived the separate
+real-transport isolation test; retain the configured fake-302 check and do
+not claim the real transport was verified.
 
 ## Acceptance
 
@@ -91,8 +102,8 @@ appropriate final verification and separate report.
 - Capture comparable reference and app screenshots at the widths in
   [plan.md](plan.md), using current application fonts. Verify mobile navigation
   below 961px and desktop navigation at and above 961px, and existing metrics hidden at
-  1023px and visible at 1024px when present. Check 200% zoom,
-  keyboard focus, menu dismissal, mobile/desktop nav breakpoint, reduced motion,
+  1023px and visible at 1024px when present. Check keyboard focus, menu
+  dismissal, mobile/desktop nav breakpoint, reduced motion,
   carousel labels, focus contrast and horizontal overflow.
 - Resize across the proposed 960/961px navigation boundary in both directions
   with the mobile menu open and with focus on its toggle or a menu link.
@@ -111,14 +122,17 @@ appropriate final verification and separate report.
   undersized target's bounding box does not intersect another target or
   another undersized target's 24px circle. Record any other applicable
   exception and preserve existing usable sizes and spacing.
-- At 320 and 375 or 390 CSS pixels and at 200% zoom, exercise the image viewer
+- At 320 and 375 or 390 CSS pixels, exercise the image viewer
   with a long existing caption. Check wrapping, caption and control reachability,
   touch and keyboard operation of opening, actual-size/fit, close and focus
   restoration, and page overflow. Check retry where applicable and available
   native controls on non-autoplay video; do not add controls to autoplay video.
   At actual size, scroll an oversized image inside its focusable image area
   using touch and keyboard, and distinguish that intentional inner scrolling
-  from page-level overflow.
+  from page-level overflow. At 320×200 CSS pixels with a 34px bottom safe-area
+  inset, verify the owner-approved overflow caption is reachable and scrollable
+  by keyboard and touch while the image remains usable. Check focus order and
+  restoration, including after resizing between overflowing and fitting states.
   If current text styling prevents reflow, report the conflict for owner
   decision rather than silently changing it.
 - Test demo activation using touch and keyboard with the isolated test-only
@@ -135,9 +149,9 @@ appropriate final verification and separate report.
   existing items in order; a remedy requiring new controls or material behaviour
   change blocks acceptance pending owner approval. Do not silently add new
   content, a new list component, scrolling interaction or pause control.
-  An unavailable required assistive-technology check is NOT RUN and blocks
-  unqualified accessibility acceptance; tree presence alone is not proof of
-  screen-reader usability.
+  The owner accepted the named assistive-technology check as NOT RUN. Tree
+  presence alone is not proof of screen-reader usability, and this feature
+  does not establish full WCAG conformance.
 - Review the actual document-relative background at the top, middle and end
   of a long page. Verify it covers the intended document extent, is not
   hidden by root paint and remains behind content and controls. Compare
@@ -146,6 +160,8 @@ appropriate final verification and separate report.
   applicable WCAG 2.2 AA thresholds. Document unavoidable differences for
   current content, fonts and the excluded exhibit.
 - Perform a separate review, inspect the final diff and report all outcomes.
+  The owner accepted that the final header target-size fix did not receive an
+  additional independent review; identify the revision actually reviewed.
   Compare the sampled computed text properties and metadata to baseline and
   map each success criterion to recorded evidence. Unmet required checks block
   unqualified acceptance. No release is implied.

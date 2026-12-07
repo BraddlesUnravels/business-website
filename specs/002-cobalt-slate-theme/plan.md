@@ -2,8 +2,9 @@
 
 **Branch**: `feat/style-tweak-test` | **Date**: 2026-12-07 | **Spec**: [spec.md](spec.md)
 
-**Status**: Owner-approved 7 December 2026; approval does not authorise
-application implementation, push, merge, publication or deployment.
+**Status**: Owner-approved 7 December 2026; the owner separately authorised
+local implementation on 7 December 2026, beginning with Phase 1. Push, merge,
+publication and deployment remain unauthorised.
 
 ## Summary
 
@@ -42,16 +43,16 @@ current homepage, project detail template, About and project-not-found pages.
 
 ## Constitution Check
 
-| Principle                  | Proposed disposition and evidence                                                                                                                                               |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I Commercial purpose       | Theme only; no new offering, contact or public identity. Existing employment-oriented copy remains pending separate editorial work.                                             |
-| II Evidence                | Preserve existing content and media; do not import mockup claims or exhibit diagrams.                                                                                           |
-| III Specification          | The owner approved this spec, plan and task list on 7 December 2026. Resolve consequential inconsistencies and obtain separate implementation authority before executing tasks. |
-| IV Simplicity              | Adapt existing components and styles; no duplicate site, stylesheet framework or dependency.                                                                                    |
-| V Contracts                | Preserve content owners, routes, Qwik loading, demo gate and state. No new data model.                                                                                          |
-| VI UX                      | Verify responsive, keyboard, contrast, zoom, reduced motion, actual links and media; document reference deviations.                                                             |
-| VII Security and isolation | Recheck repository and concurrent changes; no employer-site work, credentials, infrastructure or release.                                                                       |
-| VIII Verification          | Baseline and final evidence, all required checks and a separate review precede owner acceptance.                                                                                |
+| Principle                  | Proposed disposition and evidence                                                                                                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| I Commercial purpose       | Theme only; no new offering, contact or public identity. Existing employment-oriented copy remains pending separate editorial work.                                                        |
+| II Evidence                | Preserve existing content and media; do not import mockup claims or exhibit diagrams.                                                                                                      |
+| III Specification          | The owner approved this spec, plan and task list and separately authorised local implementation on 7 December 2026. Resolve consequential inconsistencies before executing affected tasks. |
+| IV Simplicity              | Adapt existing components and styles; no duplicate site, stylesheet framework or dependency.                                                                                               |
+| V Contracts                | Preserve content owners, routes, Qwik loading, demo gate and state. No new data model.                                                                                                     |
+| VI UX                      | Verify responsive, keyboard, contrast, reduced motion, actual links and media; document reference deviations.                                                                              |
+| VII Security and isolation | Recheck repository and concurrent changes; no employer-site work, credentials, infrastructure or release.                                                                                  |
+| VIII Verification          | Baseline and final evidence, all required checks and a separate review precede owner acceptance.                                                                                           |
 
 No exception is proposed. This is a design check, not evidence that the
 implementation or acceptance has passed.
@@ -82,7 +83,9 @@ its original artifacts remain untouched.
   not-found/demo presentation without changing loaders, actions or data.
 - `src/content/`, `src/media/`, `src/config/` and `src/lib/seo.ts` are
   preservation boundaries, not content-migration targets. Existing media
-  viewer controls may receive scoped visual styling without changing behaviour.
+  viewer controls may receive scoped visual styling without changing behaviour,
+  except for the owner-approved keyboard-scrollable overflow caption needed
+  to keep the image usable in constrained space.
 - `test/` and `playwright/`: retain existing assertions; add focused coverage
   only for changed behaviour and use actual route/media baselines.
 
@@ -131,8 +134,9 @@ The dedicated config must set its test directory and match only
 `theme-demo-unconfigured.case.ts`; the default `**/*.pw.ts` suite must not
 select it. Both files live under `playwright/` and use `.ts`, so the existing
 lint and typecheck inclusion patterns cover them; verify this with the actual
-tools. Use `bun run test.e2e --config=playwright/theme-demo-unconfigured.config.ts`
-after those test files are implemented. The isolated server must receive no
+tools. The owner waived further isolation-specific testing on 9 December 2026;
+the existing dedicated test may still be run when needed. When it is run, the
+isolated server must receive no
 effective `ACA_DEMO_ACCESS_LINK`, `ACA_DEMO_DOMAIN` or
 `ACA_GENERAL_ACCESS_CODE`, including inherited or file-loaded values; prevent
 external navigation and requests, and fail closed if isolation cannot be
@@ -172,8 +176,9 @@ relevant baseline, integrated verification and owner review.
 The owner retired 001 after resetting to the pre-homepage baseline. This
 feature does not reinstate that work or alter its historical artifacts.
 The owner approved the visual reference and radial replacement, and approved
-the specification, plan and tasks on 7 December 2026. This approval does not
-authorise application implementation.
+the specification, plan and tasks on 7 December 2026. The owner subsequently
+authorised local implementation, beginning with Phase 1, on 7 December 2026.
+This does not authorise push, merge, publication or deployment.
 
 Spec Kit's `setup-plan.sh` and `setup-tasks.sh` use dynamic `eval` of generated
 shell text and were not executed. The documents were authored manually using

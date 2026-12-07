@@ -4,13 +4,13 @@ import { navLinks } from "~/lib/site-link-sets";
 import { GitHubNavButton } from "~/components/ui/github-repo-button";
 
 const linkClass =
-  "hidden items-center gap-1 text-zinc-400 hover:text-zinc-100 sm:flex sm:flex-row";
+  "flex min-h-6 min-w-6 flex-row items-center gap-1 text-ink-nav hover:text-accent active:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export default component$(() => (
   <nav
     id="desktop-navigation"
     aria-label="Primary navigation"
-    class="hidden items-center gap-5 text-sm sm:flex"
+    class="hidden items-center gap-5 text-sm min-[961px]:flex"
   >
     {navLinks.map((link) => {
       const Icon = link.icon;

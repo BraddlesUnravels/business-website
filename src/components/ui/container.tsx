@@ -3,7 +3,7 @@ import { component$, Slot } from "@builder.io/qwik";
 export default component$(() => (
   <div
     id="root-container"
-    class="relative isolate min-h-screen w-full overflow-clip bg-zinc-950 text-zinc-100 antialiased"
+    class="relative isolate min-h-screen w-full overflow-clip text-zinc-100 antialiased"
   >
     <Slot />
   </div>

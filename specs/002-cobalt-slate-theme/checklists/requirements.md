@@ -22,7 +22,7 @@
 - [x] Required verification and separate review are identified.
 - [x] Owner approval of the specification, plan and tasks is recorded
       (7 December 2026).
-- [ ] Separate local implementation authority is recorded.
+- [x] Separate local implementation authority is recorded.
 
 The owner selected a checkout-local, Git-ignored reference archive; it must
 be supplied to each implementer and reviewer. Both the archive and mockup

@@ -1,4 +1,5 @@
 import type { Project } from "../types";
+import { content } from "../catalog";
 
 export default {
   slug: "about-approach",
@@ -137,7 +138,7 @@ export default {
   related: [
     {
       label: "PipelineAxis CRM integration",
-      href: "/projects/crm-legacy-integration/",
+      href: content.integration.path,
     },
   ],
 } satisfies Project;

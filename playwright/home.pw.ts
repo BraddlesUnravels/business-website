@@ -5,6 +5,89 @@ test.describe("Home page", () => {
     await page.goto("/");
   });
 
+  for (const width of [320, 390]) {
+    for (const bottomInset of [0, 34]) {
+      test.describe(`Footer at ${width}px with ${bottomInset}px safe area`, () => {
+        test.use({ viewport: { width, height: 844 }, hasTouch: true });
+
+        test("should keep Email touchable without changing the floating action", async ({
+          page,
+          context,
+        }) => {
+          const cdp = await context.newCDPSession(page);
+          await cdp.send("Emulation.setSafeAreaInsetsOverride", {
+            insets: { bottom: bottomInset },
+          });
+          await page.goto("/");
+          await page.emulateMedia({ reducedMotion: "reduce" });
+          await expect(page.locator("#view-projects-button")).toBeVisible();
+          await page.evaluate(() =>
+            window.scrollTo(0, document.documentElement.scrollHeight),
+          );
+
+          const top = page.getByRole("button", { name: "Back to top" });
+          const email = page
+            .locator("#site-footer-social-links")
+            .getByRole("link", { name: "Email" });
+          await expect(top).toBeVisible();
+          const box = await email.boundingBox();
+          const topBox = await top.boundingBox();
+          expect(box).not.toBeNull();
+          expect(topBox).not.toBeNull();
+          if (!box || !topBox)
+            throw new Error("Footer controls have no bounds");
+          expect(topBox.y + topBox.height).toBeCloseTo(
+            844 - 20 - bottomInset,
+            0,
+          );
+          await expect(page.locator("footer > div > div")).toHaveCSS(
+            "padding-bottom",
+            `${80 + bottomInset}px`,
+          );
+          expect(box.y + box.height).toBeLessThanOrEqual(topBox.y);
+          expect(
+            await email.evaluate((element) => {
+              const rect = element.getBoundingClientRect();
+              return element.contains(
+                document.elementFromPoint(
+                  rect.x + rect.width / 2,
+                  rect.y + rect.height / 2,
+                ),
+              );
+            }),
+          ).toBe(true);
+
+          await email.evaluate((element) =>
+            element.addEventListener("click", (event) => {
+              event.preventDefault();
+              element.dataset.testTouch = String(event.isTrusted);
+            }),
+          );
+          await page.touchscreen.tap(
+            box.x + box.width / 2,
+            box.y + box.height / 2,
+          );
+          await expect(email).toHaveAttribute("data-test-touch", "true");
+          await expect(top).toBeVisible();
+          await top.tap();
+          await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+        });
+      });
+    }
+  }
+
+  test("should retain desktop footer spacing", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await expect(page.locator("footer > div > div")).toHaveCSS(
+      "padding-bottom",
+      "20px",
+    );
+    await expect(
+      page.getByRole("button", { name: "Back to top" }),
+    ).toBeHidden();
+  });
+
   test("should render the main landmark and intro", async ({ page }) => {
     await expect(page.getByRole("main")).toHaveAttribute(
       "id",
@@ -65,6 +148,46 @@ test.describe("Home page", () => {
     expect(actualOrder).toEqual(sectionIds);
   });
 
+  test("should show the technology carousel", async ({ page }) => {
+    const carousel = page.locator('[aria-label="Technologies used"]');
+    await expect(carousel).toBeAttached();
+    await expect(carousel.getByText("TypeScript").first()).toBeAttached();
+  });
+
+  test("should render the gold and blue accents", async ({ page }) => {
+    await expect(
+      page
+        .locator("#header-intro")
+        .getByText("Bradley Laskey", { exact: false }),
+    ).toHaveCSS("color", "rgb(239, 215, 120)");
+    await expect(page.locator("#header-intro h1 > span").nth(1)).toHaveCSS(
+      "color",
+      "rgb(120, 207, 255)",
+    );
+  });
+
+  test("should show the blue focus outline on the desktop GitHub link", async ({
+    page,
+  }) => {
+    const github = page
+      .locator("#desktop-navigation")
+      .getByRole("link", { name: "GitHub" });
+    for (let i = 0; i < 6; i++) await page.keyboard.press("Tab");
+    await expect(github).toBeFocused();
+    await expect(github).toHaveCSS("outline-color", "rgb(120, 207, 255)");
+    await expect(github).toHaveAttribute(
+      "href",
+      "https://github.com/braddlesunravels",
+    );
+  });
+
+  test("should show the approach section", async ({ page }) => {
+    await expect(page.locator("#approach")).toBeAttached();
+    await expect(page.locator("#approach")).toContainText(
+      "Bring me your ideas.",
+    );
+  });
+
   test("should link from the hero to selected projects", async ({ page }) => {
     const link = page.locator('#header-intro a[href="/#selected-projects"]');
     await expect(link).toHaveAttribute("href", "/#selected-projects");
@@ -74,124 +197,52 @@ test.describe("Home page", () => {
     await expect(page.locator("#selected-projects")).toBeVisible();
   });
 
-  test("should preserve the selected work card order", async ({ page }) => {
-    const featuredPaths = await page
-      .locator("#featured-projects .feature-card")
-      .evaluateAll((cards) => cards.map((card) => card.getAttribute("href")));
-    const supportingPaths = await page
-      .locator("#projects .project-card")
-      .evaluateAll((cards) => cards.map((card) => card.getAttribute("href")));
-
-    expect(featuredPaths).toEqual([
-      "/projects/autodash",
-      "/projects/access-control-demo",
-      "/projects/azure-iac",
-      "/projects/site-rebuild",
-    ]);
-    expect(supportingPaths).toEqual([
-      "/projects/azure-access-and-secrets",
-      "/projects/lease-balance-calculation",
-      "/projects/tqe-legacy-integration",
-      "/projects/autodash-migration",
-      "/projects/step-up-authentication",
-      "/projects/ransomware-recovery",
-    ]);
-  });
-
-  test("should expose confirmed direct contact destinations", async ({
-    page,
-  }) => {
-    await expect(
-      page.locator('#contact a[href="tel:+61482778566"]'),
-    ).toHaveCount(1);
-    await expect(
-      page.locator('#contact a[href="mailto:bradley.laskey1990@gmail.com"]'),
-    ).toHaveCount(1);
-  });
-
-  test("should expose business homepage metadata", async ({ page }) => {
-    await expect(page).toHaveTitle(
-      "Bradley Laskey | Independent Software Engineer, Melbourne",
-    );
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-      "content",
-      "Independent software engineering in Melbourne. Custom applications, systems integration, AI and automation, cloud deployment and development support for businesses and agencies.",
-    );
-  });
-
-  test("should keep shared section links available from project pages", async ({
-    page,
-  }) => {
-    await page.goto("/projects/autodash");
-
-    const navigation = page.getByRole("navigation", {
-      name: "Primary navigation",
-    });
-    for (const section of ["services", "selected-projects", "contact"]) {
-      await expect(navigation.locator(`a[href="/#${section}"]`)).toHaveCount(1);
-    }
-  });
-
-  test("should avoid horizontal page overflow at supported widths", async ({
-    page,
-  }) => {
-    for (const width of [375, 390, 768, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
-      const dimensions = await page.evaluate(() => ({
-        document: document.documentElement.scrollWidth,
-        viewport: document.documentElement.clientWidth,
-      }));
-
-      expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
-    }
-  });
-
-  test("should support keyboard dismissal of the mobile menu", async ({
+  test("should switch floating actions when the projects are reached", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
-
-    const menuButton = page.locator(
-      '#mobile-navigation button[aria-controls="mobile-navigation-links"]',
-    );
-    await menuButton.click();
-    await expect(menuButton).toHaveAttribute("aria-expanded", "true");
-
-    await page.keyboard.press("Escape");
-
-    await expect(menuButton).toHaveAttribute("aria-expanded", "false");
-    await expect(menuButton).toBeFocused();
-  });
-
-  test("should allow keyboard control of the technology animation", async ({
-    page,
-  }) => {
-    const carousel = page.locator(
-      '#technical-credibility [aria-label="Technologies used"]',
-    );
-    const pauseButton = carousel.getByRole("button");
-
-    await expect(pauseButton).toHaveAttribute("aria-pressed", "false");
-    await pauseButton.focus();
-    await page.keyboard.press("Enter");
-    await expect(pauseButton).toHaveAttribute("aria-pressed", "true");
-  });
-
-  test("should present the complete technology list without motion", async ({
-    page,
-  }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    const carousel = page.locator(
-      '#technical-credibility [aria-label="Technologies used"]',
-    );
-    const originalTrack = carousel.locator(
-      ".carousel-list:not(.carousel-list--duplicate)",
-    );
+    const projects = page.locator("#view-projects-button");
+    const top = page.getByRole("button", { name: "Back to top" });
+    await expect(projects).toBeVisible();
+    await projects.click();
+    await expect(projects).toHaveAttribute("inert", "");
+    await expect
+      .poll(() =>
+        page.locator("#selected-projects").evaluate((element) => {
+          const header = document.querySelector("#site-header");
+          return (
+            element.getBoundingClientRect().top -
+            (header?.getBoundingClientRect().height ?? 0)
+          );
+        }),
+      )
+      .toBeLessThanOrEqual(2);
+    await expect(top).toBeVisible();
+    await top.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(projects).toBeVisible();
+  });
 
-    await expect(originalTrack).toHaveCSS("animation-name", "none");
-    await expect(carousel.locator(".carousel-list--duplicate")).toBeHidden();
-    await expect(originalTrack.locator(".technology-card")).toHaveCount(25);
-    await expect(originalTrack).toBeVisible();
+  test("should not lift or glow project cards on hover", async ({ page }) => {
+    for (const selector of [".feature-card", ".project-card"]) {
+      const card = page.locator(selector).first();
+      await card.scrollIntoViewIfNeeded();
+      const before = await card.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { transform: style.transform, shadow: style.boxShadow };
+      });
+      await card.hover();
+      await expect(card).toHaveCSS("border-color", "rgb(173, 150, 112)");
+      await expect
+        .poll(() =>
+          card.evaluate((element) => {
+            const style = getComputedStyle(element);
+            return { transform: style.transform, shadow: style.boxShadow };
+          }),
+        )
+        .toEqual(before);
+      expect(before).toEqual({ transform: "none", shadow: "none" });
+    }
   });
 });

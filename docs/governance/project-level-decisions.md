@@ -13,7 +13,9 @@ without its interactive exhibit, and approved replacing the existing directional
 background with its radial background. Existing fonts remain unchanged.
 [002-cobalt-slate-theme](../../specs/002-cobalt-slate-theme/spec.md) records
 the scope, specification, plan and tasks the owner approved on 7 December 2026;
-this approval does not authorise implementation, publication or release.
+the owner subsequently authorised local implementation on 7 December 2026,
+beginning with Phase 1. Push, merge, publication and release remain
+unauthorised.
 Earlier 001-specific implementation and design
 statements below are retained as historical context, not current authority.
 
@@ -133,6 +135,6 @@ ratified and the other document statuses remain as stated above. The seven
 individual development standards are unchanged. The homepage copy, visual
 specification and wireframes remain historical feature-level source artifacts.
 The former local implementation approval for `001-business-homepage` was
-superseded by the owner's retirement decision above. Neither this register nor
-the approved theme documents authorises implementation, push, merge,
-publication, release or deployment.
+superseded by the owner's retirement decision above. The separate local
+implementation authority for `002-cobalt-slate-theme` is recorded above; it
+does not authorise push, merge, publication, release or deployment.

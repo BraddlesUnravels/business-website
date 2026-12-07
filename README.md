@@ -42,8 +42,8 @@ current implementation and environment before changing it.
 | [Agent instructions](AGENTS.md)                                                           | Repository instruction entry point.                            |
 
 The owner retired `001-business-homepage` after resetting to the pre-homepage
-baseline; its artifacts remain historical. The approved theme documents do
-not authorise implementation or release.
+baseline; its artifacts remain historical. The owner separately authorised
+local theme implementation, beginning with Phase 1; release remains unauthorised.
 
 ## Working on the site
 

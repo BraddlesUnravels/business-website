@@ -133,10 +133,10 @@ export const TechnologyCarousel = component$(() => {
 
       .carousel-list {
         position: static;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
-        width: 100%;
-        gap: 1.5rem;
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem 1rem;
         padding-right: 0;
         animation: none;
         transform: none;
@@ -149,16 +149,17 @@ export const TechnologyCarousel = component$(() => {
         max-width: none;
       }
 
+      .carousel-list--duplicate {
+        display: none;
+      }
+
       .technology-card span {
         white-space: normal;
+        overflow-wrap: anywhere;
       }
 
       #carousel-left-fade,
       #carousel-right-fade {
-        display: none;
-      }
-
-      .carousel-list--duplicate {
         display: none;
       }
     }
@@ -220,7 +221,7 @@ export const TechnologyCarousel = component$(() => {
                   class="block h-12 w-12 object-contain opacity-60 grayscale transition-[filter,opacity] duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                 />
 
-                <span class="w-full text-center text-xs whitespace-nowrap text-slate-400 transition-colors group-hover:text-white">
+                <span class="text-ink-muted group-hover:text-accent w-full text-center text-xs whitespace-nowrap transition-colors">
                   {technology.name}
                 </span>
               </div>

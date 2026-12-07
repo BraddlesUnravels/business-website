@@ -9,7 +9,7 @@ export default component$(() => (
   <section id="featured-projects">
     <div class="flex scroll-mt-24 flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <Typography tone="emerald" variant="eyebrow">
+        <Typography variant="eyebrow" class="text-brand">
           Selected projects
         </Typography>
         <Typography variant="heading-2" class="mt-5">

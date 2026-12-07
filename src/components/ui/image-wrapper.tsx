@@ -43,7 +43,7 @@ export const ImageWrapper = component$<ImageWrapperProps>(
               style={{
                 aspectRatio: `${image.w} / ${image.h}`,
               }}
-              class="project-image bg-canvas-soft block h-auto w-full max-w-full rounded-xl border border-white/10"
+              class="project-image border-line-project bg-canvas-soft block h-auto w-full max-w-full rounded-xl border"
             />
           </a>
         </div>
@@ -57,7 +57,7 @@ export const ImageWrapper = component$<ImageWrapperProps>(
             aria-haspopup="dialog"
             aria-label={`Enlarge image: ${image.alt}`}
             onClick$={openImage}
-            class="text-ink-soft min-h-11 cursor-pointer whitespace-nowrap underline decoration-white/25 underline-offset-4 hover:decoration-current"
+            class="text-brand-bright decoration-line-action min-h-11 cursor-pointer whitespace-nowrap underline underline-offset-4 hover:decoration-current"
           >
             View full size
           </button>

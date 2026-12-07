@@ -45,9 +45,10 @@ differs. Resolve material conflicts before affected work.
 
 The owner retired `001-business-homepage` after resetting to the pre-homepage
 baseline; retain its artifacts as history, not active implementation scope.
-The current approved planning feature is [002-cobalt-slate-theme](../specs/002-cobalt-slate-theme/spec.md).
-Its documents do not authorise application changes. For routine or editorial
-work, use the proportionate workflows in the standards.
+The owner separately authorised local implementation of
+[002-cobalt-slate-theme](../specs/002-cobalt-slate-theme/spec.md), beginning
+with Phase 1. This does not authorise push, merge, publication or release.
+For routine or editorial work, use the proportionate workflows in the standards.
 
 Inspect the current branch, remotes, working tree and affected files before
 editing. Preserve unrelated and concurrent work. Do not push, merge, release,

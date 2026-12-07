@@ -4,12 +4,20 @@
 
 **Created**: 2026-12-07
 
-**Status**: Owner-approved 7 December 2026; not implementation or release authority.
+**Status**: Owner-approved 7 December 2026. The owner separately authorised
+local implementation on 7 December 2026, beginning with Phase 1. This does
+not authorise push, merge, publication or release.
 
 **Input**: The owner approved the refined Cobalt Slate Gold mockup as the
 visual-only reference, excluding its interactive exhibit, and approved its
 radial background in place of the current directional-blue background. The
 owner directed that current fonts remain unchanged and retired feature 001.
+On 8 December 2026, the owner removed the 200% zoom requirement; other
+accessibility requirements remain. On 9 December 2026, the owner waived
+further isolation-specific testing for this feature and accepted the
+unverified named assistive-technology check and the absence of an additional
+independent review of the final header target-size fix. A full WCAG audit is
+deferred until after future content changes; those stages are not yet scoped.
 
 ## User Scenarios & Testing
 
@@ -60,20 +68,20 @@ the demo action using test-only configuration.
 
 ### User Story 3 - Navigate accessibly (Priority: P1)
 
-A visitor using a keyboard, reduced motion, zoom or a small screen can read
+A visitor using a keyboard, reduced motion or a small screen can read
 and operate the site's existing content and controls.
 
 **Why this priority**: A visual change must not make existing journeys less
 usable or hide essential information.
 
-**Independent Test**: Traverse representative pages with keyboard, reduced
-motion and 200% zoom, and inspect focus, contrast and reflow.
+**Independent Test**: Traverse representative pages with keyboard and reduced
+motion, and inspect focus, contrast and reflow.
 
 **Acceptance Scenarios**:
 
 1. **Given** keyboard navigation, **When** controls receive focus, **Then**
    focus is visible and existing menu, dialog and link behaviour is preserved.
-2. **Given** reduced motion or 200% zoom, **When** a visitor reads the page,
+2. **Given** reduced motion or a small screen, **When** a visitor reads the page,
    **Then** relevant information and controls remain available without
    unintended horizontal scrolling or obscured content.
 
@@ -114,14 +122,20 @@ motion and 200% zoom, and inspect focus, contrast and reflow.
 - **FR-004**: Preserve current public copy, content, ordering, project
   selection, evidence, routes, metadata, contact and navigation destinations,
   media and their alternatives. No prototype content or claims are imported.
+  The owner subsequently directed correction of four broken related links:
+  the About-to-CRM, CRM-to-About, CRM-to-site-rebuild and
+  ransomware-recovery-to-AutoDash links. These corrections are exceptions to
+  destination preservation, not new routes or content.
 - **FR-005**: Preserve existing menu, carousel, scrolling actions, media
   viewer and playback, related links and protected demo behaviour, including
-  relevant observed loading, error and disabled states.
+  relevant observed loading, error and disabled states. The owner approved
+  one exception: when the image-viewer caption overflows in constrained
+  space, make it keyboard-scrollable while keeping the image usable.
 - **FR-006**: Use consistent reference-derived colours, borders, surfaces and
   interaction states, including visible keyboard focus. Do not add a standard
   card hover lift or glow.
-- **FR-007**: Support usable reflow from 320 CSS pixels, keyboard operation,
-  reduced motion and 200% zoom; do not hide additional essential content.
+- **FR-007**: Support usable reflow from 320 CSS pixels, keyboard operation
+  and reduced motion; do not hide additional essential content.
   Use a mobile-first approach to changed layouts, retaining meaningful
   reading and keyboard order. Check text and focus contrast and applicable
   pointer target size or spacing against WCAG 2.2 AA criteria; preserve
@@ -146,8 +160,8 @@ motion and 200% zoom, and inspect focus, contrast and reflow.
   behaviour and content.
 - **SC-002**: At 320, 375 or 390, 768, 850, 959, 960, 961, 1023, 1024,
   1100, 1280 and 1440 CSS pixel widths, representative pages show no
-  unintended clipping, overlap or horizontal scrolling; 200% zoom and
-  reduced-motion checks also pass. Mobile navigation is usable below 961 CSS
+  unintended clipping, overlap or horizontal scrolling; reduced-motion
+  checks also pass. Mobile navigation is usable below 961 CSS
   pixels, desktop navigation from 961 CSS pixels, and existing metric
   visibility is preserved around 1024px.
 - **SC-003**: All tested navigation, menu, media and focus paths remain usable
@@ -167,6 +181,7 @@ motion and 200% zoom, and inspect focus, contrast and reflow.
   prototype's content, interaction model or hash router.
 - Existing content may remain employment-oriented in this visual-only feature;
   editorial conversion and release readiness are separate work.
-- Local implementation, publication, push, merge and deployment require
-  separate owner authority. The old 001 artifacts are historical, not a
-  prerequisite or source of new homepage implementation work.
+- Local implementation is authorised as recorded above; publication, push,
+  merge and deployment require separate owner authority. The old 001 artifacts
+  are historical, not a prerequisite or source of new homepage implementation
+  work.

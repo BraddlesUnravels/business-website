@@ -25,7 +25,7 @@ export const ProjectHeader = component$<HeaderProps>(({ project }) => {
       <div class="flex flex-wrap items-center justify-between gap-4">
         <a
           href="/#selected-projects"
-          class="group text-ink-muted hover:text-ink inline-flex items-center gap-2 text-sm font-semibold transition-colors"
+          class="group text-ink-muted hover:text-brand-bright focus-visible:outline-brand-bright inline-flex items-center gap-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <span
             aria-hidden="true"
@@ -39,7 +39,7 @@ export const ProjectHeader = component$<HeaderProps>(({ project }) => {
       </div>
 
       <div class="mt-10 max-w-5xl sm:mt-12">
-        <Typography variant="eyebrow" tone="emerald">
+        <Typography variant="eyebrow" tone="brand">
           {project.category}
         </Typography>
         <h1 class="font-display text-ink mt-5 text-[clamp(2.25rem,5vw,4rem)] leading-[1.08] font-semibold tracking-[-0.045em] text-balance">
