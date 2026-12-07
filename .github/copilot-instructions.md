@@ -36,14 +36,18 @@ execute authorised tasks and report evidence. Use the installed Copilot Spec Kit
 skills (`/speckit-constitution`, `/speckit-specify`, `/speckit-clarify`,
 `/speckit-plan`, `/speckit-checklist`, `/speckit-tasks`, `/speckit-analyze`,
 `/speckit-implement` and `/speckit-converge`) where appropriate. Confirm the
-active feature in `.specify/feature.json` before using them. Do not regenerate
+effective project root and feature directory before using them:
+`SPECIFY_INIT_DIR` can select a different root and `SPECIFY_FEATURE_DIRECTORY`
+overrides the checkout-local, ignored `.specify/feature.json` selector.
+Do not regenerate
 approved copy or replace existing feature artifacts merely because a template
 differs. Resolve material conflicts before affected work.
 
-The initial feature is [001-business-homepage](../specs/001-business-homepage/spec.md).
-Use its linked source copy and visual references; its plan and task list define
-scope. The existence of these files does not authorise application changes.
-For routine or editorial work, use the proportionate workflows in the standards.
+The owner retired `001-business-homepage` after resetting to the pre-homepage
+baseline; retain its artifacts as history, not active implementation scope.
+The current approved planning feature is [002-cobalt-slate-theme](../specs/002-cobalt-slate-theme/spec.md).
+Its documents do not authorise application changes. For routine or editorial
+work, use the proportionate workflows in the standards.
 
 Inspect the current branch, remotes, working tree and affected files before
 editing. Preserve unrelated and concurrent work. Do not push, merge, release,

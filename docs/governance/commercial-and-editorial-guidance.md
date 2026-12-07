@@ -2,7 +2,11 @@
 
 **Status:** Draft supporting guidance, 5 December 2026. Existing owner-approved decisions remain in force within their scope; newly proposed guidance is pending review.
 
-Governing document: [constitution.md](../../.specify/memory/constitution.md), Principles I–II. The approved homepage content is the authority for exact homepage wording. This document does not revise that copy.
+Governing document: [constitution.md](../../.specify/memory/constitution.md),
+Principles I–II. The former 001 homepage copy and its approval are historical
+to the retired feature. For 002, existing rendered text is a preservation
+baseline only, not approval of that text for publication. This document does
+not authorise copy changes or publication.
 
 ## Commercial positioning
 
@@ -56,10 +60,14 @@ Use natural Australian English and first-person singular where speaking as Bradl
 
 ## Existing editorial source material
 
-- [Homepage content](../../specs/001-business-homepage/references/business-homepage-content.md): approved first draft with explicit provisional and deferred items.
+- [Homepage content](../../specs/001-business-homepage/references/business-homepage-content.md): historical 001 first draft with explicit provisional and deferred items.
 - [Visual project specification](../../specs/001-business-homepage/references/business-project-visual-spec.md): proposed presentation, case-study workstream and historical accuracy register (§7).
 - [Homepage wireframes](../../specs/001-business-homepage/references/business-homepage-wireframes.html): illustrative layout, not approved branding.
 - `business-website-review-handoff(1).md`: prior decisions and factual/confidentiality considerations.
 - Owner-authored raw narratives, existing TypeScript project modules and CVs: evidence sources, not automatic publication permission.
 
-The homepage reference files are bundled with the feature; historical handoffs and evidence remain separate source materials. Review the AutoDash pilot before extending the approach to other case studies. Final featured selection remains with the owner. See project-level decisions for status and sequencing.
+The homepage reference files are bundled with retired 001; they do not
+authorise its implementation or publication. Historical handoffs and evidence
+remain separate source materials. Review the AutoDash pilot before extending
+the approach to other case studies. Final featured selection remains with the
+owner. See project-level decisions for status and sequencing.
