@@ -4,6 +4,11 @@
 
 **Revision:** 5 December 2026 — owner clarification: the existing technology carousel must be retained as evidence of prior experience, not a limitation on technologies or enquiries. H07 placement/layout and exact wording remain proposals.
 
+**Owner revision, 6 December 2026:** The proposed H07 technology-requirements
+contact button shown below is superseded and must not be rendered. Keep other
+contact actions. Place the emerald pause control above the carousel, aligned
+to the end.
+
 ## 0 · Read this package
 
 | File                                                      | Role                                                                                                                         |

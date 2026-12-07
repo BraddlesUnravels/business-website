@@ -25,6 +25,7 @@ references: ["https://playwright.dev/docs/best-practices"]
 ## Write and run the tests
 
 - Choose cases by risk and existing coverage. Use behaviour-focused names. Prefer `should <behaviour>` for new suites unless local conventions differ.
+- Prefer semantic locators and stable structure (`getByRole`, associated labels, landmarks, and intentional IDs) over selecting elements by incidental copy or ordinal position, such as `getByText("...").first()`. Assert exact wording only when the wording itself is an approved contract; keep those content checks separate from interaction targeting and derive expected copy independently from its approved source.
 - Use deterministic, isolated fixtures. Control time where relevant, restore mocks and globals, and clean up resources owned by the test.
 - Derive expected results independently of production logic. For example, check a paginated response against known ordered identifiers or an independent query.
 - Prefer real, inexpensive dependencies. Stub external or nondeterministic services where needed. Assert interactions when the interaction itself is part of the contract.

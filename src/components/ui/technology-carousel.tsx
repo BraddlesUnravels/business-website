@@ -1,4 +1,9 @@
-import { component$, useStylesScoped$ } from "@builder.io/qwik";
+import {
+  component$,
+  Slot,
+  useSignal,
+  useStylesScoped$,
+} from "@builder.io/qwik";
 // Logos
 import javascriptIcon from "~/media/logos/JS-logo.svg?url&no-inline";
 import typescriptIcon from "~/media/logos/typescript-logo.svg?url&no-inline";
@@ -66,6 +71,8 @@ const carouselCopies = [
 ] as const;
 
 export const TechnologyCarousel = component$(() => {
+  const paused = useSignal(false);
+
   useStylesScoped$(`
     .carousel-stage {
       position: relative;
@@ -86,6 +93,10 @@ export const TechnologyCarousel = component$(() => {
 
     .carousel-list--duplicate {
       animation-delay: -22.5s;
+    }
+
+    .carousel[data-paused="true"] .carousel-list {
+      animation-play-state: paused;
     }
 
     .technology-card {
@@ -116,9 +127,35 @@ export const TechnologyCarousel = component$(() => {
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .carousel-stage {
+        height: auto;
+      }
+
       .carousel-list {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+        width: 100%;
+        gap: 1.5rem;
+        padding-right: 0;
         animation: none;
         transform: none;
+        will-change: auto;
+      }
+
+      .technology-card {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+      }
+
+      .technology-card span {
+        white-space: normal;
+      }
+
+      #carousel-left-fade,
+      #carousel-right-fade {
+        display: none;
       }
 
       .carousel-list--duplicate {
@@ -130,21 +167,34 @@ export const TechnologyCarousel = component$(() => {
   return (
     <div
       class="carousel relative w-full overflow-hidden py-5"
+      role="region"
       aria-label="Technologies used"
+      data-paused={paused.value ? "true" : "false"}
     >
-      <div
-        id="carousel-left-fade"
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 left-0 z-10 w-30 bg-linear-to-r from-[#070a10bb] to-transparent"
-      />
-
-      <div
-        id="carousel-right-fade"
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 right-0 z-10 w-30 bg-linear-to-l from-[#070a10bb] to-transparent"
-      />
-
+      <div class="flex flex-col items-end justify-between gap-4 pr-2 pb-4 sm:flex-row">
+        <Slot />
+        <button
+          type="button"
+          aria-pressed={paused.value}
+          onClick$={() => {
+            paused.value = !paused.value;
+          }}
+          class="min-h-11 shrink-0 rounded-full border border-emerald-400/40 px-4 py-2 text-sm text-emerald-300 hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 motion-reduce:hidden"
+        >
+          Pause animation
+        </button>
+      </div>
       <div class="carousel-stage">
+        <div
+          id="carousel-left-fade"
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 left-0 z-10 w-30 bg-linear-to-r from-[#070a10bb] to-transparent"
+        />
+        <div
+          id="carousel-right-fade"
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 right-0 z-10 w-30 bg-linear-to-l from-[#070a10bb] to-transparent"
+        />
         {carouselCopies.map(({ id, isDuplicate }) => (
           <div
             key={id}

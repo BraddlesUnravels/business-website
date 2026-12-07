@@ -221,7 +221,7 @@ I understand that development work often takes place alongside everyday business
 
 Proposed copy: These are some of the technologies I’ve worked with across front-end development, APIs, databases and cloud infrastructure. I choose technologies to suit the project, not the other way around. If you use something different or aren’t sure what you need, we can discuss your requirements and explore suitable options during the free initial phone consultation.
 
-Proposed action: Discuss your technology requirements — link to `/#contact` for the free initial phone consultation.
+Proposed action (superseded by owner direction on 6 December 2026): Discuss your technology requirements — link to `/#contact` for the free initial phone consultation. Do not render this button.
 
 Evidence and presentation (owner requirement): reuse the existing technology carousel once in this area, with the existing verified catalogue and accessible/reduced-motion behaviour. The carousel is representative of prior experience, not an exhaustive list, eligibility filter or predetermined project stack. The consultation establishes project fit; do not imply every technology is supported. Representative documented technologies include TypeScript, JavaScript, React, Next.js, Qwik, Node.js, Express, SQL Server, PostgreSQL, Docker, Azure, GitHub Actions and Bicep. No proficiency ratings or unverified AI platform badges.
 

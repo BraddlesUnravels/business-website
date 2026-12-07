@@ -132,7 +132,7 @@ description }`. No schema framework, CMS, new loader, dynamic fetch or client
   source, normalise `tel:` URI and show a useful copyable value where suitable.
   If unavailable, leave phone acceptance blocked; no guessed number, disabled
   fake action or invented domain mailbox. Report the exact missing decision.
-- H07 retains the existing TechnologyCarousel as a supporting visual. Use the existing source of technology entries; do not infer expertise levels or restrict enquiries to the displayed tools. Give the carousel sufficient width, keep its surrounding explanatory copy and link the consultation invitation to `/#contact` using a real anchor. H07 placement and revised wording are proposed; retaining the carousel and non-exclusive framing are owner requirements.
+- H07 retains the existing TechnologyCarousel as a supporting visual. Use the existing source of technology entries; do not infer expertise levels or restrict enquiries to the displayed tools. Give the carousel sufficient width and keep its surrounding explanatory copy. Per the owner revision of 6 December 2026, omit the proposed H07 consultation button; keep other contact actions and position the emerald pause control above the carousel at the end. H07 wording remains provisional; retaining the carousel and non-exclusive framing are owner requirements.
 - H07 uses the existing Access Control Demo case-study route and public repo
   destinations only after verification. No bypass of invitation gate, no real
   external demo calls in tests, no public claims of commercial AI projects.

@@ -88,6 +88,12 @@ approved decisions. Neither authorises implementation independently.
 No changes to approved copy, featured selection, application, repository
 instructions, infrastructure or deployment are made by this register.
 
+## Deferred homepage design idea
+
+On 6 December 2026 the owner suggested exploring a classy homepage broken into
+three screens that fit together naturally. Revisit this tomorrow as a design
+idea, not an approved change or implementation instruction.
+
 ## Constitution ratification record
 
 The owner ratified the revised constitution on 5 December 2026 as its initial
