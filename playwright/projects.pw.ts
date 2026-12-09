@@ -170,9 +170,20 @@ test.describe("Mobile navigation", () => {
     await expect(
       page
         .locator("#mobile-navigation-links")
-        .getByRole("link", { name: "Projects" }),
+        .getByRole("link", { name: "Services" }),
     ).toBeFocused();
     await page.keyboard.press("Tab");
+    await expect(
+      page
+        .locator("#mobile-navigation-links")
+        .getByRole("link", { name: "Selected Work" }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(
+      page
+        .locator("#mobile-navigation-links")
+        .getByRole("link", { name: "About" }),
+    ).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/about\/approach$/);
     await expect(page.locator("h1")).toBeVisible();
@@ -190,7 +201,7 @@ test.describe("Mobile navigation", () => {
       const desktop = page.locator("#desktop-navigation");
       await toggle.click();
       if (focused === "link")
-        await links.getByRole("link", { name: "Projects" }).focus();
+        await links.getByRole("link", { name: "Services" }).focus();
       else await toggle.focus();
       await expect(links).toBeVisible();
       await page.setViewportSize({ width: 961, height: 844 });

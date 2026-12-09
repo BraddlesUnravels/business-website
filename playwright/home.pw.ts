@@ -177,7 +177,7 @@ test.describe("Home page", () => {
     await expect(github).toHaveCSS("outline-color", "rgb(120, 207, 255)");
     await expect(github).toHaveAttribute(
       "href",
-      "https://github.com/braddlesunravels",
+      "https://github.com/BraddlesUnravels",
     );
   });
 
