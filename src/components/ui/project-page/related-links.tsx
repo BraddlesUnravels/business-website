@@ -12,7 +12,9 @@ export const ProjectRelatedLinks = component$<{
     <div class="mx-auto w-full px-5 py-16 sm:px-8 lg:px-10">
       <Typography
         as="p"
-        class="text-brand font-mono text-xs font-semibold tracking-[0.16em] uppercase"
+        variant="x-small"
+        tone="brand"
+        class="font-mono font-semibold tracking-[0.16em] uppercase"
       >
         Continue exploring
       </Typography>

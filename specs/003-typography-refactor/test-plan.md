@@ -2,7 +2,9 @@
 
 **Status**: Test design referenced by the specification and complete task set
 approved by the owner on 2026-12-09; see [approval](spec.md#approval).
-Tests are not yet implemented; explicit implementation authority remains required.
+Tests were implemented and verified under the owner's 10 December 2026 local
+execution authority; see the [work record](../../.project/work-records/TY-003-coordinator.md).
+The following remains the authoritative focused regression design.
 
 Prefer a small number of strong behavioural test families, not a test per
 caller or a variant × element × tone × viewport Cartesian product. Extend

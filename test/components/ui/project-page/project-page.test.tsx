@@ -74,6 +74,18 @@ describe("ProjectSection", () => {
     expect(steps).toHaveLength(2);
     expect(steps[0]?.textContent).toContain("Request verification");
     expect(steps[1]?.textContent).toContain("Resume action");
+    const contextualText = screen.querySelectorAll(
+      "li > span:not([aria-hidden])",
+    );
+    const bullet = Array.from(contextualText).find(
+      (element) => element.textContent === "Subsection bullet",
+    );
+    expect(bullet?.classList.contains("text-ink-soft")).toBe(true);
+    for (const step of steps) {
+      expect(step.lastElementChild?.classList.contains("text-ink-soft")).toBe(
+        true,
+      );
+    }
   });
 
   it.each(["missing", "empty"])(

@@ -5,8 +5,9 @@
 **Created**: 2026-12-09
 
 **Status**: Owner-approved revision 3, 9 December 2026, incorporating architect
-assessment TY-A01–TY-A03 and the completed planning artifacts. Implementation,
-commits, push, merge, publication and release remain unauthorised.
+assessment TY-A01–TY-A03 and the completed planning artifacts. The owner
+authorised local implementation on 10 December 2026 by requesting completion of
+spec 003. Commits, push, merge, publication and release remain unauthorised.
 
 **Input**: Refactor Typography so that variants map to the correct elements,
 with `as` as an optional override when needed, and let the component handle
@@ -26,6 +27,12 @@ typography-preservation boundary. It does not declare 002 complete, waive
 verification, mark tasks complete or grant implementation/integration/release
 authority. Explicit implementation authority and candidate/ownership checks
 remain required before code changes.
+
+The subsequent request, "Please complete spec 003", authorises local execution
+of the approved task set. Candidate and ownership checks, verification and
+acceptance evidence are recorded in
+[TY-003-coordinator.md](../../.project/work-records/TY-003-coordinator.md).
+This does not grant integration or release authority or declare 002 accepted.
 
 ## Clarifications
 

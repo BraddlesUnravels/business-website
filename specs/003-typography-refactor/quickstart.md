@@ -1,9 +1,9 @@
 # Quickstart: Typography validation
 
-**Status**: Future implementation validation guide. These commands do not grant
-implementation or release authority. The specification and all tasks are
-[owner-approved](spec.md#approval); runtime gates have not been run and final
-screenshots/contrast results have not been produced.
+**Status**: Repeatable implementation validation guide. These commands do not
+grant implementation or release authority. Local execution was separately
+authorised on 10 December 2026; runtime gates, screenshots and contrast evidence
+are recorded in [TY-003-coordinator.md](../../.project/work-records/TY-003-coordinator.md).
 
 ## 1. Preconditions and baseline
 

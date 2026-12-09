@@ -58,6 +58,23 @@ describe("MediaPlayer SSR", () => {
 });
 
 describe("MediaPlayer rendering", () => {
+  it("should keep muted caption text inside its referenced figcaption", async () => {
+    const { render, screen } = await createDOM();
+    await render(
+      <MediaPlayer src="/any.mp4" title="Workflow" caption="Caption probe" />,
+    );
+    const caption = screen.querySelector("figcaption")!;
+    expect(screen.querySelectorAll("figcaption")).toHaveLength(1);
+    expect(
+      screen.querySelector("video")?.getAttribute("aria-describedby"),
+    ).toBe(caption.id);
+    expect(caption.children).toHaveLength(1);
+    expect(caption.firstElementChild?.tagName).toBe("SPAN");
+    expect(
+      caption.firstElementChild?.classList.contains("text-ink-muted"),
+    ).toBe(true);
+    expect(caption.textContent).toBe("Caption probe");
+  });
   it("should show the failed video's direct link and clears the message for a new source", async () => {
     const { render, screen, userEvent } = await createDOM();
     await render(<SourceChangingPlayer />);

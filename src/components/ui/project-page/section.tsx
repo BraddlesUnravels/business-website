@@ -7,8 +7,6 @@ import type {
   ProjectSubsection as SubsectionData,
 } from "~/content/types";
 
-// TODO: break up into smaller components
-
 const BulletPoint = () => (
   <span
     aria-hidden="true"
@@ -21,7 +19,8 @@ const Subsection = component$<{ subsection: SubsectionData }>(
     <section class="border-line-project border-l pl-5 sm:pl-7">
       <Typography
         as="h3"
-        class="font-display text-ink text-xl font-semibold tracking-[-0.02em]"
+        variant="body-large"
+        class="font-display leading-(--text-xl--line-height) font-semibold tracking-[-0.02em]"
       >
         {subsection.title}
       </Typography>
@@ -37,7 +36,9 @@ const Subsection = component$<{ subsection: SubsectionData }>(
           {subsection.bullets.map((item) => (
             <li key={item} class="text-ink-soft flex gap-3 text-base">
               <BulletPoint />
-              <Typography as="span">{item}</Typography>
+              <Typography as="span" tone="soft">
+                {item}
+              </Typography>
             </li>
           ))}
         </ul>
@@ -50,7 +51,9 @@ const Subsection = component$<{ subsection: SubsectionData }>(
               <span class="border-line-chip bg-surface-chip text-brand-bright flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold">
                 {index + 1}
               </span>
-              <Typography as="span">{item}</Typography>
+              <Typography as="span" tone="soft">
+                {item}
+              </Typography>
             </li>
           ))}
         </ol>

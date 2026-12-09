@@ -191,6 +191,53 @@ computed colours and contrast must be captured before and after implementation.
 
 ## Completeness and acceptance
 
+### Final dispositions, 10 December 2026
+
+All row actions above have been implemented as written, with no additional
+callers, aliases or compatibility names. Two no-edit source files
+(`experience-list.tsx` and project-page `header.tsx`) retain all planned
+semantics; unchanged uses in other files also consume the new shared contract.
+The inventory remains 64 sites across 15 files. The helper, theme tokens,
+fonts, native controls, copy and destinations remain unchanged.
+
+| Inventory group                               | Final disposition and evidence                                                                                                                                                                                                                              |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero (5)                                      | Brand tones, retained responsive display, paragraph proof values, redundant defaults removed; homepage render test, B1/B2 and all-width style comparison.                                                                                                   |
+| Homepage sections (26)                        | Success tones, approved consultation-note shade, redundant defaults removed; existing copy/heading/action tests, all-width style/colour comparison.                                                                                                         |
+| Feature list (3), experience list (1)         | Brand eyebrow migrated; heading/description and meaningful supporting h2 override retained; actual homepage rendering and keyboard/browser checks.                                                                                                          |
+| Featured cards (6), supporting cards (7)      | Standard tones/sizes with exceptional leading/tracking retained; supporting label/arrow accent corrected; every rendered card at three widths and hover/focus contrast.                                                                                     |
+| Metrics (2), project header (1)               | Brand/soft tones and meaningful span retained; category needs no edit; desktop metric rendering and all-route font comparison.                                                                                                                              |
+| Subsections (3)                               | Equivalent xl heading with theme leading; soft inline bullets/steps explicitly set. Real headings verified on detail routes; bullet/step branches are not populated by current route content and are verified by the focused ProjectSection render fixture. |
+| Technologies (1), reflection (2), related (1) | Bespoke lg, theme-xs labels, paragraph reflection with theme-2xl leading retained; all-route font and semantic comparison.                                                                                                                                  |
+| SectionHeading (2)                            | Redundant h2 removed, muted optional description retained; focused shared-heading render fixture covers this currently unused route context.                                                                                                                |
+| Media (1), footer (3)                         | Muted caption with unchanged figcaption/video relationship; default footer ink and muted legal, nested native ABN untouched; focused render, actual caller token mutation, media tests and contrast.                                                        |
+
+All 39 baseline/final documents have identical text, heading levels/order,
+destinations, response status, font family/size/weight/leading/tracking/casing
+and text-element bounds (within 1 CSS px). Only the ledger's approved effective
+colours changed; in particular theme-brand/soft utility-to-tone migrations
+remain visually equivalent. No clipping, overlap or document overflow was
+introduced. Full evidence and contrast minima are in the TY-003 work record;
+screenshots and machine-readable measurements are retained in the session.
+
+### Implementation baseline refresh, 10 December 2026
+
+HEAD `62c2104ac0f307b3bd17e484d2f85b166c778c4b` retains the source at
+the recorded 002 candidate `a929afb7c68201adb073abba005be950f885b086`.
+Source-wide import/JSX inspection confirms the same 64 uses in 15 caller files,
+without aliases, dynamic component references or caller prop spreads. Every
+row above remains applicable. The hero proof list will receive the optional
+`hero-proof-points` ID; no other targeting API is needed.
+
+Baseline production rendering was captured for all 13 listed routes at all
+three widths (39 documents), including text, headings, destinations, font
+properties, ancestor surfaces and full-page screenshots. No document overflow
+was detected. Artifacts live in the session's `files/typography-baseline/`.
+Baseline source/merge examination confirms the documented size-replacement
+leading behaviour: preserve theme-xl leading for subsection headings,
+theme-2xl leading for reflections and theme-xs/sm leading for migrated labels
+and evidence. No merge-helper change is justified.
+
 Before editing, rerun a source-wide search for opening Typography JSX and its
 imports/aliases; inspect any additions rather than enforcing a permanent count
 of 64. Search for dynamic/spread usage as well as literal props. The inspected

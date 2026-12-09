@@ -7,8 +7,8 @@
 **Status**: Delivery design for the specification and all tasks approved by the
 owner on 9 December 2026; see [approval](spec.md#approval). The documented tone
 mappings, colour ledger and bounded 002 exception are included. Explicit
-implementation authority remains required; no commits or publication are
-authorised.
+implementation authority was subsequently granted on 10 December 2026 by the
+owner's request to complete spec 003; no commits or publication are authorised.
 
 ## Summary
 
@@ -50,15 +50,15 @@ Constitution 1.0.0 is owner-ratified. Detailed standards retain their separately
 stated proposed status; follow the repository's applicable workflow and
 TypeScript, UI, testing and agent-operation guidance consistently with it.
 
-| Principle                        | Pre-design assessment                                                        | Post-design assessment                                                                                                                                                                               |
-| -------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I–II: purpose and evidence       | Preserve public wording, destinations and business identity.                 | PASS: inventory concerns presentation and semantics only; no copy or historical claim changes.                                                                                                       |
-| III: specification and authority | At planning time, specification and design were drafts.                      | PASS: specification and all tasks, with this delivery design, approved 9 December 2026. Implementation gate remains CLOSED pending explicit implementation authority and candidate/ownership checks. |
-| IV: simplicity                   | Existing component and merge helper already provide the right structure.     | PASS: typed maps, existing helper and local caller edits; no generic polymorphic framework or compatibility layer.                                                                                   |
-| V: contracts and ownership       | Theme tokens and strict TypeScript remain authoritative.                     | PASS: [data model](data-model.md) and [UI contract](contracts/typography.md) reference spec mappings; no copied palette, separate size prop or state.                                                |
-| VI: accessibility/performance    | Preserve heading context, inline semantics, fluid sizes and variant details. | PASS in design: effective-colour inventory, all-route reflow, computed-style and contrast checks required before acceptance. Runtime evidence is not yet obtained.                                   |
-| VII: isolation/authority         | Business repository, branch and remote inspected.                            | PASS: local documentation only; preserve concurrent work. No push, merge, release, infrastructure or employment-portfolio work.                                                                      |
-| VIII: verification               | Existing DOM tests cannot prove computed CSS alone.                          | PASS in design: separate unit/type/browser layers, baseline comparison, full CI and separate exact-candidate review are explicit tasks. No inherited testing waiver.                                 |
+| Principle                        | Pre-design assessment                                                        | Post-design assessment                                                                                                                                                                       |
+| -------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I–II: purpose and evidence       | Preserve public wording, destinations and business identity.                 | PASS: inventory concerns presentation and semantics only; no copy or historical claim changes.                                                                                               |
+| III: specification and authority | At planning time, specification and design were drafts.                      | PASS: specification and delivery tasks approved 9 December 2026; local implementation authorised 10 December. Candidate and ownership checks passed at HEAD 62c2104; see TY-003 work record. |
+| IV: simplicity                   | Existing component and merge helper already provide the right structure.     | PASS: typed maps, existing helper and local caller edits; no generic polymorphic framework or compatibility layer.                                                                           |
+| V: contracts and ownership       | Theme tokens and strict TypeScript remain authoritative.                     | PASS: [data model](data-model.md) and [UI contract](contracts/typography.md) reference spec mappings; no copied palette, separate size prop or state.                                        |
+| VI: accessibility/performance    | Preserve heading context, inline semantics, fluid sizes and variant details. | PASS in design: effective-colour inventory, all-route reflow, computed-style and contrast checks required before acceptance. Runtime evidence is not yet obtained.                           |
+| VII: isolation/authority         | Business repository, branch and remote inspected.                            | PASS: local documentation only; preserve concurrent work. No push, merge, release, infrastructure or employment-portfolio work.                                                              |
+| VIII: verification               | Existing DOM tests cannot prove computed CSS alone.                          | PASS in design: separate unit/type/browser layers, baseline comparison, full CI and separate exact-candidate review are explicit tasks. No inherited testing waiver.                         |
 
 No constitutional exception is proposed. Design approval is not execution
 authority or permission to work around the constitution. Feature 002's task file

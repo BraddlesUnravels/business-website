@@ -1,8 +1,9 @@
 # UI Contract: Typography
 
 **Status**: Contract referenced by the owner-approved specification and task
-set; see [approval](../spec.md#approval). Explicit implementation authority
-remains required.
+set; see [approval](../spec.md#approval). Local implementation was separately
+authorised on 10 December 2026; see the
+[work record](../../../.project/work-records/TY-003-coordinator.md).
 
 **Boundary**: `Typography` exported from
 `src/components/ui/typography.tsx`, consumed by this repository's Qwik JSX.

@@ -5,11 +5,10 @@ import { Typography } from "~/components/ui/typography";
 
 export default component$(() => (
   <header id="header-intro" class="scroll-mt-24 py-10 lg:py-20">
-    <Typography variant="eyebrow" class="text-brand">
+    <Typography variant="eyebrow" tone="brand">
       {hero.eyebrow}
     </Typography>
     <Typography
-      as="h1"
       variant="display"
       class="mt-5 text-5xl sm:text-6xl lg:mt-8 lg:text-7xl"
     >
@@ -18,7 +17,7 @@ export default component$(() => (
     </Typography>
     <div class="mt-8 grid max-w-5xl gap-6 lg:mt-12">
       {hero.paragraphs.map((paragraph) => (
-        <Typography key={paragraph} as="p" variant="body-large">
+        <Typography key={paragraph} variant="body-large">
           {paragraph}
         </Typography>
       ))}
@@ -31,15 +30,16 @@ export default component$(() => (
         {hero.secondaryAction}
       </a>
     </div>
-    <ul class="mt-10 grid gap-6 border-y border-white/8 py-6 sm:grid-cols-3">
+    <ul
+      id="hero-proof-points"
+      class="mt-10 grid gap-6 border-y border-white/8 py-6 sm:grid-cols-3"
+    >
       {hero.proofPoints.map((point) => (
         <li key={point.value}>
-          <Typography as="p" variant="heading-3" class="text-brand">
+          <Typography as="p" variant="heading-3" tone="brand">
             {point.value}
           </Typography>
-          <Typography as="p" class="mt-1">
-            {point.label}
-          </Typography>
+          <Typography class="mt-1">{point.label}</Typography>
         </li>
       ))}
     </ul>
