@@ -1,5 +1,6 @@
 import { expect, test } from "./support/test";
 import type { Locator } from "@playwright/test";
+import { waitForScrollToSettle } from "./support/scroll";
 
 const contrastRatio = (first: string, second: string) => {
   const luminance = (colour: string) => {
@@ -354,6 +355,7 @@ test.describe("Constrained image caption", () => {
       )
       .toBe(true);
     expect(await page.evaluate(() => window.scrollY)).toBe(pageScroll);
+    await waitForScrollToSettle(footer);
     await actual.tap();
     const fit = dialog.getByRole("button", { name: "Fit" });
     await expect(fit).toBeVisible();
@@ -374,6 +376,7 @@ test.describe("Constrained image caption", () => {
     await expect
       .poll(() => area.evaluate((element) => element.scrollLeft))
       .toBeGreaterThan(0);
+    await waitForScrollToSettle(area);
     const imageX = imageBox.x + imageBox.width / 2;
     await cdp.send("Input.dispatchTouchEvent", {
       type: "touchStart",
@@ -390,6 +393,7 @@ test.describe("Constrained image caption", () => {
     await expect
       .poll(() => area.evaluate((element) => element.scrollTop))
       .toBeGreaterThan(0);
+    await waitForScrollToSettle(area);
     await fit.tap();
     await dialog.getByRole("button", { name: "Close image preview" }).tap();
     await expect(opener).toBeFocused();
@@ -473,6 +477,7 @@ for (const width of [320, 390]) {
         await expect
           .poll(() => area.evaluate((element) => element.scrollLeft))
           .toBeGreaterThan(0);
+        await waitForScrollToSettle(area);
         const x = box.x + box.width / 2;
         await cdp.send("Input.dispatchTouchEvent", {
           type: "touchStart",
@@ -489,6 +494,7 @@ for (const width of [320, 390]) {
         await expect
           .poll(() => area.evaluate((element) => element.scrollTop))
           .toBeGreaterThan(0);
+        await waitForScrollToSettle(area);
         await fit.tap();
         await expect(actual).toHaveAttribute("aria-pressed", "false");
         await dialog.getByRole("button", { name: "Close image preview" }).tap();

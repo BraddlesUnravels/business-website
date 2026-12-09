@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./support/test";
+import { waitForScrollToSettle } from "./support/scroll";
 
 const leadVideo = "header video";
 
@@ -258,6 +259,7 @@ test.describe("Touch image viewer", () => {
       .poll(() => area.evaluate((element) => element.scrollLeft))
       .toBeGreaterThan(0);
     expect(await page.evaluate(() => window.scrollY)).toBe(pageScroll);
+    await waitForScrollToSettle(area);
     await fit.tap();
     await expect(actual).toHaveAttribute("aria-pressed", "false");
     await dialog.getByRole("button", { name: "Close image preview" }).tap();
