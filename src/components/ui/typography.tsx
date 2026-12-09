@@ -1,14 +1,14 @@
 import { component$, Slot, type JSX } from "@builder.io/qwik";
 import { twMerge } from "~/lib/tw-merge";
 
-type TypographyElement = "h1" | "h2" | "h3" | "p" | "span" | "div";
+type TypographyElement =
+  "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span" | "div";
 
 type TypographyVariant =
   | "display"
   | "heading-1"
   | "heading-2"
   | "heading-3"
-  | "header-text"
   | "body-large"
   | "body"
   | "small"
@@ -19,14 +19,14 @@ type TypographyVariant =
 
 type TypographyTone =
   | "default"
+  | "soft"
   | "muted"
   | "accent"
-  | "emerald"
-  | "teal"
   | "brand"
+  | "brand-muted"
   | "brand-bright"
-  | "brand-sec"
-  | "brand-sec-bright";
+  | "success"
+  | "on-brand";
 
 interface TypographyProps extends Pick<
   JSX.IntrinsicElements["span"],
@@ -50,7 +50,6 @@ const variants: Record<TypographyVariant, string> = {
   "heading-1": "text-5xl font-semibold leading-tight tracking-[-0.04em]",
   "heading-2": "text-4xl font-semibold leading-tight tracking-[-0.035em]",
   "heading-3": "text-2xl font-semibold leading-tight tracking-[-0.025em]",
-  "header-text": "text-header",
   "body-large": "text-xl leading-8",
   body: "text-base leading-7",
   small: "text-sm",
@@ -61,15 +60,15 @@ const variants: Record<TypographyVariant, string> = {
 };
 
 const tones: Record<TypographyTone, string> = {
-  default: "text-zinc-100",
-  muted: "text-zinc-400",
-  accent: "text-indigo-300",
-  emerald: "text-emerald-400",
-  teal: "text-green-200",
+  default: "text-ink",
+  soft: "text-ink-soft",
+  muted: "text-ink-muted",
+  accent: "text-accent",
   brand: "text-brand",
-  "brand-bright": "brand-bright",
-  "brand-sec": "text-brand-secondary",
-  "brand-sec-bright": "text-brand-secondary-bright",
+  "brand-muted": "text-brand-muted",
+  "brand-bright": "text-brand-bright",
+  success: "text-success",
+  "on-brand": "text-ink-on-brand",
 };
 
 const defaultElements: Record<TypographyVariant, TypographyElement> = {
@@ -77,7 +76,6 @@ const defaultElements: Record<TypographyVariant, TypographyElement> = {
   "heading-1": "h1",
   "heading-2": "h2",
   "heading-3": "h3",
-  "header-text": "h3",
   "body-large": "p",
   body: "p",
   small: "p",
@@ -97,12 +95,14 @@ export const Typography = component$<TypographyProps>((props) => {
     ...attributes
   } = props;
   const Component = as ?? defaultElements[variant];
-  const alignment =
-    align === "center"
-      ? "text-center"
-      : align === "right"
-        ? "text-right"
-        : undefined;
+  let alignment: string | undefined;
+  if (align === "left") {
+    alignment = "text-left";
+  } else if (align === "center") {
+    alignment = "text-center";
+  } else if (align === "right") {
+    alignment = "text-right";
+  }
 
   const className = twMerge(
     variants[variant],

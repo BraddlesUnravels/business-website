@@ -11,12 +11,13 @@ export const StatCard = component$<{ metric: ProjectMetric }>(({ metric }) => (
       <Typography
         as="span"
         variant="body-large"
-        class="text-brand block leading-snug font-semibold tracking-tight wrap-anywhere"
+        tone="brand"
+        class="block leading-snug font-semibold tracking-tight wrap-anywhere"
       >
         {metric.value}
       </Typography>
       {metric.description && (
-        <Typography variant="small" class="text-ink-soft mt-2">
+        <Typography variant="small" tone="soft" class="mt-2">
           {metric.description}
         </Typography>
       )}

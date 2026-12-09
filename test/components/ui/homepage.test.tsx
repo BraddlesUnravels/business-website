@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { createDOM } from "@builder.io/qwik/testing";
 import { describe, expect, it } from "vitest";
 import PageHeader from "~/components/ui/home-page-header";
+import { SectionHeading } from "~/components/ui/section-heading";
 import {
   Consultation,
   Contact,
@@ -40,6 +41,21 @@ const publicParagraphs = (number: number) =>
     );
 
 describe("Business homepage", () => {
+  it("should preserve shared heading semantics and muted description text", async () => {
+    const { render, screen } = await createDOM();
+    await render(
+      <SectionHeading
+        id="section-probe"
+        title="Section probe"
+        description="Description probe"
+      />,
+    );
+    expect(screen.querySelector("h2")?.id).toBe("section-probe");
+    const description = screen.querySelector("p")!;
+    expect(description.textContent).toBe("Description probe");
+    expect(description.classList.contains("text-ink-muted")).toBe(true);
+  });
+
   it("should render complete approved copy, counts and semantic headings", async () => {
     const { render, screen } = await createDOM();
     await render(

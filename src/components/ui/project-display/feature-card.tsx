@@ -32,27 +32,25 @@ const twFeaturedLink = twMerge([
 export default component$<CardProps>(({ project, index }) => (
   <Link href={project.path} class={twFeaturedLink}>
     <div class="flex items-start justify-between gap-4">
-      <Typography variant="eyebrow" class="text-brand tracking-wide">
+      <Typography variant="eyebrow" tone="brand" class="tracking-wide">
         {project?.category}
       </Typography>
 
       <Typography
         aria-hidden="true"
         variant="eyebrow"
-        class="text-brand-muted tracking-wide"
+        tone="brand-muted"
+        class="tracking-wide"
       >
         {String(index + 1).padStart(2, "0")}
       </Typography>
     </div>
 
-    <Typography as="h3" variant="heading-3" class="mt-6">
+    <Typography variant="heading-3" class="mt-6">
       {project.title}
     </Typography>
 
-    <Typography
-      as="p"
-      class="text-ink-soft mt-4 max-w-xl text-base leading-relaxed"
-    >
+    <Typography tone="soft" class="mt-4 max-w-xl leading-relaxed">
       {project.description}
     </Typography>
 

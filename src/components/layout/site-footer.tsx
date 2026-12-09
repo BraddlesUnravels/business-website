@@ -29,10 +29,10 @@ export default component$(() => {
       <ContentContainer>
         <div class="flex flex-col items-start gap-4 pt-5 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:py-5 lg:grid lg:grid-cols-2 lg:items-end lg:gap-8">
           <div id="site-footer-author" class="flex flex-col gap-1">
-            <Typography variant="small" tone="default" class="text-zinc-100">
+            <Typography variant="small" tone="default">
               {siteConfig.name}
             </Typography>
-            <Typography variant="small" tone="default" class="text-zinc-100">
+            <Typography variant="small" tone="default">
               {siteConfig.professionalTitle}
               {" · "}
               <span id="site-footer-abn" class="text-zinc-400">

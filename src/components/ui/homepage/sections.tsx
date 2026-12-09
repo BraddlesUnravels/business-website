@@ -25,16 +25,16 @@ const SectionIntro = component$<{
 }>(({ eyebrow, heading, paragraphs }) => (
   <div class="max-w-5xl">
     {eyebrow && (
-      <Typography variant="eyebrow" tone="emerald">
+      <Typography variant="eyebrow" tone="success">
         {eyebrow}
       </Typography>
     )}
-    <Typography as="h2" variant="heading-2" class="mt-5">
+    <Typography variant="heading-2" class="mt-5">
       {heading}
     </Typography>
     <div class="mt-6 grid gap-5">
       {paragraphs.map((paragraph) => (
-        <Typography key={paragraph} as="p" variant="body-large">
+        <Typography key={paragraph} variant="body-large">
           {paragraph}
         </Typography>
       ))}
@@ -60,14 +60,10 @@ export const Services = component$(() => (
               "border-emerald-400/40 md:col-span-2",
           ]}
         >
-          <Typography as="h3" variant="heading-3">
-            {service.title}
-          </Typography>
-          <Typography as="p" class="mt-4">
-            {service.description}
-          </Typography>
+          <Typography variant="heading-3">{service.title}</Typography>
+          <Typography class="mt-4">{service.description}</Typography>
           {service.kind === "initial-consultation" && (
-            <Typography as="p" class="mt-4 font-semibold text-emerald-300">
+            <Typography tone="success" class="mt-4 font-semibold">
               {service.note}
             </Typography>
           )}
@@ -104,30 +100,19 @@ export const Process = component$(() => (
     <ol class="mt-8 grid gap-5 md:grid-cols-3">
       {process.stages.map((stage) => (
         <li key={stage.id} class={cardClass}>
-          <Typography
-            as="span"
-            variant="eyebrow"
-            tone="emerald"
-            aria-hidden="true"
-          >
+          <Typography variant="eyebrow" tone="success" aria-hidden="true">
             {stage.number}
           </Typography>
-          <Typography as="h3" variant="heading-3" class="mt-3">
+          <Typography variant="heading-3" class="mt-3">
             {stage.title}
           </Typography>
-          <Typography as="p" class="mt-4">
-            {stage.description}
-          </Typography>
+          <Typography class="mt-4">{stage.description}</Typography>
         </li>
       ))}
     </ol>
     <div class="mt-8 max-w-5xl">
-      <Typography as="h3" variant="heading-3">
-        {process.closingHeading}
-      </Typography>
-      <Typography as="p" class="mt-4">
-        {process.closing}
-      </Typography>
+      <Typography variant="heading-3">{process.closingHeading}</Typography>
+      <Typography class="mt-4">{process.closing}</Typography>
       <a href="/#contact" class={[homepageActionClass, "mt-6"]}>
         {process.action}
       </a>
@@ -145,12 +130,8 @@ export const WorkingTogether = component$(() => (
     <ul class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       {workingTogether.reasons.map((reason) => (
         <li key={reason.id} id={reason.id} class={cardClass}>
-          <Typography as="h3" variant="heading-3">
-            {reason.title}
-          </Typography>
-          <Typography as="p" class="mt-4">
-            {reason.description}
-          </Typography>
+          <Typography variant="heading-3">{reason.title}</Typography>
+          <Typography class="mt-4">{reason.description}</Typography>
         </li>
       ))}
     </ul>
@@ -164,32 +145,32 @@ export const TechnicalCredibility = component$(() => (
       paragraphs={[technicalCredibility.intro]}
     />
     <div class="mt-8 min-w-0 border-y border-white/10 py-6">
-      <Typography as="h3" variant="heading-3">
+      <Typography variant="heading-3">
         {technicalCredibility.technologies.title}
       </Typography>
       <TechnologyCarousel>
-        <Typography as="p" class="max-w-prose min-w-0 flex-1">
+        <Typography class="max-w-prose min-w-0 flex-1">
           {technicalCredibility.technologies.description}
         </Typography>
       </TechnologyCarousel>
     </div>
     <div class="mt-6 grid gap-5 lg:grid-cols-3">
       <div class={cardClass}>
-        <Typography as="h3" variant="heading-3">
+        <Typography variant="heading-3">
           {technicalCredibility.standards.title}
         </Typography>
-        <Typography as="p" class="mt-4">
+        <Typography class="mt-4">
           {technicalCredibility.standards.description}
         </Typography>
       </div>
       <div class={cardClass}>
-        <Typography as="h3" variant="heading-3">
+        <Typography variant="heading-3">
           {technicalCredibility.demonstrations.title}
         </Typography>
-        <Typography as="p" class="mt-4">
+        <Typography class="mt-4">
           {technicalCredibility.demonstrations.description}
         </Typography>
-        <Typography as="p" variant="small" class="mt-4">
+        <Typography variant="small" class="mt-4">
           {technicalCredibility.demonstrations.evidenceLabel}
         </Typography>
         <a href={content.aca.path} class={[homepageActionClass, "mt-6"]}>
@@ -197,13 +178,13 @@ export const TechnicalCredibility = component$(() => (
         </a>
       </div>
       <div class={cardClass}>
-        <Typography as="h3" variant="heading-3">
+        <Typography variant="heading-3">
           {technicalCredibility.repositories.title}
         </Typography>
-        <Typography as="p" class="mt-4">
+        <Typography class="mt-4">
           {technicalCredibility.repositories.description}
         </Typography>
-        <Typography as="p" variant="small" class="mt-4">
+        <Typography variant="small" class="mt-4">
           {technicalCredibility.repositories.evidenceLabel}
         </Typography>
         <ul class="mt-6 grid gap-4">
@@ -232,21 +213,15 @@ export const Contact = component$(() => (
         <a href={contactLinks.phone} class={homepageActionClass}>
           {contact.phoneAction}
         </a>
-        <Typography as="p" class="mt-3">
-          {siteConfig.phone.display}
-        </Typography>
+        <Typography class="mt-3">{siteConfig.phone.display}</Typography>
       </div>
       <div class="min-w-0">
         <a href={contactLinks.email} class={homepageActionClass}>
           {contact.emailAction}
         </a>
-        <Typography as="p" class="mt-3 break-all">
-          {siteConfig.email}
-        </Typography>
+        <Typography class="mt-3 break-all">{siteConfig.email}</Typography>
       </div>
     </div>
-    <Typography as="p" class="mt-8">
-      {contact.location}
-    </Typography>
+    <Typography class="mt-8">{contact.location}</Typography>
   </section>
 ));

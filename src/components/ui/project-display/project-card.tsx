@@ -20,14 +20,16 @@ export default component$<CardProps>(({ project, index }) => (
     <div class="mb-2 flex items-start justify-between gap-4">
       <Typography
         variant="x-small"
-        class="text-brand font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
+        tone="brand"
+        class="font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
       >
         {project.category}
       </Typography>
 
       <Typography
         variant="x-small"
-        class="text-brand-muted font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
+        tone="brand-muted"
+        class="font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
       >
         {String(index + 1).padStart(2, "0")}
       </Typography>
@@ -35,12 +37,13 @@ export default component$<CardProps>(({ project, index }) => (
 
     <Typography
       as="h3"
-      class="font-display text-ink mt-3 text-xl leading-snug font-semibold tracking-[-0.035em] text-balance"
+      variant="body-large"
+      class="font-display mt-3 leading-snug font-semibold tracking-[-0.035em] text-balance"
     >
       {project.title}
     </Typography>
 
-    <Typography as="p" class="text-ink-soft mt-3 text-sm leading-relaxed">
+    <Typography variant="small" tone="soft" class="mt-3 leading-relaxed">
       {project.description}
     </Typography>
 
@@ -56,7 +59,7 @@ export default component$<CardProps>(({ project, index }) => (
                 ·
               </span>
             )}
-            <Typography as="span" class="text-ink self-center text-sm">
+            <Typography as="span" variant="small" class="self-center">
               {item}
             </Typography>
           </li>
@@ -64,13 +67,14 @@ export default component$<CardProps>(({ project, index }) => (
       </ul>
 
       <div class="text-accent mt-5 flex items-center justify-between gap-4">
-        <Typography variant="body" class="font-medium">
+        <Typography variant="body" tone="accent" class="font-medium">
           View project
         </Typography>
 
         <Typography
           aria-hidden="true"
           variant="body"
+          tone="accent"
           class="motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
         >
           <LuArrowUpRight class="h-[1em] w-[1em]" />

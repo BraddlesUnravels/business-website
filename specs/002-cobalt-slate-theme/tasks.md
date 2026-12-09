@@ -88,17 +88,17 @@ The owner accepted the absence of an additional independent review of that
 fix on 9 December 2026. These snapshot commits exist only in the isolated
 review checkout, not on the feature branch.
 
-- [ ] T019 [US3] Verify touch and keyboard traversal, visible focus, menu dismissal, modal focus, project/related links and floating project/back-to-top action visibility, activation and overlap using `specs/002-cobalt-slate-theme/quickstart.md`; include open/focused menu resize in both directions and escalate a necessary material interaction change.
-- [ ] T020 [US3] Capture and inspect responsive layouts at the widths in `specs/002-cobalt-slate-theme/plan.md`, including navigation at 959/960/961px, metric visibility at 1023/1024px, image viewer with long caption at 320 and 375/390px and reduced-motion carousel labels against baseline. Apply in-scope CSS reflow and the owner-approved keyboard-scrollable overflow caption; escalate any further necessary material behaviour change.
-- [ ] T021 [US3] Record applicable WCAG 2.2 AA text/focus contrast pairs and ratios and pointer target dimensions, spacing or exceptions per `specs/002-cobalt-slate-theme/quickstart.md`; fix only in-scope visual regressions in `src/theme/` and affected `src/components/`, and report conflicts needing separate authority.
-- [ ] T022 [US3] Add focused regression cases for newly changed interaction or layout behaviour in relevant `playwright/` suites; recheck original user paths and any confirmed reduced-motion carousel accessibility issue without silently changing behaviour.
+- [x] T019 [US3] Verify touch and keyboard traversal, visible focus, menu dismissal, modal focus, project/related links and floating project/back-to-top action visibility, activation and overlap using `specs/002-cobalt-slate-theme/quickstart.md`; include open/focused menu resize in both directions and escalate a necessary material interaction change.
+- [x] T020 [US3] Capture and inspect responsive layouts at the widths in `specs/002-cobalt-slate-theme/plan.md`, including navigation at 959/960/961px, metric visibility at 1023/1024px, image viewer with long caption at 320 and 375/390px and reduced-motion carousel labels against baseline. Apply in-scope CSS reflow and the owner-approved keyboard-scrollable overflow caption; escalate any further necessary material behaviour change.
+- [x] T021 [US3] Record applicable WCAG 2.2 AA text/focus contrast pairs and ratios and pointer target dimensions, spacing or exceptions per `specs/002-cobalt-slate-theme/quickstart.md`; fix only in-scope visual regressions in `src/theme/` and affected `src/components/`, and report conflicts needing separate authority.
+- [x] T022 [US3] Add focused regression cases for newly changed interaction or layout behaviour in relevant `playwright/` suites; recheck original user paths and any confirmed reduced-motion carousel accessibility issue without silently changing behaviour.
 
 ## Phase 6: Verification and handoff
 
-- [ ] T023 Run the quality gates in `specs/002-cobalt-slate-theme/quickstart.md` and record PASS, FAIL or NOT RUN, including baseline versus new failures.
-- [ ] T024 Review the diff for preserved `src/content/`, `src/media/`, fonts, routes, demo access, dependency manifests, analytics and release files; compare sampled computed text properties and metadata to T003 and investigate unexpected changes.
-- [ ] T025 Obtain a separate review against `specs/002-cobalt-slate-theme/spec.md`, resolve in-scope findings and rerun affected checks; record unresolved blockers.
-- [ ] T026 Deliver screenshots, changed paths, baseline and final outcomes, sampled text/metadata comparisons, documented visual differences and SC-to-evidence mapping against `specs/002-cobalt-slate-theme/spec.md`; stop for owner acceptance without release.
+- [x] T023 Run the quality gates in `specs/002-cobalt-slate-theme/quickstart.md` and record PASS, FAIL or NOT RUN, including baseline versus new failures.
+- [x] T024 Review the diff for preserved `src/content/`, `src/media/`, fonts, routes, demo access, dependency manifests, analytics and release files; compare sampled computed text properties and metadata to T003 and investigate unexpected changes.
+- [x] T025 Obtain a separate review against `specs/002-cobalt-slate-theme/spec.md`, resolve in-scope findings and rerun affected checks; record unresolved blockers.
+- [x] T026 Deliver screenshots, changed paths, baseline and final outcomes, sampled text/metadata comparisons, documented visual differences and SC-to-evidence mapping against `specs/002-cobalt-slate-theme/spec.md`; stop for owner acceptance without release.
 
 ## Dependencies and execution order
 

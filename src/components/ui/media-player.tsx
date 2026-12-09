@@ -203,7 +203,9 @@ export const MediaPlayer = component$<MediaPlayerProps | undefined>((props) => {
         id={props.captionId}
         class="text-ink-muted mt-3 text-sm leading-relaxed"
       >
-        <Typography variant="caption">{props.caption}</Typography>
+        <Typography variant="caption" tone="muted">
+          {props.caption}
+        </Typography>
       </figcaption>
     );
 
