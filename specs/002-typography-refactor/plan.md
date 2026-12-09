@@ -6,9 +6,10 @@
 
 **Status**: Delivery design for the specification and all tasks approved by the
 owner on 9 December 2026; see [approval](spec.md#approval). The documented tone
-mappings, colour ledger and bounded 002 exception are included. Explicit
-implementation authority was subsequently granted on 10 December 2026 by the
-owner's request to complete spec 003; no commits or publication are authorised.
+mappings, colour ledger and bounded exception to the theme feature are
+included. Explicit implementation authority was subsequently granted on
+10 December 2026 by the owner's request to complete the typography work; no
+commits or publication are authorised.
 
 ## Summary
 
@@ -39,7 +40,7 @@ plan, not optional follow-up work.
 
 Baseline inspected at HEAD `a929afb7c68201adb073abba005be950f885b086`,
 with pre-existing dirty TY-003 records and a dirty 002 task file preserved.
-Spec Kit resolves `specs/003-typography-refactor` through the ignored local
+Spec Kit resolves `specs/002-typography-refactor` through the ignored local
 selector; its setup JSON reports the feature identifier as `BRANCH`, while the
 actual Git branch remains `refactor/typography-component`. Neither setup nor
 this plan creates a branch.
@@ -61,15 +62,16 @@ TypeScript, UI, testing and agent-operation guidance consistently with it.
 | VIII: verification               | Existing DOM tests cannot prove computed CSS alone.                          | PASS in design: separate unit/type/browser layers, baseline comparison, full CI and separate exact-candidate review are explicit tasks. No inherited testing waiver.                         |
 
 No constitutional exception is proposed. Design approval is not execution
-authority or permission to work around the constitution. Feature 002's task file
+authority or permission to work around the constitution. The theme task file
 currently has all tasks checked but its status prose still describes pending
-verification. Do not reconcile it here or declare 002 accepted: confirm the
-applicable candidate and overlapping ownership before implementation.
+verification. Do not reconcile it here or declare the theme feature accepted:
+confirm the applicable candidate and overlapping ownership before
+implementation.
 
 ## Project Structure
 
 ```text
-specs/003-typography-refactor/
+specs/002-typography-refactor/
 ├── spec.md
 ├── plan.md
 ├── research.md

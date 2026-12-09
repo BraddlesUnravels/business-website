@@ -23,7 +23,7 @@ current homepage, project detail template, About and project-not-found pages.
   with test-only demo configuration in `playwright.config.ts`.
 - **Baseline**: `e4d95d3fec2f93574ba0e4833db2b552bc83ead2`; confirm current
   HEAD, branch, remote and worktree again before any authorised edits.
-- **Reference**: `specs/002-cobalt-slate-theme/references/cobalt-slate-gold-integration-design.zip`
+- **Reference**: `specs/001-cobalt-slate-theme/references/cobalt-slate-gold-integration-design.zip`
   is the owner-selected checkout-local copy. All ZIP files are Git-ignored, so
   it is not distributed with a normal checkout. Archive SHA-256:
   `1cd70436c21fbdfc43fc42795a6d007c5b529715fa17e536f21bff0b68f19062`.
@@ -61,9 +61,8 @@ implementation or acceptance has passed.
 
 ### Documentation
 
-`specs/002-cobalt-slate-theme/` contains the specification, plan, task list,
-quality checklist and [quickstart](quickstart.md). Feature 001 is retired;
-its original artifacts remain untouched.
+`specs/001-cobalt-slate-theme/` contains the specification, plan, task list,
+quality checklist and [quickstart](quickstart.md).
 
 ### Existing application
 
@@ -173,8 +172,6 @@ relevant baseline, integrated verification and owner review.
 
 ## Authority and automation
 
-The owner retired 001 after resetting to the pre-homepage baseline. This
-feature does not reinstate that work or alter its historical artifacts.
 The owner approved the visual reference and radial replacement, and approved
 the specification, plan and tasks on 7 December 2026. The owner subsequently
 authorised local implementation, beginning with Phase 1, on 7 December 2026.

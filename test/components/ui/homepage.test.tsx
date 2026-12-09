@@ -15,10 +15,7 @@ import { navLinks } from "~/lib/site-link-sets";
 
 // Expectations come from the owner-approved editorial source, not runtime content.
 const source = readFileSync(
-  new URL(
-    "../../../specs/001-business-homepage/references/business-homepage-content.md",
-    import.meta.url,
-  ),
+  new URL("../../../test/fixtures/approved-homepage-copy.md", import.meta.url),
   "utf8",
 );
 const normalize = (text: string) => text.replace(/\s+/g, " ").trim();

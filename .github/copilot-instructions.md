@@ -43,10 +43,8 @@ Do not regenerate
 approved copy or replace existing feature artifacts merely because a template
 differs. Resolve material conflicts before affected work.
 
-The owner retired `001-business-homepage` after resetting to the pre-homepage
-baseline; retain its artifacts as history, not active implementation scope.
 The owner separately authorised local implementation of
-[002-cobalt-slate-theme](../specs/002-cobalt-slate-theme/spec.md), beginning
+[001-cobalt-slate-theme](../specs/001-cobalt-slate-theme/spec.md), beginning
 with Phase 1. This does not authorise push, merge, publication or release.
 For routine or editorial work, use the proportionate workflows in the standards.
 

@@ -11,7 +11,7 @@ not authorise push, merge, publication or release.
 **Input**: The owner approved the refined Cobalt Slate Gold mockup as the
 visual-only reference, excluding its interactive exhibit, and approved its
 radial background in place of the current directional-blue background. The
-owner directed that current fonts remain unchanged and retired feature 001.
+owner directed that current fonts remain unchanged.
 On 8 December 2026, the owner removed the 200% zoom requirement; other
 accessibility requirements remain. On 9 December 2026, the owner waived
 further isolation-specific testing for this feature and accepted the

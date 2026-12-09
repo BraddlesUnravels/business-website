@@ -60,8 +60,7 @@ different one; preserve the effective baseline leading explicitly where needed.
 | 248           | Contact location               | Keep body/default, `mt-8`; remove redundant `as="p"`.                                                                                           |
 
 Do not change native anchors/buttons, green borders/backgrounds or
-`homepageActionClass`. This plan does not revive feature 001 or authorise
-rewriting any currently rendered homepage copy.
+`homepageActionClass`. Do not rewrite any currently rendered homepage copy.
 
 ## Project lists and cards: 17 call sites
 
@@ -223,7 +222,7 @@ screenshots and machine-readable measurements are retained in the session.
 ### Implementation baseline refresh, 10 December 2026
 
 HEAD `62c2104ac0f307b3bd17e484d2f85b166c778c4b` retains the source at
-the recorded 002 candidate `a929afb7c68201adb073abba005be950f885b086`.
+the recorded theme candidate `a929afb7c68201adb073abba005be950f885b086`.
 Source-wide import/JSX inspection confirms the same 64 uses in 15 caller files,
 without aliases, dynamic component references or caller prop spreads. Every
 row above remains applicable. The hero proof list will receive the optional
