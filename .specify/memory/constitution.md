@@ -1,8 +1,23 @@
+<!--
+Sync Impact Report
+Version: 1.0.0 -> 1.1.0 (draft amendment; owner ratification pending)
+Modified principle: III. Specification-Driven Development
+Added sections: none
+Removed sections: none
+Follow-up: Apply the Mermaid rule to documentation where it reduces text and
+preserves clarity; review affected artifacts without silently changing approved
+requirements. Record owner ratification before treating the amendment as binding.
+-->
+
 # business-website Constitution
 
-**Version:** 1.0.0 — ratified  
-**Prepared:** 5 December 2026  
-**Ratification:** Owner-ratified 5 December 2026
+**Version:** 1.1.0 — draft amendment; version 1.0.0 remains ratified
+
+**Prepared:** 2026-12-05
+
+**Ratification:** Version 1.0.0 owner-ratified 2026-12-05
+
+**Last amended:** 2026-12-10 (pending owner ratification)
 
 This constitution governs the development and operation of the independent
 software engineering business website. It establishes durable project
@@ -83,9 +98,11 @@ relevance of the story, not the number or strength of marketing claims.
   to commercial intent, public commitments, material requirements or
   consequential architectural decisions require owner approval and an update
   to the governing artifacts before affected work proceeds.
-- Use diagrams, tables, examples and concise prose when they reduce ambiguity.
-  They SHOULD distinguish requirements from illustrative designs and proposed
-  decisions. Avoid duplicate requirements and unnecessary documentation.
+- Project documentation MUST use Mermaid diagrams where they reduce text
+  while conveying the necessary information clearly. Use tables, examples
+  and concise prose where they reduce ambiguity. Diagrams and examples SHOULD
+  distinguish requirements from illustrative designs and proposed decisions.
+  Avoid duplicate requirements and unnecessary documentation.
 - Editorial exploration MAY proceed as an authorised drafting activity without
   a full engineering feature scaffold. Routine, low-risk changes MAY use a
   lightweight scope and verification record. Neither route waives applicable
@@ -261,8 +278,13 @@ must be resolved through a compliant solution or an explicit owner-ratified
 amendment before acceptance. Unaffected work need not be blocked by an
 unrelated unresolved matter.
 
-The owner ratified this revised initial constitution on 5 December 2026 as
+The owner ratified this revised initial constitution on 2026-12-05 as
 version 1.0.0. This is its first ratification, not an amendment to a
 previously ratified constitution. Ratification establishes binding principles
 but does not itself grant feature, publication or release authority; see
 explicitly scoped approvals in the relevant feature artifacts.
+
+On 2026-12-10, the owner requested Mermaid diagrams in documentation where
+they reduce text. Version 1.1.0 adds that requirement to Principle III; the
+amendment awaits owner ratification. It does not change approved feature
+requirements or grant implementation authority.
