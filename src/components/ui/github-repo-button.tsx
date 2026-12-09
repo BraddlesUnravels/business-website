@@ -36,7 +36,7 @@ export const GitHubNavButton = component$<{ url?: string }>(
           "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full",
           "border border-zinc-700 px-4 text-sm font-medium text-zinc-300",
           "transition-colors hover:border-zinc-500 hover:bg-zinc-800/60 hover:text-zinc-100",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400",
+          "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
           "transition duration-200",
         ])}
       >

@@ -1,25 +1,45 @@
+@theme static {
+  --color-canvas: #0c101b;
+  --color-canvas-soft: #171d29;
+  --color-canvas-fade: #0c101bbb;
+  --color-canvas-glow: #242d4b;
+  --color-surface: #171d29;
+  --color-surface-raised: #202735;
+  --color-surface-card: #181f2c;
+  --color-surface-project: #171d28;
+  --color-surface-diagram: #141b26;
+  --color-surface-feature-start: #222d3b;
+  --color-surface-feature-end: #1a2230;
+  --color-surface-card-hover: #243345;
+  --color-surface-chip: #202b39;
+  --color-ink: #f1f3f9;
+  --color-ink-soft: #bec6d5;
+  --color-ink-muted: #a0adc2;
+  --color-ink-nav: #c0c9d8;
+  --color-ink-on-brand: #211d13;
+  --color-line: #343e50;
+  --color-line-header: #303b50;
+  --color-line-action: #51657a;
+  --color-line-chip: #3d4f64;
+  --color-line-feature: #655b48;
+  --color-line-project: #364357;
+  --color-line-card-hover: #ad9670;
+  --color-brand: #efd778;
+  --color-brand-hover: #f8e39b;
+  --color-brand-muted: #c2b077;
+  --color-brand-bright: #b5e7ff;
+  --color-accent: #78cfff;
+  --color-success: oklch(0.79 0.14 155);
+}
+
 @layer theme {
   :root {
-    --color-canvas: oklch(0.12 0.018 265);
-    --color-canvas-soft: oklch(0.155 0.021 265);
-    --color-surface: oklch(0.18 0.022 265);
-    --color-surface-raised: oklch(0.215 0.025 265);
-    --color-ink: oklch(0.97 0.008 255);
-    --color-ink-soft: oklch(0.78 0.018 255);
-    --color-ink-muted: oklch(0.63 0.022 255);
-    --color-line: oklch(0.35 0.025 265);
-    --color-brand: oklch(0.72 0.17 282);
-    --color-brand-bright: oklch(0.79 0.16 282);
-    --color-accent: oklch(0.78 0.13 210);
-    --color-success: oklch(0.79 0.14 155);
-    --brand-secondary: oklch(0.75 0.13 185);
-    --brand-secondary-bright: oklch(0.83 0.12 185);
-
+    --brand-secondary: var(--color-accent);
+    --brand-secondary-bright: var(--color-accent);
     --radius-card: 1.5rem;
     --radius-panel: 2rem;
 
-    --shadow-card:
-      0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 80px rgb(0 0 0 / 0.28);
-    --shadow-glow: 0 0 80px rgb(124 63 235 / 0.18);
+    --shadow-card: none;
+    --shadow-glow: none;
   }
 }

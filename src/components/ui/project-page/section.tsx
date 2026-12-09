@@ -18,7 +18,7 @@ const BulletPoint = () => (
 
 const Subsection = component$<{ subsection: SubsectionData }>(
   ({ subsection }) => (
-    <section class="border-brand/35 border-l pl-5 sm:pl-7">
+    <section class="border-line-project border-l pl-5 sm:pl-7">
       <Typography
         as="h3"
         class="font-display text-ink text-xl font-semibold tracking-[-0.02em]"
@@ -47,7 +47,7 @@ const Subsection = component$<{ subsection: SubsectionData }>(
         <ol class="mt-6 grid gap-4">
           {subsection.steps.map((item, index) => (
             <li key={item} class="text-ink-soft flex gap-4 text-base">
-              <span class="border-brand/35 bg-brand/10 text-brand-bright flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold">
+              <span class="border-line-chip bg-surface-chip text-brand-bright flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold">
                 {index + 1}
               </span>
               <Typography as="span">{item}</Typography>
@@ -63,7 +63,7 @@ export const ProjectSection = component$<{
   section: SectionData;
   index: number;
 }>(({ section, index }) => (
-  <section class="border-t border-white/10 py-12 first:border-t-0 first:pt-0 sm:py-16">
+  <section class="border-line border-t py-12 first:border-t-0 first:pt-0 sm:py-16">
     <div class="mb-7 flex items-baseline gap-4">
       <span class="text-brand font-mono text-xs">
         {String(index + 1).padStart(2, "0")}
@@ -85,7 +85,7 @@ export const ProjectSection = component$<{
         {section.bullets.map((item) => (
           <li
             key={item}
-            class="text-ink-soft rounded-xl border border-white/8 bg-white/3 p-4 text-sm"
+            class="border-line bg-surface text-ink-soft rounded-lg border p-4 text-sm"
           >
             <BulletPoint />
             {item}
@@ -114,7 +114,7 @@ export const ProjectSection = component$<{
 
     {/*  */}
     {section.additionalVideos?.length && (
-      <details class="mt-8 min-w-0 rounded-xl border border-white/10 p-5">
+      <details class="border-line bg-surface-diagram mt-8 min-w-0 rounded-lg border p-5">
         <summary class="text-ink cursor-pointer font-semibold">
           More recorded workflows ({section.additionalVideos.length})
         </summary>

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { ProjectPage } from "~/components/ui/project-page/project-page";
 import { ProjectRelatedLinks } from "~/components/ui/project-page/related-links";
 import { ProjectSection } from "~/components/ui/project-page/section";
+import { CardRow } from "~/components/ui/project-display/stat-card";
 import type {
   Project,
   ProjectImage,
@@ -46,7 +47,7 @@ const project: Project = {
 };
 
 describe("ProjectSection", () => {
-  it("renders nested content with headings, bullets and ordered steps", async () => {
+  it("should render nested content with headings, bullets and ordered steps", async () => {
     const { screen, render } = await createDOM();
     await render(
       <ProjectSection
@@ -75,22 +76,25 @@ describe("ProjectSection", () => {
     expect(steps[1]?.textContent).toContain("Resume action");
   });
 
-  it.each(["missing", "empty"])("omits %s optional content", async (mode) => {
-    const { screen, render } = await createDOM();
-    const section: SectionData =
-      mode === "empty"
-        ? {
-            title: "Optional content",
-            paragraphs: [],
-            bullets: [],
-            subsections: [],
-          }
-        : { title: "Optional content" };
-    await render(<ProjectSection section={section} index={0} />);
-    expect(screen.querySelectorAll("ul")).toHaveLength(0);
-    expect(screen.querySelectorAll("ol")).toHaveLength(0);
-    expect(screen.querySelectorAll("h3")).toHaveLength(0);
-  });
+  it.each(["missing", "empty"])(
+    "should omit %s optional content",
+    async (mode) => {
+      const { screen, render } = await createDOM();
+      const section: SectionData =
+        mode === "empty"
+          ? {
+              title: "Optional content",
+              paragraphs: [],
+              bullets: [],
+              subsections: [],
+            }
+          : { title: "Optional content" };
+      await render(<ProjectSection section={section} index={0} />);
+      expect(screen.querySelectorAll("ul")).toHaveLength(0);
+      expect(screen.querySelectorAll("ol")).toHaveLength(0);
+      expect(screen.querySelectorAll("h3")).toHaveLength(0);
+    },
+  );
 });
 
 describe("ProjectRelatedLinks", () => {
@@ -106,7 +110,7 @@ describe("ProjectRelatedLinks", () => {
       expectedLabel: "Migration",
     },
   ])(
-    "renders the appropriate destination: $expectedLabel",
+    "should render the appropriate destination: $expectedLabel",
     async ({ links, expectedHref, expectedLabel }) => {
       const { screen, render } = await createDOM();
       await render(<ProjectRelatedLinks links={links} />);
@@ -120,7 +124,7 @@ describe("ProjectRelatedLinks", () => {
 });
 
 describe("ProjectPage", () => {
-  it("server-renders image metadata and the forwarded action in the header", async () => {
+  it("should server-render image metadata and the forwarded action in the header", async () => {
     const { html } = await renderToString(
       <ProjectPage project={project}>
         <button id="server-action" q:slot="actions">
@@ -142,7 +146,34 @@ describe("ProjectPage", () => {
     expect(header).not.toContain('alt="Supporting screenshot"');
   });
 
-  it("places images with their owning content and preserves responsive metadata", async () => {
+  describe("Project metrics", () => {
+    it("should omit an empty metric row and keep supplied values and descriptions", async () => {
+      const empty = await createDOM();
+      await empty.render(<CardRow metrics={[]} />);
+      expect(empty.screen.querySelector("dl")).toBeFalsy();
+
+      const populated = await createDOM();
+      await populated.render(
+        <CardRow
+          metrics={[
+            { label: "First", value: "0", description: "Zero is meaningful" },
+            { label: "Second", value: "Available" },
+          ]}
+        />,
+      );
+      expect(
+        Array.from(populated.screen.querySelectorAll("dt")).map(
+          (element) => element.textContent,
+        ),
+      ).toEqual(["First", "Second"]);
+      const values = populated.screen.querySelectorAll("dd");
+      expect(values[0]?.textContent).toContain("0");
+      expect(values[0]?.textContent).toContain("Zero is meaningful");
+      expect(values[1]?.textContent).toBe("Available");
+    });
+  });
+
+  it("should place images with their owning content and preserve responsive metadata", async () => {
     const { screen, render } = await createDOM();
     await render(<ProjectPage project={project} />);
     const header = screen.querySelector("header");
@@ -168,7 +199,7 @@ describe("ProjectPage", () => {
     expect(screen.querySelectorAll("figure")).toHaveLength(2);
   });
 
-  it("renders a text-only study without media or empty lists", async () => {
+  it("should render a text-only study without media or empty lists", async () => {
     const { screen, render } = await createDOM();
     await render(
       <ProjectPage

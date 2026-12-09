@@ -25,9 +25,9 @@ const socialLinks = [
 
 export default component$(() => {
   return (
-    <footer class="border-t border-zinc-800">
+    <footer class="border-line bg-canvas border-t">
       <ContentContainer>
-        <div class="flex flex-col gap-4 py-5 lg:grid lg:grid-cols-2 lg:items-end lg:gap-8">
+        <div class="flex flex-col items-start gap-4 pt-5 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:py-5 lg:grid lg:grid-cols-2 lg:items-end lg:gap-8">
           <div id="site-footer-author" class="flex flex-col gap-1">
             <Typography variant="small" tone="default" class="text-zinc-100">
               {siteConfig.name}
@@ -50,7 +50,7 @@ export default component$(() => {
                   <a
                     href={link.href}
                     target="_blank"
-                    class="flex flex-row items-center text-zinc-400 hover:text-zinc-100"
+                    class="text-ink-muted hover:text-accent active:text-brand flex flex-row items-center"
                   >
                     <link.icon class="h-5 w-5" />
                     <span class="ml-2">{link.label}</span>

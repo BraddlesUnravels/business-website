@@ -39,3 +39,6 @@ FILE-BY-FILE-CHANGES.md
 *.tmp
 *.temp
 *.bak
+
+# Archives
+*.zip

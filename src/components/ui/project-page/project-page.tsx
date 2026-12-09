@@ -8,10 +8,6 @@ import { ProjectTechnologies } from "./technologies";
 
 export const ProjectPage = component$<{ project: Project }>(({ project }) => (
   <main class="relative isolate">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute top-0 left-1/2 -z-10 h-150 w-screen -translate-x-1/2 bg-[radial-gradient(circle_at_20%_10%,color-mix(in_oklab,var(--color-brand)_20%,transparent),transparent_42%),radial-gradient(circle_at_85%_20%,color-mix(in_oklab,var(--color-accent)_12%,transparent),transparent_36%)]"
-    />
     <article class="m-0">
       <ProjectHeader project={project}>
         <div q:slot="actions" class="contents">

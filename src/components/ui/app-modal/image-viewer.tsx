@@ -1,4 +1,5 @@
 import { component$, useSignal, useTask$, type Signal } from "@builder.io/qwik";
+import { isServer } from "@builder.io/qwik/build";
 import { Modal } from "@qwik-ui/headless";
 import type { ProjectImage } from "~/content/types";
 import AppModal, { modalButtonClass } from "./modal";
@@ -15,6 +16,9 @@ export const ImageViewer = component$<ImageViewerProps>(({ show, image }) => {
   const status = useSignal<ImageStatus>("loading");
   const naturalWidth = useSignal(0);
   const attempt = useSignal(0);
+  const captionFooter = useSignal<HTMLElement>();
+  const captionScrollable = useSignal(false);
+  const captionFocused = useSignal(false);
 
   useTask$(({ track }) => {
     const isOpen = track(() => show.value);
@@ -26,13 +30,36 @@ export const ImageViewer = component$<ImageViewerProps>(({ show, image }) => {
     }
   });
 
+  useTask$(({ track, cleanup }) => {
+    const isOpen = track(() => show.value);
+    if (!isOpen || isServer) {
+      captionScrollable.value = false;
+      captionFocused.value = false;
+      return;
+    }
+
+    const footer = captionFooter.value;
+    if (!footer) return;
+    footer.scrollTop = 0;
+    const measure = () => {
+      captionScrollable.value = footer.scrollHeight > footer.clientHeight;
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(footer);
+    if (footer.firstElementChild) observer.observe(footer.firstElementChild);
+    measure();
+    cleanup(() => observer.disconnect());
+  });
+
   return (
     <AppModal show={show} variant="image">
       <header
         class={[
           "flex min-w-0 flex-wrap items-center justify-between gap-3",
-          "border-b border-zinc-800 bg-zinc-950 pb-3",
+          "border-line bg-surface-diagram border-b pb-3",
           "pt-[max(0.75rem,env(safe-area-inset-top,0px))]",
+          "[@media(max-height:16rem)]:pb-1",
+          "[@media(max-height:16rem)]:pt-[max(0.25rem,env(safe-area-inset-top,0px))]",
           "pl-[max(1rem,env(safe-area-inset-left,0px))]",
           "pr-[max(1rem,env(safe-area-inset-right,0px))]",
         ]}
@@ -68,7 +95,7 @@ export const ImageViewer = component$<ImageViewerProps>(({ show, image }) => {
       <div
         class={[
           "relative min-h-0 min-w-0 overflow-auto",
-          "overscroll-contain bg-zinc-950",
+          "bg-surface-diagram overscroll-contain",
         ]}
         role="region"
         aria-label="Image area. At actual size, scroll to explore the image."
@@ -79,7 +106,7 @@ export const ImageViewer = component$<ImageViewerProps>(({ show, image }) => {
             role="status"
             class={[
               "absolute top-4 left-4 rounded-lg",
-              "bg-zinc-900 px-3 py-2 text-sm text-zinc-300",
+              "bg-surface-card text-ink-soft px-3 py-2 text-sm",
             ]}
           >
             Loading image…
@@ -134,15 +161,34 @@ export const ImageViewer = component$<ImageViewerProps>(({ show, image }) => {
       </div>
 
       <footer
+        ref={captionFooter}
+        role={
+          captionScrollable.value || captionFocused.value ? "region" : undefined
+        }
+        aria-label={
+          captionScrollable.value || captionFocused.value
+            ? "Image caption"
+            : undefined
+        }
+        tabIndex={captionScrollable.value ? 0 : -1}
+        onFocus$={() => {
+          captionFocused.value = true;
+        }}
+        onBlur$={() => {
+          captionFocused.value = false;
+        }}
         class={[
-          "max-h-[20dvh] min-h-0 overflow-auto overscroll-contain",
-          "border-t border-zinc-800 bg-zinc-950 pt-3",
+          "max-h-[max(40dvh,calc(9rem+env(safe-area-inset-bottom,0px)))] min-h-0 overflow-auto overscroll-contain",
+          "border-line bg-surface-diagram border-t pt-3",
           "pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]",
+          "[@media(max-height:16rem)]:pt-1",
+          "[@media(max-height:16rem)]:pb-[max(0.25rem,env(safe-area-inset-bottom,0px))]",
           "pl-[max(1rem,env(safe-area-inset-left,0px))]",
           "pr-[max(1rem,env(safe-area-inset-right,0px))]",
+          "focus-visible:outline-accent focus-visible:outline-2 focus-visible:-outline-offset-2",
         ]}
       >
-        <Modal.Description class="text-sm leading-relaxed text-zinc-300">
+        <Modal.Description class="text-ink-soft text-sm leading-relaxed">
           {image.caption}
         </Modal.Description>
       </footer>

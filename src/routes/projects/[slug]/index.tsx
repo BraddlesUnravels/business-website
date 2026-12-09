@@ -15,13 +15,11 @@ const DEMO_ACCESS_SLUG = "access-control-demo";
 
 const twButton = [
   "inline-flex items-center justify-center gap-2 rounded-lg",
-  "border border-gray-300 bg-gray-200 px-5 py-2",
-  "text-base font-semibold text-black shadow-md",
-  "transition duration-200 hover:-translate-y-0.5 hover:bg-white",
-  "focus-visible:outline-none focus-visible:ring-2",
-  "focus-visible:ring-white focus-visible:ring-offset-2",
-  "focus-visible:ring-offset-gray-950",
-  "motion-reduce:transform-none motion-reduce:transition-none",
+  "border border-brand bg-brand px-5 py-2",
+  "text-base font-semibold text-ink-on-brand",
+  "transition-colors duration-200 hover:border-brand-hover hover:bg-brand-hover",
+  "focus-visible:outline-brand-bright focus-visible:outline-2 focus-visible:outline-offset-4",
+  "motion-reduce:transition-none",
 ];
 
 export const useProject = routeLoader$(async ({ params, status }) => {
@@ -74,7 +72,7 @@ export default component$(() => {
   if (!project) {
     return (
       <main class="mx-auto flex min-h-[65vh] w-full max-w-3xl flex-col justify-center px-5 py-20 sm:px-8">
-        <p class="text-brand-bright font-mono text-xs font-semibold tracking-[0.16em] uppercase">
+        <p class="text-brand font-mono text-xs font-semibold tracking-[0.16em] uppercase">
           404
         </p>
         <h1 class="font-display text-ink mt-5 text-5xl font-semibold tracking-tighter">
@@ -84,7 +82,7 @@ export default component$(() => {
           The requested project does not exist or has moved.
         </p>
         <a
-          class="bg-ink text-canvas mt-8 w-fit rounded-full px-5 py-3 text-sm font-semibold"
+          class="bg-brand text-ink-on-brand hover:bg-brand-hover focus-visible:outline-brand-bright mt-8 w-fit rounded-lg px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
           href="/#selected-projects"
         >
           Return to selected work

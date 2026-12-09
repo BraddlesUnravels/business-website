@@ -1,4 +1,5 @@
 import type { Project } from "../types";
+import { content } from "../catalog";
 
 export default {
   slug: "ransomware-recovery",
@@ -195,7 +196,7 @@ export default {
   related: [
     {
       label: "LeaseTrack customer portal",
-      href: "/projects/customer-finance-portal/",
+      href: content.autodash.path,
     },
   ],
 } satisfies Project;

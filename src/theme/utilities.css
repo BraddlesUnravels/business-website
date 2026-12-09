@@ -1,69 +1,46 @@
 @layer utilities {
   .feature-card {
-    background: color-mix(in oklab, var(--color-black) 20%, transparent);
-    border: 1px solid color-mix(in oklab, var(--color-brand) 30%, transparent);
+    background: linear-gradient(
+      120deg,
+      var(--color-surface-feature-start),
+      var(--color-surface-feature-end)
+    );
+    border: 1px solid var(--color-line-feature);
 
     @variant hover {
-      border-color: color-mix(
-        in oklab,
-        var(--color-brand-bright) 60%,
-        transparent
-      );
-      background: color-mix(in oklab, var(--color-black) 30%, transparent);
+      border-color: var(--color-line-feature);
     }
   }
 
   .project-card {
-    background: color-mix(in oklab, var(--color-black) 20%, transparent);
-    border: 1px solid
-      color-mix(in oklab, var(--brand-secondary) 20%, transparent);
+    background: var(--color-surface-project);
+    border: 1px solid var(--color-line-project);
 
     @variant hover {
-      background: color-mix(in oklab, var(--color-black) 30%, transparent);
-      border-color: color-mix(
-        in oklab,
-        var(--brand-secondary-bright) 30%,
-        transparent
-      );
+      border-color: var(--color-line-card-hover);
     }
   }
 
   .project-image[data-tone="dark"] {
     filter: brightness(1.35) contrast(1);
-    border-color: color-mix(
-      in oklab,
-      var(--color-emerald-400) 25%,
-      transparent
-    );
+    border-color: color-mix(in oklab, var(--color-accent) 25%, transparent);
   }
 
   .project-image[data-tone="diagram"] {
-    border-color: color-mix(
-      in oklab,
-      var(--color-emerald-400) 25%,
-      transparent
-    );
-    background-color: rgb(7 10 16 / 0.5);
+    border-color: color-mix(in oklab, var(--color-accent) 25%, transparent);
+    background-color: var(--color-surface-diagram);
   }
 
   .card-bg {
-    background: oklab(14.4273% -0.00196 -0.014133 / 0.5);
+    background: var(--color-surface-card);
   }
 
   .emerald-text {
-    color: var(--color-emerald-400);
+    color: var(--color-accent);
   }
 
   .emerald-border {
-    border-color: color-mix(
-      in oklab,
-      var(--color-emerald-400) 25%,
-      transparent
-    );
-  }
-
-  .card-bg {
-    background: rgb(7 10 16 / 0.5);
+    border-color: color-mix(in oklab, var(--color-accent) 25%, transparent);
   }
 
   @keyframes cursor-blink {

@@ -38,12 +38,12 @@ current implementation and environment before changing it.
 | [Commercial and editorial guidance](docs/governance/commercial-and-editorial-guidance.md) | Commercial direction, evidence and editorial practice.         |
 | [Development standards](docs/governance/development-standards.md)                         | Engineering standards and development workflow.                |
 | [Project-level decisions](docs/governance/project-level-decisions.md)                     | Approved decisions, proposals and deferred work.               |
-| [Homepage feature](specs/001-business-homepage/spec.md)                                   | Requirements; linked plan, tasks and original references.      |
+| [Theme feature](specs/002-cobalt-slate-theme/spec.md)                                     | Approved visual-theme requirements, plan and tasks.            |
 | [Agent instructions](AGENTS.md)                                                           | Repository instruction entry point.                            |
 
-The homepage package is approved for local implementation. It does not mean
-the homepage has been implemented or released. Follow the feature documents
-and the authority recorded in the constitution and plan.
+The owner retired `001-business-homepage` after resetting to the pre-homepage
+baseline; its artifacts remain historical. The owner separately authorised
+local theme implementation, beginning with Phase 1; release remains unauthorised.
 
 ## Working on the site
 

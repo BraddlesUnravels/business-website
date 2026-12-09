@@ -4,24 +4,39 @@
 
 Governing document: [constitution.md](../../.specify/memory/constitution.md). Separate owner-approved decisions from proposed refinements, deferred items and verification requirements. This register does not supersede approved homepage copy or ratify new proposals.
 
+## Owner clarification: 7 December 2026
+
+The owner reset to the pre-homepage baseline and retired `001-business-homepage`;
+its artifacts remain historical and are not active implementation scope. The
+owner approved the refined Cobalt Slate Gold mockup as the visual-only reference
+without its interactive exhibit, and approved replacing the existing directional
+background with its radial background. Existing fonts remain unchanged.
+[002-cobalt-slate-theme](../../specs/002-cobalt-slate-theme/spec.md) records
+the scope, specification, plan and tasks the owner approved on 7 December 2026;
+the owner subsequently authorised local implementation on 7 December 2026,
+beginning with Phase 1. Push, merge, publication and release remain
+unauthorised.
+Earlier 001-specific implementation and design
+statements below are retained as historical context, not current authority.
+
 ## Existing owner-approved project decisions
 
-| Area                         | Agreed position                                                                                                                                                                                                                                                                             |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose                      | Independent software engineering services; generate enquiries and paid work, not employment applications.                                                                                                                                                                                   |
-| Identity                     | Current public identity: Bradley Laskey, Independent Software Engineer; no unsupported staffed-agency representation. The project is `business-website`, not limited permanently to an independent practice.                                                                                |
-| Business growth              | Owner clarification: build for the possibility of a broader business, without expanding current project or homepage implementation scope. No new capabilities, architecture or rebranding are authorised by this clarification.                                                             |
-| Audience                     | Businesses, agencies, development teams and individuals; small tasks through complete projects and ongoing support.                                                                                                                                                                         |
-| Repository                   | Separate `business-website`; original employment portfolio stays unchanged.                                                                                                                                                                                                                 |
-| Domain direction             | `bradleylaskey.com.au`; configuration and deployment remain to be verified.                                                                                                                                                                                                                 |
-| Engagement                   | Free initial phone consultation, no obligation and no advertised duration; paid discovery/design/development separate.                                                                                                                                                                      |
-| Initial contact              | Direct phone and email; verify public values. No invented mailbox or booking backend.                                                                                                                                                                                                       |
-| Homepage                     | Approved first-draft copy remains authoritative, including eight paid service categories plus advice, six lifecycle stages and fifteen reasons to engage. Technical credibility wording provisional; selected work deferred.                                                                |
-| Homepage technology evidence | Owner clarification, 5 December 2026: retain the existing carousel as examples of experience, not a restriction on client technology; suitability is discussed during the free initial phone consultation. See [FR-008](../../specs/001-business-homepage/spec.md#functional-requirements). |
-| Case studies                 | AutoDash pilot first; owner selects final featured work after individual editorial review.                                                                                                                                                                                                  |
-| Editorial                    | Natural Australian English; first-person singular; commercial and editorial principles guide selection, not compulsory headings or coverage.                                                                                                                                                |
-| Technology                   | Qwik/Qwik City, TypeScript, Tailwind CSS, Bun; existing Docker, GitHub Actions and Azure/Bicep approach where applicable.                                                                                                                                                                   |
-| Methodology                  | Constitution owner-ratified 5 December 2026; Spec Kit v1.4.8 Copilot integration verified. Detailed standards and other project refinements retain their separate review status.                                                                                                            |
+| Area                         | Agreed position                                                                                                                                                                                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Purpose                      | Independent software engineering services; generate enquiries and paid work, not employment applications.                                                                                                                                                                 |
+| Identity                     | Current public identity: Bradley Laskey, Independent Software Engineer; no unsupported staffed-agency representation. The project is `business-website`, not limited permanently to an independent practice.                                                              |
+| Business growth              | Owner clarification: build for the possibility of a broader business, without expanding current project or homepage implementation scope. No new capabilities, architecture or rebranding are authorised by this clarification.                                           |
+| Audience                     | Businesses, agencies, development teams and individuals; small tasks through complete projects and ongoing support.                                                                                                                                                       |
+| Repository                   | Separate `business-website`; original employment portfolio stays unchanged.                                                                                                                                                                                               |
+| Domain direction             | `bradleylaskey.com.au`; configuration and deployment remain to be verified.                                                                                                                                                                                               |
+| Engagement                   | Free initial phone consultation, no obligation and no advertised duration; paid discovery/design/development separate.                                                                                                                                                    |
+| Initial contact              | Direct phone and email; verify public values. No invented mailbox or booking backend.                                                                                                                                                                                     |
+| Homepage                     | Historical 001 first-draft copy included eight paid service categories plus advice, six lifecycle stages and fifteen reasons to engage. Feature 001 is retired; its copy is not active theme scope.                                                                       |
+| Homepage technology evidence | Historical 001 owner clarification, 6 December 2026: retain the existing carousel as examples of experience, not a restriction on client technology. See [FR-008](../../specs/001-business-homepage/spec.md#functional-requirements); 002 preserves the current carousel. |
+| Case studies                 | AutoDash pilot first; owner selects final featured work after individual editorial review.                                                                                                                                                                                |
+| Editorial                    | Natural Australian English; first-person singular; commercial and editorial principles guide selection, not compulsory headings or coverage.                                                                                                                              |
+| Technology                   | Qwik/Qwik City, TypeScript, Tailwind CSS, Bun; existing Docker, GitHub Actions and Azure/Bicep approach where applicable.                                                                                                                                                 |
+| Methodology                  | Constitution owner-ratified 5 December 2026; Spec Kit v1.4.8 Copilot integration verified. Detailed standards and other project refinements retain their separate review status.                                                                                          |
 
 Source: owner decisions recorded in `business-website-review-handoff(1).md`
 (historical handoff), the [homepage content](../../specs/001-business-homepage/references/business-homepage-content.md)
@@ -117,9 +132,9 @@ decisions and case-study implementation remain separate workstreams.
 
 These four documents record the planning baseline; the constitution is
 ratified and the other document statuses remain as stated above. The seven
-individual development standards are unchanged. The existing homepage copy,
-visual specification and wireframes remain separate feature-level source
-artifacts. This register does not itself grant feature approval: the owner has
-separately approved local implementation of `001-business-homepage`, as
-recorded in its plan. That approval does not authorise a push, merge,
-publication, release, deployment or work outside the feature scope.
+individual development standards are unchanged. The homepage copy, visual
+specification and wireframes remain historical feature-level source artifacts.
+The former local implementation approval for `001-business-homepage` was
+superseded by the owner's retirement decision above. The separate local
+implementation authority for `002-cobalt-slate-theme` is recorded above; it
+does not authorise push, merge, publication, release or deployment.

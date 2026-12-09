@@ -3,20 +3,20 @@ import { Typography } from "../typography";
 import type { ProjectMetric } from "~/content/types";
 
 export const StatCard = component$<{ metric: ProjectMetric }>(({ metric }) => (
-  <div class="card-bg emerald-border min-w-0 rounded-xl border p-4 sm:p-5">
-    <dt class="emerald-text text-xs leading-relaxed font-semibold tracking-wider uppercase">
+  <div class="border-line-project bg-surface-card min-w-0 rounded-lg border p-4 sm:p-5">
+    <dt class="text-ink-muted text-xs leading-relaxed font-semibold tracking-wider uppercase">
       {metric.label}
     </dt>
     <dd class="mt-3">
       <Typography
         as="span"
         variant="body-large"
-        class="block leading-snug font-semibold tracking-tight wrap-anywhere"
+        class="text-brand block leading-snug font-semibold tracking-tight wrap-anywhere"
       >
         {metric.value}
       </Typography>
       {metric.description && (
-        <Typography variant="small" tone="teal" class="mt-2">
+        <Typography variant="small" class="text-ink-soft mt-2">
           {metric.description}
         </Typography>
       )}

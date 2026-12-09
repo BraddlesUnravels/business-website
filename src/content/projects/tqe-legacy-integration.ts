@@ -1,4 +1,5 @@
 import type { Project } from "../types";
+import { content } from "../catalog";
 
 export default {
   slug: "tqe-legacy-integration",
@@ -148,7 +149,7 @@ export default {
     },
   ],
   related: [
-    { label: "Commercial engineering", href: "/about/commercial-engineering/" },
-    { label: "Qwik and HubSpot", href: "/projects/qwik-hubspot/" },
+    { label: "Commercial engineering", href: content.approach.path },
+    { label: "Qwik and HubSpot", href: content.siteRebuild.path },
   ],
 } satisfies Project;

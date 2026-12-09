@@ -9,8 +9,8 @@ const twProjectCard = twMerge([
   "project-card group h-full",
   "flex min-w-0 flex-col rounded-xl p-5",
   "transition duration-200 ease-out",
-  "motion-safe:hover:-translate-y-1 hover:shadow-xl",
-  "focus-visible:outline-brand-bright",
+  "hover:border-line-card-hover hover:bg-surface-card-hover",
+  "focus-visible:outline-accent",
   "focus-visible:outline-2 focus-visible:outline-offset-4",
   "motion-reduce:transition-none",
 ]);
@@ -19,17 +19,15 @@ export default component$<CardProps>(({ project, index }) => (
   <Link id="project-card" href={project.path} class={twProjectCard}>
     <div class="mb-2 flex items-start justify-between gap-4">
       <Typography
-        tone="emerald"
         variant="x-small"
-        class="font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
+        class="text-brand font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
       >
         {project.category}
       </Typography>
 
       <Typography
-        tone="emerald"
         variant="x-small"
-        class="font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
+        class="text-brand-muted font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
       >
         {String(index + 1).padStart(2, "0")}
       </Typography>
@@ -65,7 +63,7 @@ export default component$<CardProps>(({ project, index }) => (
         ))}
       </ul>
 
-      <div class="text-brand-bright mt-5 flex items-center justify-between gap-4">
+      <div class="text-accent mt-5 flex items-center justify-between gap-4">
         <Typography variant="body" class="font-medium">
           View project
         </Typography>

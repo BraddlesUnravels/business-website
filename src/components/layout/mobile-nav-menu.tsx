@@ -5,24 +5,24 @@ import { navLinks } from "~/lib/site-link-sets";
 
 const twButtonClasses = [
   "inline-flex min-h-11 min-w-11 items-center",
-  "justify-center rounded-full border border-emerald-500",
-  "p-2 text-zinc-100 hover:border-zinc-500 focus-visible:outline-2",
-  "focus-visible:outline-offset-2 focus-visible:outline-emerald-500",
+  "justify-center rounded-full border border-line",
+  "p-2 text-ink hover:border-brand focus-visible:outline-2",
+  "focus-visible:outline-offset-2 focus-visible:outline-accent",
   "active:inset-ring-2 active:inset-ring-white/40",
-  "aria-expanded:bg-white/10",
+  "aria-expanded:bg-surface-raised",
 ].join(" ");
 
 const twMenuClasses = [
   "absolute top-full right-0 z-50 mt-3 w-48 space-y-1",
-  "rounded-xl border border-zinc-800 bg-zinc-950 p-2",
-  "text-sm text-zinc-100 shadow-xl",
+  "rounded-xl border border-line bg-surface p-2",
+  "text-sm text-ink shadow-xl",
 ].join(" ");
 
 const twMenuLinkClasses = [
   "flex min-h-11 items-center justify-between gap-3 rounded-md px-4 py-2",
-  "text-zinc-100 hover:bg-zinc-800 active:bg-white/15",
+  "text-ink hover:bg-surface-raised active:bg-white/15",
   "focus-visible:outline-2 focus-visible:outline-offset-2",
-  "focus-visible:outline-emerald-500",
+  "focus-visible:outline-accent",
 ].join(" ");
 
 export default component$(() => {
@@ -54,7 +54,7 @@ export default component$(() => {
       id="mobile-navigation"
       aria-label="Mobile navigation"
       ref={menuRef}
-      class="relative sm:hidden"
+      class="relative min-[961px]:hidden"
       onKeyDown$={(event) => {
         if (event.key === "Escape" && menuOpen.value) {
           menuOpen.value = false;
