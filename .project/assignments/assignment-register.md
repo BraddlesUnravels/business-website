@@ -1,5 +1,35 @@
 # Assignment register
 
+## TY-003 — Specify Typography refactor
+
+- **Status:** Specification and all tasks owner-approved 9 December 2026;
+  explicit implementation authority remains required.
+- **Owner:** Coordinator; Software Architect provides contract assessment
+- **Branch/base:** `refactor/typography-component` at
+  `a929afb7c68201adb073abba005be950f885b086`
+- **Brief:** `.project/assignments/TY-003-typography-specification.md`
+- **Specification:** `specs/003-typography-refactor/spec.md`, approved revision 3
+- **Plan:** `specs/003-typography-refactor/plan.md`, with quickstart, tasks,
+  research, data model, UI contract, all-caller inventory and focused test plan.
+  Referenced delivery design for the approved specification/task set;
+  no execution authority is implied.
+- **Records:** `.project/work-records/TY-003-coordinator.md` and
+  `.project/work-records/TY-003-software-architect.md`
+- **Dependencies:** Ratified constitution and current source inspected.
+- **Architect handoff:** `typography-architect` synchronous task completed;
+  assessment relayed in the architect record because its tools were read-only.
+- **Owner clarifications:** Drop legacy tones and the unused `header-text`
+  variant without compatibility aliases.
+- **Next action:** Obtain explicit implementation authority, confirm the
+  applicable 002/base candidate and overlapping ownership, then execute the
+  approved tasks with required verification and separate review.
+- **Validation:** TY-A01–TY-A03 incorporated; all 16 specification checklist
+  items pass coordinator validation. Prettier and diff whitespace checks pass.
+  No second architect verdict claimed.
+- **Boundary:** No implementation, commits, push, merge, publication or release.
+- **Historical assignments:** HP-001 entries below are retained historical
+  records; feature 001 is retired and is not an active prerequisite.
+
 ## HP-001 — Implement approved business homepage
 
 - **Status:** Owner signed off local implementation; verification pending
