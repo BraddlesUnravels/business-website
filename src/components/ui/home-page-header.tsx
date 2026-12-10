@@ -2,33 +2,40 @@ import { component$ } from "@builder.io/qwik";
 import { hero } from "~/content/homepage";
 import { homepageActionClass } from "~/components/ui/homepage/sections";
 import { Typography } from "~/components/ui/typography";
+import DiagramExhibit from "~/components/ui/diagram-exhibit/exhibit";
+import { diagramExhibit } from "~/content/diagram-exhibits";
 
 export default component$(() => (
   <header id="header-intro" class="scroll-mt-24 py-10 lg:py-20">
     <Typography variant="eyebrow" tone="brand">
       {hero.eyebrow}
     </Typography>
-    <Typography
-      variant="display"
-      class="mt-5 text-5xl sm:text-6xl lg:mt-8 lg:text-7xl"
-    >
-      <span class="block">{hero.headline[0]}</span>{" "}
-      <span class="text-accent mt-4 block lg:mt-7">{hero.headline[1]}</span>
-    </Typography>
-    <div class="mt-8 grid max-w-5xl gap-6 lg:mt-12">
-      {hero.paragraphs.map((paragraph) => (
-        <Typography key={paragraph} variant="body-large">
-          {paragraph}
+    <div class="mt-5 grid gap-10 lg:mt-8 lg:grid-cols-[minmax(0,0.93fr)_minmax(0,1.07fr)] lg:items-start xl:gap-14">
+      <div class="min-w-0">
+        <Typography
+          variant="display"
+          class="text-5xl sm:text-6xl lg:text-5xl 2xl:text-6xl"
+        >
+          <span class="block">{hero.headline[0]}</span>{" "}
+          <span class="text-accent mt-4 block lg:mt-5">{hero.headline[1]}</span>
         </Typography>
-      ))}
-    </div>
-    <div class="mt-8 flex flex-wrap gap-4">
-      <a href="/#contact" class={homepageActionClass}>
-        {hero.primaryAction}
-      </a>
-      <a href="/#selected-projects" class={homepageActionClass}>
-        {hero.secondaryAction}
-      </a>
+        <div class="mt-8 grid max-w-5xl gap-6 lg:mt-10">
+          {hero.paragraphs.map((paragraph) => (
+            <Typography key={paragraph} variant="body-large">
+              {paragraph}
+            </Typography>
+          ))}
+        </div>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/#contact" class={homepageActionClass}>
+            {hero.primaryAction}
+          </a>
+          <a href="/#selected-projects" class={homepageActionClass}>
+            {hero.secondaryAction}
+          </a>
+        </div>
+      </div>
+      <DiagramExhibit exhibit={diagramExhibit} />
     </div>
     <ul
       id="hero-proof-points"

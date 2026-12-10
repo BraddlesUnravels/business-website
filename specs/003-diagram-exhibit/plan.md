@@ -12,11 +12,12 @@ unauthorised.
 
 Build one reusable data-driven diagram exhibit, reproduce the three supplied
 examples and compose it in the current homepage header. Render all examples
-in the initial response; progressively enhance to accessible tabs. Meet the
+in the initial response with server-rendered accessible tabs; without
+scripting, show every example in order. Meet the
 specification with a small, durable set of risk-focused tests and explicit
 browser, visual and assistive-technology evidence rather than a test-count
-target. The mobile inspection approach is an experiment with an owner-decision
-gate, not approval of alternate artwork.
+target. The exhibit scales to fit its width (developer decision 2026-12-10);
+alternate mobile artwork still needs the owner's decision.
 
 ## Technical Context
 
@@ -58,7 +59,7 @@ proof that implementation or acceptance has passed.
 | III Specification          | Separate approved feature; owner authorised local implementation but paused work. Cross-artifact review remains required. Existing 001 scope remains historical and unchanged. |
 | IV Simplicity              | One ordered data contract and renderer; no editor, automatic layout, new dependency or speculative system.                                                                     |
 | V Contracts                | [Data model](data-model.md) owns authoring fields, validation and defaults; catalogue remains owner of current destinations. Preserve omitted values and zero opacity.         |
-| VI UX                      | Initial sequential SSR content, enhanced keyboard tabs, focus preservation, named descriptions, responsive/mobile exploration and actual browser checks are required.          |
+| VI UX                      | Server-rendered keyboard tabs, sequential no-JS content, visible focus, named descriptions, responsive/mobile checks and actual browser checks are required.                   |
 | VII Security and isolation | Constrained structured input, no arbitrary markup, explicit invalid-data errors, no deployment, no employer-repository edits.                                                  |
 | VIII Verification          | Risk-focused tests, independent expectations, reference and built-runtime checks, separate review and explicit reporting; missing evidence blocks unqualified acceptance.      |
 
@@ -115,20 +116,21 @@ publicly accessible fixture route.
    including every paint item in its original order, text baseline, marker
    geometry, lines and gaps. The routing table in [data-model.md](data-model.md)
    provides a separate check. Apply the final CSS cascade in
-   [research.md](research.md), including background layers and alpha. Keep
+   [research.md](research.md), with the chrome and fixed backdrop mapped to
+   theme tokens. Keep
    content claims as proposed pending editorial approval; use catalogue route
    values and omit unavailable or unapproved links.
-4. Render all items initially, with no inert tab controls. Enhance to tabs
-   only after client code is active, maintaining any existing focused panel.
+4. Server-render the tabs and every panel, first selected. Without scripting,
+   hide the tablist and show all panels in order, with no inert tab controls.
    Implement the interaction contract in [contracts/exhibit.md](contracts/exhibit.md).
-   Verify actual Qwik visibility-task timing, SSR output, scripting disabled,
-   delayed/failed enhancement and focus in the production browser.
+   Verify SSR output, resumed tab handlers, scripting disabled and focus in
+   the production browser.
    Verify independent instances with the real Qwik test render described below.
    Do not assume framework behaviour from source inspection alone.
-5. Explore proportional artwork in a locally inspectable region on narrow
-   screens. Check native-size inspection and label legibility using pointer,
-   touch and keyboard. Record results; if complicated or unusable, pause and
-   obtain the owner's decision before adopting specific mobile views.
+5. Check the fluid, proportionally scaled artwork on narrow screens (no
+   native-size inspection; developer decision 2026-12-10). Record label
+   legibility and obtain the owner's decision before adopting specific mobile
+   views.
 6. Deliver the small risk-focused checks in [quickstart.md](quickstart.md),
    compare each example against independent reference data and actual browser
    rendering, obtain separate review, and run the canonical full CI only
@@ -142,20 +144,20 @@ Use independent expected values, not the production definitions as their own
 oracle. Prefer semantic browser locators and avoid broad snapshots, brittle
 styling assertions and tests of trivial accessors.
 
-| Risk               | Evidence                                                                                                                                                                                                                                     |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data contract      | Focused unit/render cases for a separately authored set, explicit bends, paint order, default versus zero, alpha compositing, independent text/fill and invalid input; compile/type checks where appropriate.                                |
-| Reference fidelity | Compare all three diagrams' actual positions, colours, marker geometry, annotation text and final computed exhibit styles against the hash-verified independent source; capture representative browser screenshots.                          |
-| User interaction   | Production-browser checks for SSR, no-JS all-content, delayed enhancement, initial and keyboard selection, panel association, focus, pointer and touch; Qwik test-render checks for interactive isolation and IDs across multiple instances. |
-| Boundaries         | Empty/single/many, long labels, invalid values/references/IDs, optional link, actual case-study destinations and unchanged homepage paths.                                                                                                   |
-| Inclusive display  | Widths, local overflow, reduced motion, colour/focus contrast, actual pointer targets and a named assistive-technology check; record the mobile decision gate.                                                                               |
+| Risk               | Evidence                                                                                                                                                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Data contract      | Focused unit/render cases for a separately authored set, explicit bends, paint order, default versus zero, alpha compositing, independent text/fill and invalid input; compile/type checks where appropriate.           |
+| Reference fidelity | Compare all three diagrams' actual positions, colours, marker geometry, annotation text and final computed exhibit styles against the hash-verified independent source; capture representative browser screenshots.     |
+| User interaction   | Production-browser checks for SSR, no-JS all-content, initial and keyboard selection, panel association, focus, pointer and touch; Qwik test-render checks for interactive isolation and IDs across multiple instances. |
+| Boundaries         | Empty/single/many, long labels, invalid values/references/IDs, optional link, actual case-study destinations and unchanged homepage paths.                                                                              |
+| Inclusive display  | Widths, page overflow, reduced motion, colour/focus contrast, actual pointer targets and a named assistive-technology check; record the mobile decision gate.                                                           |
 
 Render two full exhibit instances with Qwik `createDOM` in
 `test/components/ui/diagram-exhibit.test.tsx`; use `userEvent` on each to
 assert independent selection and distinct IDs/references in one document.
-Exercise the actual enhanced component, not a stand-in. The production-browser
+Exercise the actual component, not a stand-in. The production-browser
 suite exercises the real homepage instance, SSR and resumability separately.
-If the test platform cannot activate the actual enhanced component, record a
+If the test platform cannot activate the actual component, record a
 blocker and seek an isolated fixture design; do not expose a production route
 or claim an ID-only assertion proves interactive isolation.
 

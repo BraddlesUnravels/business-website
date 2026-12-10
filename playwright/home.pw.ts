@@ -159,7 +159,7 @@ test.describe("Home page", () => {
       page
         .locator("#header-intro")
         .getByText("Bradley Laskey", { exact: false }),
-    ).toHaveCSS("color", "rgb(239, 215, 120)");
+    ).toHaveCSS("color", "rgb(255, 228, 138)");
     await expect(page.locator("#header-intro h1 > span").nth(1)).toHaveCSS(
       "color",
       "rgb(120, 207, 255)",
@@ -233,7 +233,7 @@ test.describe("Home page", () => {
         return { transform: style.transform, shadow: style.boxShadow };
       });
       await card.hover();
-      await expect(card).toHaveCSS("border-color", "rgb(173, 150, 112)");
+      await expect(card).toHaveCSS("border-color", "rgb(187, 163, 127)");
       await expect
         .poll(() =>
           card.evaluate((element) => {

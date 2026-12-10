@@ -3,21 +3,23 @@
 This approved contract describes observable behaviour; the data fields,
 validation and defaults are owned by [data-model.md](../data-model.md).
 
-## Initial and enhanced views
+## Server-rendered views
 
 - The initial server response contains all diagrams, notes, descriptions and
-  available links in order. Without JavaScript no non-working tab controls
-  appear and all content remains reachable.
-- After successful enhancement, multiple diagrams have one labelled tablist,
-  one tab per diagram and one visible selected panel. The first is selected
-  initially unless retaining existing focus requires its containing panel.
-  Tabs and panels reference one another; selected and hidden states match.
+  available links in order, and, for multiple diagrams, one labelled tablist
+  with one tab per diagram. There is no enhancement step: the server always
+  renders the tab interface and Qwik resumes its handlers on interaction.
+- The first diagram is always selected initially, and only its panel is
+  visible. Tabs and panels reference one another; selected and hidden states
+  match.
+- Without scripting (`@media (scripting: none)`) the tablist is hidden and
+  every panel is shown in order with a heading matching its tab label, so no
+  non-working tab controls appear and all content remains reachable.
 - Tab reaches the selected tab; Left/Right move with wraparound and
   automatically select, Home/End select first/last, and the next Tab moves
-  to the selected panel itself (`tabindex="0"`), then through any inspection
-  controls and link. This remains true when the link is absent. Pointer and
-  touch select the same panel. Focus remains visible, including during
-  delayed enhancement.
+  to the selected panel itself (`tabindex="0"`), then to the link. This
+  remains true when the link is absent. Pointer and touch select the same
+  panel. Focus remains visible.
 - Each diagram has a unique accessible name and description. Hide redundant
   decorative SVG parts from assistive technology without hiding the image's
   name or description. Connections' essential meaning appears in that
@@ -27,11 +29,16 @@ validation and defaults are owned by [data-model.md](../data-model.md).
 
 ## Responsive and navigation
 
-No unintended page-level horizontal overflow; any intentional local diagram
-inspection area must itself be named, keyboard reachable and touch/pointer
-usable. The proportional approach is evaluated first, including native-size
-inspection; if it is too complicated or unusable, obtain the owner's decision
-before adopting different mobile artwork.
+No unintended page-level horizontal overflow. The exhibit fills the width
+available where it is placed and the artwork scales proportionally to fit,
+centred; there is no local scroll or native-size inspection region (developer
+decision 2026-12-10). Diagram text renders at 10 CSS px or larger in any
+canvas region at least 256px wide. A diagram may supply a compact layout of
+the same words; both layouts are server-rendered and a CSS container query
+shows the compact one below a 400px (25rem) region, so it works without
+scripting and the hidden layout leaves the accessibility tree. Validation
+rejects data that would render smaller text (developer decision 2026-12-10,
+003-R4).
 
 A shown link is labelled and points to its verified intended destination.
 If no approved destination is available, omit the link. Retain the note and

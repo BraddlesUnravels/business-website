@@ -26,16 +26,16 @@
 
 - [x] All functional requirements have clear acceptance criteria
 - [x] User scenarios cover primary flows
-- [ ] Feature meets measurable outcomes defined in Success Criteria
-- [ ] No implementation details leak into specification
+- [x] Feature meets measurable outcomes defined in Success Criteria
+- [x] No implementation details leak into specification
 
 ## Notes
 
 - Architect assessment completed against baseline
   `fce7af2ae7e2ab19b861a1ebb573ff1a812cd0d5`. The owner's no-scripting and
-  narrow-screen decisions are recorded in the spec. If the first mobile
-  approach proves too complicated or unusable, obtain the owner's decision
-  before adopting specific mobile views. Proposed public copy and disclosure
+  narrow-screen decisions are recorded in the spec, including the compact
+  layouts for narrow regions (FR-009, developer decision 2026-12-10, 003-R4).
+  Proposed public copy and disclosure
   require separate editorial review and approval.
 - FR-011 leaves the error-reporting boundary to the implementation plan.
   SC-005 includes authoring-contract checks because the requested reusable

@@ -59,13 +59,13 @@ bun run test.e2e playwright/diagram-exhibit.pw.ts playwright/home.pw.ts playwrig
 
 Use a small set of behaviour-focused tests with independently chosen fixture
 values. Cover the independently authored diagram set, ordered shapes and
-connections, zero and omitted opacity, embedded/stop/layer alpha, fill versus text,
+connections, zero and omitted opacity, embedded alpha, fill versus text,
 reference elbow endpoints, invalid inputs and diagnostic errors, optional
 links, empty/single/many data and long labels. Browser evidence must cover
-the built server's initial response, scripting disabled, delayed enhancement
-with focus already inside a panel, tab arrow/Home/End behaviour, selected
+the built server's initial response, scripting disabled, tab
+arrow/Home/End behaviour, selected
 panel associations and touch/pointer. For simultaneous instances, render two
-actual enhanced exhibits in one
+actual exhibits in one
 Qwik `createDOM` test, operate each using `userEvent` and assert distinct
 selection and ID references; browser checks cover the real homepage instance.
 If the test platform cannot activate the real component, report a blocker
@@ -85,13 +85,12 @@ definitions in the built runtime.
 - At 320, 375 or 390, 768 and 1280 CSS pixels check every note and available
   link, tab operation, no page-level horizontal overflow, visible focus,
   target size/spacing, relevant contrast and reduced motion. At the two
-  narrow widths evaluate proportional artwork and accessible native-size
-  inspection with pointer, touch and keyboard. Record actual label legibility.
-  If the approach is too complicated or fails usability, pause and seek the
-  owner's decision before adopting specific mobile views.
+  narrow widths check the fluid, proportionally scaled artwork (developer
+  decision 2026-12-10) and that the compact layouts show with every label at
+  10px or larger (`playwright/diagram-exhibit.pw.ts` measures it at
+  320–1280; developer decision 2026-12-10, 003-R4).
 - With JavaScript disabled, all examples, accessible descriptions, notes and
-  available links remain in order without inert tabs. Check delayed/failed
-  enhancement separately so an in-progress visitor does not lose focus.
+  available links remain in order without inert tabs.
 - Record a named assistive-technology/browser combination and check diagram
   name/description, tab selection, panel association and non-duplicated
   decorative content. A missing required assistive-technology check is

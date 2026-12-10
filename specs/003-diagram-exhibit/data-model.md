@@ -19,10 +19,19 @@ implementation may choose local names, but must preserve these behaviours.
 - `Diagram.tabLabel`: required, non-empty plain text; long text remains reachable.
 - `Diagram.title` and `Diagram.description`: required, non-empty plain text
   conveying the title and essential relationships to assistive technology.
-- `Diagram.canvas`: finite origin, positive finite width and height, and
-  `CanvasStyle`; reference diagrams use `(0, 0, 500, 336)`.
+- `Diagram.canvas`: finite origin and positive finite width and height;
+  reference diagrams use `(0, 0, 500, 336)`. The backdrop behind the canvas is
+  a fixed site style, not data (developer decision 2026-12-10).
 - `Diagram.items`: ordered array of `Paint` and `Connection`. The sequence is
   the rendering order, including connections and annotations.
+- `Diagram.compact`: optional `{ canvas, items }` with the same rules as the
+  main canvas and items, shown instead of them while the canvas region is
+  narrower than 400px (25rem). Its text must contain the same words as the
+  main layout (it may re-wrap and rearrange them). Legibility (developer
+  decision 2026-12-10, 003-R4): every text renders at 10px or larger, that is
+  `size × narrowest / canvas.width ≥ 10`, where `narrowest` is 256px for the
+  compact layout, or for a diagram without one, and 400px for a main layout
+  that has a compact one. Homepage diagrams use 300-wide compact canvases.
 - `Diagram.note`: required plain-text note, with optional separately specified
   emphasis; no HTML. `Diagram.footerLabel` is required non-empty plain text.
 - `Diagram.link`: optional `{ label, href }`; both non-empty when supplied.
@@ -62,36 +71,26 @@ implementation may choose local names, but must preserve these behaviours.
   optional colour and opacity. `PaintStyle.stroke` also supports non-negative
   finite width and a finite non-negative dash sequence; reject invalid dash
   patterns. The renderer must support the reference's `4 4` pattern.
-- `CanvasStyle.background`: independent optional colour and opacity;
-  `CanvasStyle.layers` is an ordered list of constrained radial gradients.
-  Each specifies circle or ellipse, centre and extent, ordered colour/alpha
-  stops with CSS-pixel or percentage positions, background tile size and
-  repeat behaviour. Each layer and each stop also has independent optional
-  opacity, defaulting to `1`; explicit `0` is preserved. The effective alpha
-  at each stop is its colour's embedded alpha multiplied by its stop opacity
-  and layer opacity before gradient interpolation and normal compositing.
-  Allow omitted stops' positions and the default CSS
-  gradient centre/extent so the source is reproducible. The first reference
-  layer has `#9ebed521` at `.8px`, transparent at `.9px`, repeated in
-  `17px × 17px` tiles; the second is an ellipse at `35% 10%`, from
-  `#23374a66` to transparent at `75%`, sized `100% × 100%`. Preserve their
-  source ordering and normal background blending. The contract permits no
-  layers; layers must not change diagram text or shape opacity.
-- A colour is a recognised existing theme role or a direct CSS hex colour
-  (`#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`). A direct override wins over
-  the named role if both are supplied. Do not accept arbitrary CSS/HTML.
+- A colour is the name of any `--color-*` token in `src/theme/theme.css`
+  without its prefix (for example `ink-soft`, `line-chip`, `brand-bright`;
+  also `on-brand` for `ink-on-brand` and `transparent`), rendered as
+  `var(--color-<name>)`, or a direct CSS hex colour (`#RGB`, `#RGBA`,
+  `#RRGGBB`, `#RRGGBBAA`). A direct override wins over the named role if both
+  are supplied. Unknown names are rejected. Do not accept arbitrary CSS/HTML.
+  Site content uses token names only (developer decision 2026-12-10).
 - Every explicit opacity is finite and in `[0, 1]`; omission defaults to `1`,
   including for text and arrowheads. Zero is retained. Embedded hex alpha and
   explicit paint opacity multiply; normal compositing then combines the paint
   with the background. Omitted rectangle/circle fill or stroke means `none`;
   omitted text colour uses the site's `ink` role. Omitted connection stroke
-  uses `ink`, with width `1`; omitted arrow means no marker. Omitted canvas
-  background is transparent and omitted layers are empty. No broad group
+  uses `ink`, with width `1`; omitted arrow means no marker. No broad group
   opacity may alter another paint operation.
 
 ## Reference mapping
 
-All three canvases use `0 0 500 336`. Preserve the exact SVG sequence, geometry,
+All three main canvases use `0 0 500 336`; their small labels and
+annotations are 12.5 units (was 10 and 11) to meet the legibility rule above
+(developer decision 2026-12-10, 003-R4). Preserve the exact SVG sequence, geometry,
 colours, text baselines, font properties and marker attributes in the supplied
 brief; the following coordinates are an independent routing cross-check, not
 a replacement for that source.
@@ -117,6 +116,6 @@ The validation and Qwik server-render tests must confirm the error is surfaced
 and not presented as a successful diagram. Static TypeScript types do not
 replace runtime validation for uncertain data.
 
-Each enhanced exhibit owns one selected index, initially the first diagram,
-except when preserving focus during enhancement. Empty and one-item exhibits
+Each exhibit owns one selected index, always initially the first diagram.
+Empty and one-item exhibits
 have no tabs. Multiple instances must not share state or generated IDs.

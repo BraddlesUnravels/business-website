@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Coordination notes mention class names that are not used by the site. */
+@source not "../.project";
 @import "@fontsource/fira-sans/latin-400.css";
 @import "@fontsource/fira-sans/latin-500.css";
 @import "@fontsource/fira-sans/latin-600.css";

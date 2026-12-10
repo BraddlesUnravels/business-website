@@ -4,10 +4,12 @@
 
 **Created**: 2026-12-10
 
-**Status**: Owner-approved on 2026-12-10, together with the plan, tasks and
-associated design. The owner authorised local implementation but directed
-that work stop now; do not begin implementation until the owner resumes it.
-This does not authorise commits, integration, publication or release.
+**Status**: Implementation complete; owner accepted with limitations on
+2026-12-10; 003-R4 mobile legibility and durable tests signed off the same
+day (see [acceptance record](../../.project/work-records/003-acceptance-sign-off.md)).
+Owner-approved on 2026-12-10, together with the plan, tasks and associated
+design. Acceptance does not authorise commits, integration, publication or
+release.
 
 **Input**: The owner requested collaborative planning of a reusable diagram
 component, supplying a diagram exhibit brief and the refined Cobalt Slate
@@ -83,10 +85,10 @@ technology, with and without browser scripting, at representative widths.
    relationships without repeating decorative labels.
 3. **Given** a 320 CSS pixel viewport, **When** the visitor reads and operates
    the exhibit, **Then** its controls and explanation remain usable without
-   unintended page-level horizontal overflow. Evaluate a proportional diagram
-   with an accessible inspection method; if it is too complicated or fails
-   usability checks, seek the owner's decision before adopting specific
-   mobile views.
+   unintended page-level horizontal overflow. The diagram scales to the
+   exhibit's width (developer decision 2026-12-10: no native-size inspection
+   region); narrow regions show the diagram's compact layout with every
+   label at 10 CSS px or larger (FR-009).
 4. **Given** scripting is unavailable, **When** the visitor opens the page,
    **Then** every diagram, description, note and available link is accessible
    in the supplied order without relying on interactive tabs.
@@ -129,10 +131,9 @@ and behaviour without changing the renderer.
 - A supplied opacity of zero is meaningful and must not be replaced by a
   default. Omitted values use documented defaults.
 - On a narrow screen, proportional scaling alone may make the reference's
-  smallest labels difficult to read. Explore proportional artwork with an
-  accessible inspection method first; if that is too complicated or fails
-  usability checks, return with evidence and seek the owner's decision on
-  specific mobile views before changing the artwork.
+  smallest labels difficult to read. The artwork scales to fit (developer
+  decision 2026-12-10), and a compact layout of the same words keeps labels
+  legible in narrow regions (FR-009).
 
 ## Requirements
 
@@ -153,20 +154,23 @@ and behaviour without changing the renderer.
 - **FR-004**: Support connections with explicit endpoints, gaps and bends,
   independently styled lines and optional arrowheads and labels. Relationships
   must not be limited to automatic centre-to-centre connections.
-- **FR-005**: Support independent colour and opacity for canvas, fills,
-  strokes, text, connections, arrowheads, annotations and boundaries. Document
+- **FR-005**: Support independent colour and opacity for fills, strokes, text, connections, arrowheads, annotations and boundaries. Document
   accepted colour formats, defaults, inheritance and how embedded colour alpha
   combines with explicit opacity. Named theme colours and direct colour
-  overrides may coexist. Explicit zero opacity must be preserved.
+  overrides may coexist. Explicit zero opacity must be preserved. The canvas
+  backdrop (colour, dots and glow) is a fixed site style shared by every
+  diagram, not diagram data (developer decision 2026-12-10).
 - **FR-006**: Make the three supplied Architecture, Migration and Security
   diagrams reproducible from data. Match their reference geometry, element
   ordering, text, fonts, colours, line and arrow placement, canvas and
   surrounding exhibit styling; retain the reference's deliberately different
   diagram colours rather than substituting approximate theme values. Note any
-  approved deviations explicitly.
+  approved deviations explicitly. The surrounding exhibit styling and canvas
+  backdrop use existing theme tokens (developer decision 2026-12-10; see
+  "Superseded for the chrome" in [research.md](research.md)).
 - **FR-007**: Provide a first-selected example and, for multiple examples,
   labelled keyboard-operable tabs with associated panels, visible focus,
-  understandable selected state and predictable navigation. In the enhanced
+  understandable selected state and predictable navigation. In the
   tab interface, arrow keys move between tabs with wraparound and Home and
   End reach the first and last tab; moving focus to a tab selects it and
   updates the associated panel. Ensure each instance has independent state
@@ -178,11 +182,14 @@ and behaviour without changing the renderer.
   Without scripting, present all diagrams and their descriptions, notes and
   available links sequentially in the supplied order; do not present inactive
   tabs that cannot work. Support representative mobile, tablet and desktop
-  layouts and reduced motion. For narrow screens, first explore preserving
-  the reference proportions and an accessible inspection method, including
-  evaluating inspection at the reference canvas's original size. If this
-  approach is too complicated or fails usability checks, seek owner agreement
-  before introducing specific mobile views.
+  layouts and reduced motion. The exhibit fills the width available where it
+  is placed and the artwork scales proportionally to fit, centred, without a
+  local scroll or native-size inspection region (developer decision
+  2026-12-10). Diagram text renders at 10 CSS px or larger wherever the
+  canvas region is at least 256px wide: a diagram may supply a compact layout
+  of the same words that a CSS container query shows below a 400px (25rem)
+  region, without scripting, and validation rejects text that would render
+  smaller (developer decision 2026-12-10, 003-R4).
 - **FR-010**: Preserve existing homepage content, ordering, navigation and
   site behaviour apart from the proposed addition. Resolve case-study
   destinations against actual routes; do not treat prototype hash links as
@@ -248,11 +255,8 @@ with the owner; do not assume the reference approves them.
 - **SC-003**: At 320, 375 or 390, 768 and 1280 CSS pixels, every example,
   note and applicable link is accessible; tabs remain operable and the page
   has no unintended horizontal overflow. At 320 and 375 or 390 CSS pixels,
-  evaluate proportional artwork and an accessible inspection method,
-  including original-size inspection with pointer, touch and keyboard, and
-  assess label legibility. Record the results; if the approach is too
-  complicated or fails usability checks, pause for the owner's decision
-  before adopting specific mobile views. With scripting disabled, verify all
+  the artwork scales to fit and the compact layouts (FR-009) render every
+  diagram label at 10 CSS px or larger. With scripting disabled, verify all
   examples and their accompanying content in order.
 - **SC-004**: Keyboard checks cover initial focus, tab navigation, selection,
   arrow-key wraparound and automatic activation, Home and End, panel
