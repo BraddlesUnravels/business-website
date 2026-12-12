@@ -104,7 +104,7 @@ test("theme tokens control the background, navigation and card colours", async (
   await page.mouse.move(0, 0);
   await expect(button).toHaveCSS("border-color", "rgb(52, 62, 80)");
   await expect(menu).toHaveCSS("background-color", "rgb(23, 29, 41)");
-  await expect(heading).toHaveCSS("color", "rgb(239, 215, 120)");
+  await expect(heading).toHaveCSS("color", "rgb(255, 228, 138)");
 
   await page.evaluate(() => {
     const style = document.documentElement.style;

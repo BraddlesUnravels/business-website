@@ -1,3 +1,6 @@
+/* Styles that apply only when the browser is not running scripts. */
+@custom-variant noscript (@media (scripting: none));
+
 @theme static {
   --color-canvas: #0c101b;
   --color-canvas-soft: #171d29;
@@ -23,10 +26,10 @@
   --color-line-chip: #3d4f64;
   --color-line-feature: #655b48;
   --color-line-project: #364357;
-  --color-line-card-hover: #ad9670;
-  --color-brand: #efd778;
-  --color-brand-hover: #f8e39b;
-  --color-brand-muted: #c2b077;
+  --color-line-card-hover: #bba37f;
+  --color-brand: #ffe48a;
+  --color-brand-hover: #fff0ac;
+  --color-brand-muted: #d1bd86;
   --color-brand-bright: #b5e7ff;
   --color-accent: #78cfff;
   --color-success: oklch(0.79 0.14 155);

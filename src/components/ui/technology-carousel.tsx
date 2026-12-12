@@ -189,12 +189,12 @@ export const TechnologyCarousel = component$(() => {
         <div
           id="carousel-left-fade"
           aria-hidden="true"
-          class="pointer-events-none absolute inset-y-0 left-0 z-10 w-30 bg-linear-to-r from-[#070a10bb] to-transparent"
+          class="from-canvas-fade pointer-events-none absolute inset-y-0 left-0 z-10 w-30 bg-linear-to-r to-transparent"
         />
         <div
           id="carousel-right-fade"
           aria-hidden="true"
-          class="pointer-events-none absolute inset-y-0 right-0 z-10 w-30 bg-linear-to-l from-[#070a10bb] to-transparent"
+          class="from-canvas-fade pointer-events-none absolute inset-y-0 right-0 z-10 w-30 bg-linear-to-l to-transparent"
         />
         {carouselCopies.map(({ id, isDuplicate }) => (
           <div

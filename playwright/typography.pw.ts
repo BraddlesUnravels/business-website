@@ -6,7 +6,7 @@ test("should propagate theme tokens through real Typography and emitted utilitie
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  const hero = page.locator("#header-intro > h1");
+  const hero = page.getByRole("heading", { level: 1 });
   const proof = page.locator("#hero-proof-points > li > p:first-child");
   const legal = page.locator("#site-footer-legal");
   const originalWeight = await hero.evaluate(
@@ -91,11 +91,14 @@ test("should retain scoped customisation, semantic proof values and responsive r
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const hero = page.locator("#header-intro > h1");
+  const hero = page.getByRole("heading", { level: 1 });
   for (const [width, size] of [
+    // On lg+ the headline shares the hero with the diagram exhibit.
     [320, "--text-5xl"],
     [768, "--text-6xl"],
-    [1280, "--text-7xl"],
+    [1024, "--text-5xl"],
+    [1280, "--text-5xl"],
+    [1536, "--text-6xl"],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
     const expected = await page.evaluate((token) => {
@@ -118,14 +121,21 @@ test("should retain scoped customisation, semantic proof values and responsive r
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
-    const clipped = await hero.evaluate((element) => {
+    // Beside the exhibit (lg+), the headline must not run underneath it.
+    const exhibit = (await page
+      .getByRole("region", { name: "Inside the work" })
+      .boundingBox())!;
+    const clipped = await hero.evaluate((element, exhibit) => {
       const range = document.createRange();
       range.selectNodeContents(element);
+      const heading = element.getBoundingClientRect();
+      const beside = exhibit.y < heading.bottom && exhibit.x > heading.left;
+      const right = beside ? Math.min(innerWidth, exhibit.x) : innerWidth;
       return [...range.getClientRects()].some(
-        (rect) => rect.left < -1 || rect.right > innerWidth + 1,
+        (rect) => rect.left < -1 || rect.right > right + 1,
       );
-    });
-    expect(clipped).toBe(false);
+    }, exhibit);
+    expect(clipped, `headline clipped at ${width}`).toBe(false);
   }
 
   await page.evaluate(() => {

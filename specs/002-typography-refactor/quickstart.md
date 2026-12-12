@@ -12,8 +12,9 @@ Work from the `business-website` repository root. Read
 [caller inventory](caller-inventory.md). Use [test-plan.md](test-plan.md) for
 the small automated regression set and its durability boundaries.
 Obtain the recorded approvals and
-explicit implementation authority first. Confirm the applicable 002 candidate,
-overlapping ownership and existing evidence; do not reuse 002 waivers.
+explicit implementation authority first. Confirm the applicable theme
+candidate, overlapping ownership and existing evidence; do not reuse its
+waivers.
 
 ```sh
 pwd
@@ -27,7 +28,7 @@ bun --version
 Expect the business repository, the agreed candidate/branch, preserved existing
 work and Bun **1.4.5**, matching `package.json`. Check `SPECIFY_INIT_DIR` and
 `SPECIFY_FEATURE_DIRECTORY` before Spec Kit commands; the ignored selector
-should resolve `specs/003-typography-refactor`.
+should resolve `specs/002-typography-refactor`.
 
 Use existing dependencies. Only for a fresh checkout or a confirmed
 missing-dependency failure:

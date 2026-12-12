@@ -31,6 +31,25 @@
     background-color: var(--color-surface-diagram);
   }
 
+  /* Fixed dotted backdrop shared by every diagram canvas (spec 003 D1). */
+  .diagram-backdrop {
+    background-color: var(--color-surface-diagram);
+    background-image:
+      radial-gradient(
+        color-mix(in srgb, var(--color-ink-muted) 13%, transparent) 1.4px,
+        transparent 1.6px
+      ),
+      radial-gradient(
+        ellipse at 35% 10%,
+        color-mix(in srgb, var(--color-surface-card-hover) 40%, transparent),
+        transparent 75%
+      );
+    background-size:
+      17px 17px,
+      100% 100%;
+    background-repeat: repeat, no-repeat;
+  }
+
   .card-bg {
     background: var(--color-surface-card);
   }

@@ -82,9 +82,8 @@ Repeated mapped output is one source call site but requires representative
 runtime coverage wherever it appears.
 
 **Alternatives considered**: A broad native-text conversion, changing carousel
-and button palettes, or restyling the retired homepage specification would
-expand scope. Treat currently rendered homepage source as the baseline without
-claiming retired 001 artifacts authorise new content.
+and button palettes would expand scope. Treat currently rendered homepage
+source as the baseline without treating it as approval for new content.
 
 ## 5. Use existing test layers without production fixture routes
 
@@ -122,9 +121,9 @@ The exact replacement mappings, intentional effective-colour changes and
 bounded exception to 002 required owner approval before code changes; that
 approval is now recorded for the specification and all tasks in
 [spec.md](spec.md#approval). Explicit implementation authority remains separate.
-The current 002 tasks are checked while their introductory status still
-mentions pending evidence; 003 must not silently resolve that discrepancy
-or inherit testing waivers.
+At planning time, the theme tasks were checked while their introductory status
+still mentioned pending evidence; this typography work must not silently
+resolve that discrepancy or inherit testing waivers.
 
 **Alternatives considered**: Blocking requested drafting on earlier
 specification-only wording would ignore the new request; treating a request

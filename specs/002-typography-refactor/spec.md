@@ -7,7 +7,8 @@
 **Status**: Owner-approved revision 3, 9 December 2026, incorporating architect
 assessment TY-A01–TY-A03 and the completed planning artifacts. The owner
 authorised local implementation on 10 December 2026 by requesting completion of
-spec 003. Commits, push, merge, publication and release remain unauthorised.
+the typography work. Commits, push, merge, publication and release remain
+unauthorised.
 
 **Input**: Refactor Typography so that variants map to the correct elements,
 with `as` as an optional override when needed, and let the component handle
@@ -22,17 +23,19 @@ This records owner approval of this specification and the complete
 [focused test design](test-plan.md) as their delivery basis.
 
 Approval includes the documented semantic tone mappings, all-caller migration,
-retained custom-class escape hatch and bounded exceptions to 002's
-typography-preservation boundary. It does not declare 002 complete, waive
+retained custom-class escape hatch and a bounded exception to the approved
+theme feature's typography-preservation boundary. It does not declare the theme
+feature complete, waive
 verification, mark tasks complete or grant implementation/integration/release
 authority. Explicit implementation authority and candidate/ownership checks
 remain required before code changes.
 
-The subsequent request, "Please complete spec 003", authorises local execution
-of the approved task set. Candidate and ownership checks, verification and
-acceptance evidence are recorded in
+The subsequent request to complete the approved typography work authorises
+local execution of the task set. Candidate and ownership checks, verification
+and acceptance evidence are recorded in
 [TY-003-coordinator.md](../../.project/work-records/TY-003-coordinator.md).
-This does not grant integration or release authority or declare 002 accepted.
+This does not grant integration or release authority or declare the theme
+feature accepted.
 
 ## Clarifications
 
@@ -228,9 +231,8 @@ corresponding text follows it without caller changes.
   usable reflow. Check actual text contrast for changed foreground/background
   combinations against WCAG 2.2 AA, including normal-size muted text.
 - **FR-009**: Keep this a bounded Typography contract and caller refactor.
-  No new fonts, dependencies, palette redesign, routes, public copy changes,
-  rendering architecture changes or revival of the retired homepage feature
-  is included.
+  No new fonts, dependencies, palette redesign, routes, public copy changes or
+  rendering architecture changes are included.
 
 ## Success Criteria
 
@@ -272,15 +274,15 @@ corresponding text follows it without caller changes.
 - The default mapping is a useful convention, not automatic inference of
   document structure. The tone replacement mappings and removal of legacy
   tones and `header-text` are covered by the owner approval above.
-- This is a new feature. [002](../002-cobalt-slate-theme/spec.md) remains
-  subject to its recorded outstanding verification; this specification does not
-  declare it complete. Owner approval of 003 permits subsequent,
-  bounded exceptions to 002's typography-preservation boundary for the
-  semantic and colour changes specified here, while retaining existing
-  type styling and theme values, once implementation is separately authorised.
-  It does not retroactively change 002's
-  scope, approval or checks. Before implementation, confirm the applicable
-  002 candidate and coordinate overlapping work. Feature 002's scoped
-  testing waivers do not automatically apply here.
+- The approved theme feature remains subject to its recorded outstanding
+  verification; this specification does not declare it complete. Owner
+  approval of the typography work permits a bounded exception to the theme
+  feature's typography-preservation boundary for the semantic and colour
+  changes specified here, while retaining existing type styling and theme
+  values, once implementation is separately authorised. It does not
+  retroactively change the theme feature's scope, approval or checks. Before
+  implementation, confirm the applicable theme candidate and coordinate
+  overlapping work. The theme feature's scoped testing waivers do not
+  automatically apply here.
 - Confirm the recorded specification/task approval and referenced delivery
   design, and obtain explicit implementation authority before code changes.
