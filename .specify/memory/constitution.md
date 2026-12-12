@@ -1,23 +1,25 @@
 <!--
 Sync Impact Report
-Version: 1.0.0 -> 1.1.0 (draft amendment; owner ratification pending)
+Version: 1.0.0 -> 1.1.0
 Modified principle: III. Specification-Driven Development
 Added sections: none
 Removed sections: none
 Follow-up: Apply the Mermaid rule to documentation where it reduces text and
 preserves clarity; review affected artifacts without silently changing approved
-requirements. Record owner ratification before treating the amendment as binding.
+requirements.
+Ratification: owner ratified the 1.1.0 amendment on 2026-12-12.
 -->
 
 # business-website Constitution
 
-**Version:** 1.1.0 — draft amendment; version 1.0.0 remains ratified
+**Version:** 1.1.0
 
 **Prepared:** 2026-12-05
 
-**Ratification:** Version 1.0.0 owner-ratified 2026-12-05
+**Ratification:** Version 1.0.0 owner-ratified 2026-12-05; version 1.1.0
+owner-ratified 2026-12-12
 
-**Last amended:** 2026-12-10 (pending owner ratification)
+**Last amended:** 2026-12-12
 
 This constitution governs the development and operation of the independent
 software engineering business website. It establishes durable project
@@ -286,5 +288,5 @@ explicitly scoped approvals in the relevant feature artifacts.
 
 On 2026-12-10, the owner requested Mermaid diagrams in documentation where
 they reduce text. Version 1.1.0 adds that requirement to Principle III; the
-amendment awaits owner ratification. It does not change approved feature
-requirements or grant implementation authority.
+owner ratified the amendment on 2026-12-12. It does not change approved
+feature requirements or grant implementation authority.

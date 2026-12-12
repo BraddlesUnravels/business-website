@@ -2,6 +2,7 @@ import { component$ } from "@builder.io/qwik";
 import { ProjectImages } from "../image-list";
 import { ProjectMediaList } from "../media-list";
 import { Typography } from "../typography";
+import { StackedMediaGallery } from "../stacked-media-gallery/media-gallery";
 import type {
   ProjectSection as SectionData,
   ProjectSubsection as SubsectionData,
@@ -65,65 +66,78 @@ const Subsection = component$<{ subsection: SubsectionData }>(
 export const ProjectSection = component$<{
   section: SectionData;
   index: number;
-}>(({ section, index }) => (
-  <section class="border-line border-t py-12 first:border-t-0 first:pt-0 sm:py-16">
-    <div class="mb-7 flex items-baseline gap-4">
-      <span class="text-brand font-mono text-xs">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <h2 class="font-display text-ink text-2xl leading-tight font-semibold tracking-[-0.035em] sm:text-3xl">
-        {section.title}
-      </h2>
-    </div>
+  slug?: string;
+}>(({ section, index, slug }) => {
+  const gallery = section.gallery;
 
-    {section.paragraphs?.map((paragraph) => (
-      <p key={paragraph} class="text-ink-soft mt-5 text-base first:mt-0">
-        {paragraph}
-      </p>
-    ))}
-
-    {/*  */}
-    {section.bullets?.length ? (
-      <ul class="mt-7 grid gap-3 sm:grid-cols-2">
-        {section.bullets.map((item) => (
-          <li
-            key={item}
-            class="border-line bg-surface text-ink-soft rounded-lg border p-4 text-sm"
-          >
-            <BulletPoint />
-            {item}
-          </li>
-        ))}
-      </ul>
-    ) : null}
-    {/*  */}
-
-    {/* refactor subsections to handle both arrays and single items */}
-    {section.subsections?.length ? (
-      <div class="mt-9 grid gap-10">
-        {section.subsections.map((subsection) => (
-          <Subsection key={subsection.title} subsection={subsection} />
-        ))}
+  return (
+    <section class="border-line border-t py-12 first:border-t-0 first:pt-0 sm:py-16">
+      <div class="mb-7 flex items-baseline gap-4">
+        <span class="text-brand font-mono text-xs">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <h2 class="font-display text-ink text-2xl leading-tight font-semibold tracking-[-0.035em] sm:text-3xl">
+          {section.title}
+        </h2>
       </div>
-    ) : null}
-    {/*  */}
 
-    <ProjectImages
-      images={section.images}
-      sizes="(min-width: 1152px) 768px, (min-width: 1024px) calc(100vw - 384px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
-    />
+      {section.paragraphs?.map((paragraph) => (
+        <p key={paragraph} class="text-ink-soft mt-5 text-base first:mt-0">
+          {paragraph}
+        </p>
+      ))}
 
-    <ProjectMediaList videos={section.videos} />
+      {/*  */}
+      {section.bullets?.length ? (
+        <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+          {section.bullets.map((item) => (
+            <li
+              key={item}
+              class="border-line bg-surface text-ink-soft rounded-lg border p-4 text-sm"
+            >
+              <BulletPoint />
+              {item}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {/*  */}
 
-    {/*  */}
-    {section.additionalVideos?.length && (
-      <details class="border-line bg-surface-diagram mt-8 min-w-0 rounded-lg border p-5">
-        <summary class="text-ink cursor-pointer font-semibold">
-          More recorded workflows ({section.additionalVideos.length})
-        </summary>
-        <ProjectMediaList videos={section.additionalVideos} />
-      </details>
-    )}
-    {/*  */}
-  </section>
-));
+      {/* refactor subsections to handle both arrays and single items */}
+      {section.subsections?.length ? (
+        <div class="mt-9 grid gap-10">
+          {section.subsections.map((subsection) => (
+            <Subsection key={subsection.title} subsection={subsection} />
+          ))}
+        </div>
+      ) : null}
+      {/*  */}
+
+      {gallery !== undefined ? (
+        <StackedMediaGallery
+          key={`${slug ?? section.title}:${gallery.id}`}
+          gallery={gallery}
+        />
+      ) : (
+        <>
+          <ProjectImages
+            images={section.images}
+            sizes="(min-width: 1152px) 768px, (min-width: 1024px) calc(100vw - 384px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+          />
+          <ProjectMediaList videos={section.videos} />
+        </>
+      )}
+
+      {/*  */}
+      {section.additionalVideos?.length && (
+        <details class="border-line bg-surface-diagram mt-8 min-w-0 rounded-lg border p-5">
+          <summary class="text-ink cursor-pointer font-semibold">
+            More recorded workflows ({section.additionalVideos.length})
+          </summary>
+          <ProjectMediaList videos={section.additionalVideos} />
+        </details>
+      )}
+      {/*  */}
+    </section>
+  );
+});

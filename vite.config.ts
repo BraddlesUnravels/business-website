@@ -67,7 +67,10 @@ export default defineConfig(({ mode }): UserConfig => {
               ),
             }),
           ]
-        : []),
+        : [
+            // Retain real image metadata in content tests without starting routes.
+            ...qwikCity({ trailingSlash: false }).slice(1),
+          ]),
       qwikVite({ disableFontPreload: true }),
       ssrAssets(),
       tsconfigPaths({ root: "." }),

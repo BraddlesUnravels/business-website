@@ -4,6 +4,7 @@ import BalanceMobile from "~/media/autodash/imgs/Lease_Detail_Page_Mobile(redact
 import BalanceBoundary from "~/media/diagrams/balance-source-boundary.svg?url&no-inline";
 import BalanceDesktopFull from "~/media/autodash/imgs/Lease_Detail_Page_Desktop(redacted).png?url&no-inline";
 import BalanceMobileFull from "~/media/autodash/imgs/Lease_Detail_Page_Mobile(redacted).png?url&no-inline";
+import { projectVideos } from "../project-media";
 
 export default {
   slug: "lease-balance-calculation",
@@ -127,15 +128,27 @@ export default {
     },
     {
       title: "The result",
-      images: [
-        {
-          ...BalanceMobile,
-          fullSrc: BalanceMobileFull,
-          alt: "Mobile AutoDash lease-details page showing the balance breakdown and budget indicators.",
-          caption:
-            "The mobile lease view presents the balance breakdown and budget indicators in a single column.",
-        },
-      ],
+      gallery: {
+        id: "lease-balance-result",
+        title: "Choose leases and inspect balances",
+        deviceLabel: "Mobile",
+        items: [
+          {
+            kind: "image",
+            image: {
+              ...BalanceMobile,
+              fullSrc: BalanceMobileFull,
+              alt: "Mobile AutoDash lease-details page showing the balance breakdown and budget indicators.",
+              caption:
+                "The mobile lease view presents the balance breakdown and budget indicators in a single column.",
+            },
+          },
+          {
+            kind: "video",
+            video: projectVideos["autodash-lease-workflow-mobile"],
+          },
+        ],
+      },
       paragraphs: [
         `
           Staff and customers could request an up-to-date individual balance without triggering a database-wide batch. 
