@@ -22,6 +22,7 @@ export const ProjectPage = component$<{ project: Project }>(({ project }) => (
               key={section.title}
               section={section}
               index={index}
+              slug={project.slug}
             />
           ))}
           <ProjectReflection lesson={project.lesson} />

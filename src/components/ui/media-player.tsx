@@ -24,6 +24,11 @@ export type MediaPlayerProps = {
   autoPlay?: boolean;
   loop?: boolean;
   muted?: boolean;
+  preload?: "none" | "metadata";
+  videoRef?: Signal<HTMLVideoElement | undefined>;
+  onLoadedMetadata$?: QRL<(event: Event, video: HTMLVideoElement) => void>;
+  onCanPlay$?: QRL<(event: Event, video: HTMLVideoElement) => void>;
+  onPlay$?: QRL<() => void>;
   class?: string;
   tracks?: Array<{
     src: string;
@@ -54,7 +59,7 @@ const NativeVideo = (props: NativeVideoProps) => (
     height={props.height}
     controls={!props.autoPlay}
     playsInline
-    preload="none"
+    preload={props.preload ?? "none"}
     muted={props.autoPlay || props.muted}
     loop={props.loop}
     aria-label={props.title}
@@ -63,6 +68,8 @@ const NativeVideo = (props: NativeVideoProps) => (
     onPlay$={props.onPlay$}
     onPause$={props.onPause$}
     onEnded$={props.onEnded$}
+    onLoadedMetadata$={props.onLoadedMetadata$}
+    onCanPlay$={props.onCanPlay$}
     style={
       props.width && props.height
         ? {
@@ -116,7 +123,8 @@ export const MediaPlayer = component$<MediaPlayerProps | undefined>((props) => {
   const id = useId();
   const videoId = `video-${id}`;
   const captionId = `caption-${id}`;
-  const video = useSignal<HTMLVideoElement>();
+  const localVideo = useSignal<HTMLVideoElement>();
+  const video = props.videoRef ?? localVideo;
   const paused = useSignal(true);
   const failedSrc = useSignal<string>();
   const playbackFailedSrc = useSignal<string>();
@@ -132,6 +140,7 @@ export const MediaPlayer = component$<MediaPlayerProps | undefined>((props) => {
   const onPlay$ = $(() => {
     paused.value = false;
     playbackFailedSrc.value = undefined;
+    return props.onPlay$?.();
   });
   const onPause$ = $(() => {
     paused.value = true;
@@ -139,29 +148,6 @@ export const MediaPlayer = component$<MediaPlayerProps | undefined>((props) => {
   const onEnded$ = $(() => {
     paused.value = true;
   });
-
-  // TODO: add toggle playback button back to video, not urgent or implemented yet
-
-  // const togglePlayback$ = $(async () => {
-  //   const element = video.value;
-  //   if (!element) return;
-
-  //   playbackFailedSrc.value = undefined;
-  //   if (!element.paused) {
-  //     element.pause();
-  //     paused.value = element.paused;
-  //     return;
-  //   }
-
-  //   try {
-  //     if (props.autoPlay || props.muted) element.muted = true;
-  //     await element.play();
-  //     paused.value = element.paused;
-  //   } catch {
-  //     paused.value = true;
-  //     playbackFailedSrc.value = props.src;
-  //   }
-  // });
 
   const nativeProps: NativeVideoProps = {
     ...props,

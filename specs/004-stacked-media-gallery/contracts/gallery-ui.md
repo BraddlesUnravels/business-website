@@ -67,9 +67,12 @@ item becomes active. **Returning recording**: paused; seek to the saved time
 
 Under `@media (scripting: none)` (`noscript:` variant), the gallery shows
 every item in original order, each with its name and caption. Images link to
-their full-size file. Videos show their poster linked to the MP4 file, with
-no `<video>`. Navigation controls, count and previews are hidden. No video
-bytes are requested (FR-030, AC21).
+their full-size file. Videos show their poster linked to the MP4 file.
+Navigation controls, count and previews are hidden. If the gallery's initial
+active item is a video, its server-rendered `<video preload="none">` may remain
+in the hidden interactive stage; the sequential poster/link fallback remains
+visible and no video bytes are requested (FR-030, AC21; owner-accepted
+limitation D28).
 
 ## Authoring (FR-037)
 

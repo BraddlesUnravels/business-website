@@ -74,7 +74,7 @@ started by Playwright).
 | 14  | Fullscreen and unmount | Chromium `requestFullscreen`; then client-navigate away                                         | Same element; time kept; afterwards nothing playing                                                                                                                                                               | AC17               |
 | 15  | Regression             | Compare against the baseline screenshots; run existing suites                                   | No change on non-opted-in pages; the autodash recording still shows on `/projects/autodash`                                                                                                                       | AC18, SC-007       |
 | 16  | Data change            | Fixture toggles the item list                                                                   | Same item kept or nearest; removed recording stops                                                                                                                                                                | AC20               |
-| 17  | No scripting           | `javaScriptEnabled: false`                                                                      | All items in order with captions and links; no `<video>`; no `.mp4` requests                                                                                                                                      | AC21               |
+| 17  | No scripting           | `javaScriptEnabled: false`                                                                      | All items in order with captions and links; a video-first SSR `<video preload="none">` may remain hidden; no `.mp4` requests                                                                                      | AC21               |
 | 18  | Isolation              | `curl -sI http://127.0.0.1:4177/gallery-fixtures/` and `grep -r "gallery-fixture-marker" dist/` | 404; no matches                                                                                                                                                                                                   | FR-036             |
 | 19  | Integration content    | Inspect "The result"                                                                            | Screenshot then recording; existing alt and captions verbatim; screenshot not repeated separately                                                                                                                 | AC22               |
 | 20  | Visit-only positions   | Play, switch, return (kept); reload                                                             | Position starts at 0 after reload; `localStorage`/`sessionStorage` unchanged                                                                                                                                      | AC23               |
@@ -93,6 +93,15 @@ started by Playwright).
 
 Any item that cannot be run is reported as an evidence gap (SC-008); it is
 not counted as a pass.
+
+**Owner-accepted limitations (D28–D29, 2026-12-12):** a no-script
+video-first gallery may retain its initial SSR video element in the hidden
+interactive stage, provided the ordered poster/MP4-link fallback is visible
+and no video data is requested. Native Safari/iOS/Android and VoiceOver were
+not manually tested. Their evidence gaps are accepted for this local feature
+implementation based on the implemented semantic/keyboard/focus/live-region/
+reduced-motion practices and automated coverage; this is not native AT/device
+verification.
 
 ## 6. Final verification
 

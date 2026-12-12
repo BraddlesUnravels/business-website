@@ -36,6 +36,17 @@ export type ProjectMedia = {
   autoPlay?: boolean;
 };
 
+export type ProjectGalleryItem =
+  | { kind: "image"; image: ProjectImage; name?: string }
+  | { kind: "video"; video: ProjectMedia; name?: string };
+
+export type ProjectGallery = {
+  id: string;
+  title: string;
+  deviceLabel?: string;
+  items: ProjectGalleryItem[];
+};
+
 export type ProjectSubsection = {
   title: string;
   paragraphs?: string[];
@@ -50,6 +61,7 @@ export type ProjectSection = {
   subsections?: ProjectSubsection[];
   images?: ProjectImage[];
   videos?: ProjectMedia[];
+  gallery?: ProjectGallery;
   additionalVideos?: ProjectMedia[];
 };
 

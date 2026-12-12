@@ -369,7 +369,10 @@ stateDiagram-v2
   MUST NOT advance automatically.
 - **FR-030**: Without scripting, every item MUST be shown in order with its
   name and caption; images MUST link to their full-size file and recordings
-  to their video file, and no recording may download data until requested.
+  to their video file. The interactive stage, including any initial
+  server-rendered video player, MUST be hidden. A video-first gallery MAY retain
+  its initial `<video preload="none">` in the hidden server HTML; its poster
+  link MUST be visible and no video data may be requested without scripting.
 
 **Authoring and integration**
 
@@ -448,7 +451,7 @@ no-script requirement, the integration and visit-only positions. Verification la
 | AC18 | Existing pages unchanged            | Non-opted-in images, recordings, captions, navigation and theme unchanged on every case-study page; no new public route                                                                                                                                                                                    | FR-032, FR-036                 |
 | AC19 | Server render and loading           | Initial page contains the gallery with reserved height and usable controls; no layout shift from the gallery; no console errors or failed script chunks                                                                                                                                                    | FR-009, FR-030                 |
 | AC20 | Data changes                        | Same item kept when present, otherwise nearest valid; removed recording stops; stale position discarded                                                                                                                                                                                                    | FR-034                         |
-| AC21 | Scripting disabled                  | All items, titles and captions shown in order; links to full-size images and video files; no video data requested                                                                                                                                                                                          | FR-004, FR-030                 |
+| AC21 | Scripting disabled                  | All items, titles and captions shown in order; links to full-size images and video files; no video data requested. A video-first SSR player may remain in the hidden DOM with `preload="none"`.                                                                                                            | FR-004, FR-030                 |
 | AC22 | Lease-balance integration           | "The result" shows one two-item gallery titled "Choose leases and inspect balances" (Mobile): the existing screenshot, then the existing recording, with existing alt text and captions verbatim; the screenshot no longer appears separately; both assets come from their existing sources with no copies | FR-031, FR-032, FR-035         |
 | AC23 | Visit-only positions                | Remembered positions survive switching within the page but not a reload or a new visit; the gallery writes nothing to persistent browser storage                                                                                                                                                           | FR-019                         |
 
