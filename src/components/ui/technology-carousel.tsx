@@ -180,7 +180,7 @@ export const TechnologyCarousel = component$(() => {
           onClick$={() => {
             paused.value = !paused.value;
           }}
-          class="min-h-11 shrink-0 rounded-full border border-emerald-400/40 px-4 py-2 text-sm text-emerald-300 hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 motion-reduce:hidden"
+          class="border-line-action bg-surface-card text-brand-bright hover:border-brand-bright hover:bg-surface-chip focus-visible:outline-brand-bright min-h-11 shrink-0 rounded-lg border px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:hidden"
         >
           Pause animation
         </button>

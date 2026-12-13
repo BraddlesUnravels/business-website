@@ -10,17 +10,10 @@ import { ProjectPage } from "~/components/ui/project-page/project-page";
 import { loadProject } from "~/content/loader";
 import { resolveAccessLink } from "~/lib/demo-access";
 import { createSeoHead } from "~/lib/seo";
+import { DemoSubmitButton } from "~/components/ui/button/demo-submit-button";
+import { SupportingActionLink } from "~/components/ui/button/supporting-action-link";
 
 const DEMO_ACCESS_SLUG = "access-control-demo";
-
-const twButton = [
-  "inline-flex items-center justify-center gap-2 rounded-lg",
-  "border border-brand bg-brand px-5 py-2",
-  "text-base font-semibold text-ink-on-brand",
-  "transition-colors duration-200 hover:border-brand-hover hover:bg-brand-hover",
-  "focus-visible:outline-brand-bright focus-visible:outline-2 focus-visible:outline-offset-4",
-  "motion-reduce:transition-none",
-];
 
 export const useProject = routeLoader$(async ({ params, status }) => {
   const project = await loadProject(params.slug);
@@ -81,12 +74,11 @@ export default component$(() => {
         <p class="text-ink-soft mt-5 text-lg">
           The requested project does not exist or has moved.
         </p>
-        <a
-          class="bg-brand text-ink-on-brand hover:bg-brand-hover focus-visible:outline-brand-bright mt-8 w-fit rounded-lg px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
+        <SupportingActionLink
+          class="mt-8 w-fit"
           href="/#selected-projects"
-        >
-          Return to selected work
-        </a>
+          text="Return to selected work"
+        />
       </main>
     );
   }
@@ -101,16 +93,13 @@ export default component$(() => {
           reloadDocument
           class="mt-10 flex flex-col items-start gap-3"
         >
-          <button
+          <DemoSubmitButton
             aria-label="Try demo"
-            type="submit"
-            class={twButton}
+            running={demoAccess.isRunning}
             disabled={demoAccess.isRunning}
-          >
-            {demoAccess.isRunning ? "Opening demo…" : "Try the live demo"}
-
-            <span aria-hidden="true">→</span>
-          </button>
+            text={demoAccess.isRunning ? "Opening demo…" : "Try the live demo"}
+            end-icon={<span>→</span>}
+          />
 
           {demoAccess.value?.failed && (
             <p class="text-sm text-red-300">{demoAccess.value.message}</p>

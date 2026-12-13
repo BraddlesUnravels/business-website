@@ -23,8 +23,9 @@ export const MobileBackToTop = component$<{ visible: boolean }>(
           "fixed right-5 z-40 inline-flex size-11",
           "items-center justify-center rounded-full",
           "bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))]",
-          "border-line-action bg-canvas/90 border",
-          "text-accent hover:bg-surface-raised active:bg-surface text-xl shadow-lg",
+          "border-line-action bg-surface-card border",
+          "text-brand-bright hover:border-brand-bright hover:bg-surface-chip active:bg-surface-raised text-xl shadow-lg",
+          "focus-visible:outline-brand-bright focus-visible:outline-2 focus-visible:outline-offset-4",
           "transition-[opacity,visibility] duration-200",
           "motion-reduce:transition-none lg:hidden",
           visible

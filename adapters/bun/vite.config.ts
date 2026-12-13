@@ -11,6 +11,7 @@ export default extendConfig(baseConfig, () => {
     },
     build: {
       ssr: true,
+      ssg: null,
       rollupOptions: {
         input: ["src/entry.bun.ts", "@qwik-city-plan"],
       },

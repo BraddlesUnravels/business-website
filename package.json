@@ -1,6 +1,6 @@
 {
   "name": "business-site",
-  "version": "0.8.6",
+  "version": "0.9.0",
   "description": "Portfolio landing page built with Qwik and Qwik City",
   "private": true,
   "type": "module",

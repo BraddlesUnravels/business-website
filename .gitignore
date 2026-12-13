@@ -8,6 +8,7 @@ tmp
 build
 tsc-out
 inspiration
+.project
 
 # Caches and logs
 .cache
@@ -36,6 +37,7 @@ test-results
 
 # Tmp Files
 FILE-BY-FILE-CHANGES.md
+
 *.tmp
 *.temp
 *.bak

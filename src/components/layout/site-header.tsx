@@ -5,8 +5,14 @@ import DesktopNavMenu from "./desktop-nav-menu";
 import MobileNavMenu from "./mobile-nav-menu";
 import { twMerge } from "~/lib/tw-merge";
 
-const linkClass =
-  "inline-flex min-h-6 min-w-6 items-center justify-center font-semibold tracking-tight text-brand transition duration-200 hover:text-brand-hover active:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const linkClass = twMerge(
+  "inline-flex size-11 items-center justify-center rounded-lg",
+  "border border-line-action bg-surface-card font-mono text-sm",
+  "font-semibold tracking-tight text-brand-bright transition",
+  "duration-200 hover:border-brand-bright hover:bg-surface-chip",
+  "active:border-brand active:bg-surface-raised focus-visible:outline-2",
+  "focus-visible:outline-offset-2 focus-visible:outline-accent",
+);
 
 export default component$(() => {
   return (
@@ -16,8 +22,8 @@ export default component$(() => {
     >
       <ContentContainer>
         <div class="flex min-h-20 items-center justify-between gap-6">
-          <Link href="/" class={twMerge(linkClass)}>
-            BL
+          <Link href="/" aria-label="BL" class={linkClass}>
+            B/L
           </Link>
 
           <DesktopNavMenu />

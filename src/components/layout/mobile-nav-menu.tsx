@@ -5,8 +5,9 @@ import { navLinks } from "~/lib/site-link-sets";
 
 const twButtonClasses = [
   "inline-flex min-h-11 min-w-11 items-center",
-  "justify-center rounded-full border border-line",
-  "p-2 text-ink hover:border-brand focus-visible:outline-2",
+  "justify-center rounded-lg border border-line-action",
+  "bg-surface-card p-2 text-brand-bright hover:border-brand-bright",
+  "hover:bg-surface-chip focus-visible:outline-2",
   "focus-visible:outline-offset-2 focus-visible:outline-accent",
   "active:inset-ring-2 active:inset-ring-white/40",
   "aria-expanded:bg-surface-raised",

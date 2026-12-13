@@ -277,7 +277,7 @@ export const StackedMediaGallery = component$<{ gallery: ProjectGallery }>(
                 opener.focus({ preventScroll: true });
                 viewerOpen.value = true;
               }}
-              class="text-brand-bright min-h-11 underline underline-offset-4"
+              class="text-brand-bright border-line-action hover:border-brand-bright hover:bg-surface-chip focus-visible:outline-brand-bright min-h-11 cursor-pointer rounded-lg border px-3 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               View full size
             </button>

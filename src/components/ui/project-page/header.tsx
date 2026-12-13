@@ -5,6 +5,7 @@ import { CardRow } from "../project-display/stat-card";
 import { ProjectImages } from "../image-list";
 import { OptionalMedia } from "../media-player";
 import { Typography } from "../typography";
+import { TextButton } from "../button/text-button";
 
 type HeaderProps = {
   project: Pick<
@@ -23,18 +24,15 @@ export const ProjectHeader = component$<HeaderProps>(({ project }) => {
   return (
     <header class="w-full pt-10 pb-12 sm:pt-16 sm:pb-16">
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <a
+        <TextButton
           href="/#selected-projects"
-          class="group text-ink-muted hover:text-brand-bright focus-visible:outline-brand-bright inline-flex items-center gap-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          <span
-            aria-hidden="true"
-            class="transition-transform group-hover:-translate-x-1"
-          >
-            ←
-          </span>
-          Selected work
-        </a>
+          text="Selected work"
+          start-icons={
+            <span class="inline-block transition-transform motion-safe:group-hover:-translate-x-1">
+              ←
+            </span>
+          }
+        />
         <GithubRepoButton url={project.repoUrl} />
       </div>
 

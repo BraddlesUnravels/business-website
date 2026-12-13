@@ -63,7 +63,7 @@ export const renderGalleryStage = ({
         "--item-ratio": item.w / item.h,
         display: Math.abs(index - activeIndex.value) !== 1 ? "none" : undefined,
       }}
-      class={`gallery-preview bg-canvas-soft border-line-project focus-visible:outline-accent absolute z-0 hidden overflow-hidden rounded-xl border p-0 focus-visible:outline-2 focus-visible:-outline-offset-2 ${thresholdClass[geometry.stackThreshold]}`}
+      class={`gallery-preview bg-surface-card border-line-action hover:border-brand-bright focus-visible:outline-brand-bright absolute z-0 hidden overflow-hidden rounded-xl border p-0 focus-visible:outline-2 focus-visible:-outline-offset-2 ${thresholdClass[geometry.stackThreshold]}`}
     >
       {failures.value[item.key] ? (
         <span class="grid h-full place-items-center px-2 text-sm">
