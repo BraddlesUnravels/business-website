@@ -1,7 +1,19 @@
 import { expect, test } from "./support/test";
 
 test.describe("Project pages", () => {
-  test("opens the live demo with its configured access code", async ({
+  test("should keep the demo action in a native POST form", async ({
+    page,
+  }) => {
+    await page.goto("/projects/access-control-demo");
+    const form = page.locator("#demo-access");
+    await expect(form).toHaveAttribute("method", /post/i);
+    await expect(form).toHaveAttribute("action", /qaction=/);
+    const button = form.getByRole("button", { name: "Try demo" });
+    await expect(button).toHaveAttribute("type", "submit");
+    await expect(button).toBeEnabled();
+  });
+
+  test("should open the live demo with its configured access code", async ({
     page,
   }) => {
     let status: number | undefined;

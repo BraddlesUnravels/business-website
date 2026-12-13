@@ -12,10 +12,10 @@ describe("config/site", () => {
     });
 
     it("should expose owner-confirmed contact destinations and readable values", () => {
-      expect(siteConfig.email).toBe("bradley.laskey1990@gmail.com");
+      expect(siteConfig.email).toBe("brad@bradleylaskey.com.au");
       expect(siteConfig.phone.display).toBe("0482 778 566");
       expect(contactLinks.phone).toBe("tel:+61482778566");
-      expect(contactLinks.email).toBe("mailto:bradley.laskey1990@gmail.com");
+      expect(contactLinks.email).toBe("mailto:brad@bradleylaskey.com.au");
     });
 
     it("should not embed a placeholder production domain", () => {

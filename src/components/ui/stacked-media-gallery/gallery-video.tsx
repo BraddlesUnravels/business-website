@@ -99,7 +99,7 @@ export const GalleryVideo = component$<GalleryVideoProps>((props) => {
       {!props.activated && !requested.value && (
         <button
           type="button"
-          class="bg-surface text-ink-soft absolute inset-0 m-auto h-11 w-fit cursor-pointer rounded-lg border px-4"
+          class="bg-surface-card text-brand-bright border-line-action hover:border-brand-bright hover:bg-surface-chip focus-visible:outline-brand-bright absolute inset-0 m-auto h-11 w-fit cursor-pointer rounded-lg border px-4 focus-visible:outline-2 focus-visible:outline-offset-2"
           onClick$={async () => {
             const video = props.videoRef.value;
             if (!video || props.generation.value !== generationAtRender) return;
@@ -134,7 +134,7 @@ export const GalleryVideo = component$<GalleryVideoProps>((props) => {
           </a>
           <button
             type="button"
-            class="text-brand-bright min-h-11 cursor-pointer underline underline-offset-4"
+            class="text-brand-bright border-line-action hover:border-brand-bright hover:bg-surface-chip focus-visible:outline-brand-bright min-h-11 cursor-pointer rounded-lg border px-3 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
             onClick$={() => {
               failed.value = false;
               restoredGeneration.value = -1;

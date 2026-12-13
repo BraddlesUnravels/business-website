@@ -22,7 +22,7 @@ type GalleryControlsProps = {
 };
 
 const controlClass =
-  "text-ink border-line-project focus-visible:outline-accent min-h-11 min-w-11 rounded-lg border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
+  "text-brand-bright border-line-action bg-surface-card focus-visible:outline-brand-bright min-h-11 min-w-11 rounded-lg border px-3 text-sm font-semibold hover:border-brand-bright hover:bg-surface-chip focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:opacity-50";
 
 // A render function keeps the synchronous QRL out of serialized component props.
 export const renderGalleryControls = (props: GalleryControlsProps) => (
@@ -55,7 +55,7 @@ export const renderGalleryControls = (props: GalleryControlsProps) => (
           data-gallery-target={index}
           onKeyDown$={[props.prepareSelection$, props.handleSelection$]}
           onClick$={[props.prepareSelection$, props.handleSelection$]}
-          class="focus-visible:outline-accent grid min-h-11 min-w-11 place-items-center rounded-lg focus-visible:outline-2"
+          class="border-line-action bg-surface-card focus-visible:outline-brand-bright hover:border-brand-bright hover:bg-surface-chip grid min-h-11 min-w-11 place-items-center rounded-lg border focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <span
             aria-hidden="true"
