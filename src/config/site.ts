@@ -10,7 +10,7 @@ export const siteConfig = {
    * Do not invent an Azure FQDN or placeholder hostname here.
    */
   url: undefined as string | undefined,
-  email: "bradley.laskey1990@gmail.com",
+  email: "brad@bradleylaskey.com.au",
   abn: "22 020 345 471",
   phone: {
     display: "0482 778 566",

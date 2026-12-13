@@ -11,9 +11,8 @@ import {
 } from "~/content/homepage";
 import { TechnologyCarousel } from "~/components/ui/technology-carousel";
 import { Typography } from "~/components/ui/typography";
-
-export const homepageActionClass =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-emerald-400/40 px-5 py-3 text-base font-medium text-emerald-300 transition-colors hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 motion-reduce:transition-none";
+import { PrimaryActionLink } from "~/components/ui/button/primary-action-link";
+import { SupportingActionLink } from "~/components/ui/button/supporting-action-link";
 
 const sectionClass = "scroll-mt-24 py-10 lg:py-20";
 const cardClass = "rounded-xl border border-white/10 p-6";
@@ -81,9 +80,11 @@ export const Consultation = component$(() => (
         heading={consultation.heading}
         paragraphs={consultation.paragraphs}
       />
-      <a href="/#contact" class={[homepageActionClass, "mt-8"]}>
-        {consultation.action}
-      </a>
+      <PrimaryActionLink
+        href="/#contact"
+        class="mt-8"
+        text={consultation.action}
+      />
     </div>
   </section>
 ));
@@ -113,9 +114,11 @@ export const Process = component$(() => (
     <div class="mt-8 max-w-5xl">
       <Typography variant="heading-3">{process.closingHeading}</Typography>
       <Typography class="mt-4">{process.closing}</Typography>
-      <a href="/#contact" class={[homepageActionClass, "mt-6"]}>
-        {process.action}
-      </a>
+      <SupportingActionLink
+        href="/#contact"
+        class="mt-6"
+        text={process.action}
+      />
     </div>
   </section>
 ));
@@ -173,9 +176,11 @@ export const TechnicalCredibility = component$(() => (
         <Typography variant="small" class="mt-4">
           {technicalCredibility.demonstrations.evidenceLabel}
         </Typography>
-        <a href={content.aca.path} class={[homepageActionClass, "mt-6"]}>
-          {technicalCredibility.demonstrations.action}
-        </a>
+        <SupportingActionLink
+          href={content.aca.path}
+          class="mt-6"
+          text={technicalCredibility.demonstrations.action}
+        />
       </div>
       <div class={cardClass}>
         <Typography variant="heading-3">
@@ -190,9 +195,7 @@ export const TechnicalCredibility = component$(() => (
         <ul class="mt-6 grid gap-4">
           {technicalCredibility.repositories.actions.map((action) => (
             <li key={action.href}>
-              <a href={action.href} class={homepageActionClass}>
-                {action.label}
-              </a>
+              <SupportingActionLink href={action.href} text={action.label} />
             </li>
           ))}
         </ul>
@@ -210,15 +213,17 @@ export const Contact = component$(() => (
     />
     <div class="mt-8 flex flex-wrap gap-6">
       <div>
-        <a href={contactLinks.phone} class={homepageActionClass}>
-          {contact.phoneAction}
-        </a>
+        <PrimaryActionLink
+          href={contactLinks.phone}
+          text={contact.phoneAction}
+        />
         <Typography class="mt-3">{siteConfig.phone.display}</Typography>
       </div>
       <div class="min-w-0">
-        <a href={contactLinks.email} class={homepageActionClass}>
-          {contact.emailAction}
-        </a>
+        <SupportingActionLink
+          href={contactLinks.email}
+          text={contact.emailAction}
+        />
         <Typography class="mt-3 break-all">{siteConfig.email}</Typography>
       </div>
     </div>

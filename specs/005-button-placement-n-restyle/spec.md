@@ -13,6 +13,17 @@ that is input for review, not an independent approval record.
 
 ## Clarifications
 
+### Subsequent owner requests
+
+- The two hero actions should have equal dimensions and use the label
+  “View my work” for the selected-work action.
+- Hide the floating view-projects action on desktop while retaining it on
+  mobile. The current implementation uses the existing `lg` boundary:
+  visible below 1024 CSS pixels and hidden at 1024 pixels and above.
+- Provide a dedicated borderless text button for “Selected work”, and allow
+  the existing button components to accept optional leading and trailing icons,
+  text alone or a named icon alone, but not empty content.
+
 ### Session 2026-12-13
 
 - Q: Which gold should the buttons use? → A: Keep and preserve the current

@@ -102,7 +102,7 @@ test("theme tokens control the background, navigation and card colours", async (
 
   await button.click();
   await page.mouse.move(0, 0);
-  await expect(button).toHaveCSS("border-color", "rgb(52, 62, 80)");
+  await expect(button).toHaveCSS("border-color", "rgb(81, 101, 122)");
   await expect(menu).toHaveCSS("background-color", "rgb(23, 29, 41)");
   await expect(heading).toHaveCSS("color", "rgb(255, 228, 138)");
 
@@ -110,6 +110,7 @@ test("theme tokens control the background, navigation and card colours", async (
     const style = document.documentElement.style;
     style.setProperty("--color-canvas-glow", "rgb(1, 2, 3)");
     style.setProperty("--color-line", "rgb(4, 5, 6)");
+    style.setProperty("--color-line-action", "rgb(4, 5, 6)");
     style.setProperty("--color-surface", "rgb(7, 8, 9)");
     style.setProperty("--color-brand", "rgb(10, 11, 12)");
     style.setProperty("--color-surface-feature-start", "rgb(13, 14, 15)");

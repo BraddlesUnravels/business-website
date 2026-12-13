@@ -168,7 +168,7 @@ describe("Business homepage", () => {
     ).toBeFalsy();
     expect(hrefs).toContain("/#selected-projects");
     expect(hrefs).toContain("tel:+61482778566");
-    expect(hrefs).toContain("mailto:bradley.laskey1990@gmail.com");
+    expect(hrefs).toContain("mailto:brad@bradleylaskey.com.au");
     expect(screen.querySelector("#contact")!.textContent).toContain(
       "0482 778 566",
     );

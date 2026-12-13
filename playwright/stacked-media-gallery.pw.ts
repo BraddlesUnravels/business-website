@@ -12,6 +12,45 @@ declare global {
 }
 
 test.describe("Lease stacked media gallery", () => {
+  test("should preserve accessible gallery navigation and media lifecycle", async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const gallery = page.getByRole("figure", { name: galleryName });
+    const previous = gallery.getByRole("button", {
+      name: "Previous item",
+      exact: true,
+    });
+    const next = gallery.getByRole("button", {
+      name: "Next item",
+      exact: true,
+    });
+    const indicators = gallery.getByRole("button", {
+      name: /^Show item \d of 2:/,
+    });
+    await expect(indicators).toHaveCount(2);
+    for (const control of [previous, next, ...(await indicators.all())]) {
+      const bounds = await control.boundingBox();
+      expect(bounds).not.toBeNull();
+      if (!bounds) throw new Error("Gallery control has no bounds");
+      expect(bounds.width).toBeGreaterThanOrEqual(44);
+      expect(bounds.height).toBeGreaterThanOrEqual(44);
+    }
+    await expect(previous).toHaveAttribute("aria-disabled", "true");
+    await next.focus();
+    await page.keyboard.press("Enter");
+    await expect(next).toBeFocused();
+    await expect(next).toHaveAttribute("aria-disabled", "true");
+    await expect(indicators.nth(1)).toHaveAttribute("aria-current", "true");
+    await expect(gallery.locator('[aria-live="polite"]')).toContainText(
+      "Item 2 of 2",
+    );
+    await expect(gallery.locator("video")).toHaveCount(1);
+    await previous.click();
+    await expect(indicators.nth(0)).toHaveAttribute("aria-current", "true");
+    await expect(gallery.locator("video")).toHaveCount(0);
+  });
+
   test("should have no gallery-attributable layout shift during load or selection", async ({
     page,
     browserName,

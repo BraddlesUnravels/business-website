@@ -1,9 +1,10 @@
 import { component$ } from "@builder.io/qwik";
 import { hero } from "~/content/homepage";
-import { homepageActionClass } from "~/components/ui/homepage/sections";
 import { Typography } from "~/components/ui/typography";
 import DiagramExhibit from "~/components/ui/diagram-exhibit/exhibit";
 import { diagramExhibit } from "~/content/diagram-exhibits";
+import { PrimaryActionLink } from "./button/primary-action-link";
+import { SupportingActionLink } from "./button/supporting-action-link";
 
 export default component$(() => (
   <header id="header-intro" class="scroll-mt-24 py-10 lg:py-20">
@@ -27,12 +28,16 @@ export default component$(() => (
           ))}
         </div>
         <div class="mt-8 flex flex-wrap gap-4">
-          <a href="/#contact" class={homepageActionClass}>
-            {hero.primaryAction}
-          </a>
-          <a href="/#selected-projects" class={homepageActionClass}>
-            {hero.secondaryAction}
-          </a>
+          <PrimaryActionLink
+            href="/#contact"
+            class="w-64 text-center"
+            text={hero.primaryAction}
+          />
+          <SupportingActionLink
+            href="/#selected-projects"
+            class="w-64 text-center"
+            text={hero.secondaryAction}
+          />
         </div>
       </div>
       <DiagramExhibit exhibit={diagramExhibit} />

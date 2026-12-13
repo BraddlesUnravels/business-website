@@ -10,6 +10,17 @@ approved the complete implementation scope on 2026-12-13. This assistant is
 not the implementer. Owner approval of this plan and actionable tasks remain
 prerequisites for any implementer.
 
+**Implementation review context**: The owner subsequently requested full
+implementation and the changes recorded under “Subsequent owner requests” in
+the specification. Those requests include a dedicated text-button file and
+icon support for the existing button components. The demo-submit component is
+retained for that latter request even though its current form has one caller.
+The current review compares the uncommitted candidate against `5d8c703` on
+`feat/004-button-centralization-and-restyle`; the earlier baseline below is
+the historical planning baseline. The 1024px floating-action boundary follows
+the existing mobile back-to-top breakpoint; the owner did not specify a
+numerical cutoff.
+
 ## Summary
 
 Create a dedicated component file for each button type reused across the

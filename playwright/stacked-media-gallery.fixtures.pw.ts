@@ -152,6 +152,32 @@ test.describe("Stacked gallery fixtures", () => {
     ).toHaveAttribute("aria-disabled", "true");
   });
 
+  test("should retain 44-pixel navigation and selector targets at gallery boundaries", async ({
+    page,
+  }) => {
+    await page.goto("/gallery-fixtures/images");
+    const figure = gallery(page);
+    const navigation = figure.getByRole("navigation", {
+      name: "Gallery fixture items",
+    });
+    const controls = navigation.getByRole("button");
+    await expect(controls).toHaveCount(5);
+    for (const control of await controls.all()) {
+      const bounds = await control.boundingBox();
+      expect(bounds).not.toBeNull();
+      if (!bounds) throw new Error("Gallery control has no bounds");
+      expect(bounds.width).toBeGreaterThanOrEqual(44);
+      expect(bounds.height).toBeGreaterThanOrEqual(44);
+    }
+    await expect(
+      navigation.getByRole("button", { name: "Previous item" }),
+    ).toHaveAttribute("aria-disabled", "true");
+    await select(figure, 3);
+    await expect(
+      navigation.getByRole("button", { name: "Next item" }),
+    ).toHaveAttribute("aria-disabled", "true");
+  });
+
   test("should centre three portraits with scaled overlapping neighbours", async ({
     page,
   }) => {
@@ -278,6 +304,117 @@ test.describe("Stacked gallery fixtures", () => {
       }
     });
   }
+
+  test("should keep gallery preview focus visible at each target width", async ({
+    page,
+  }) => {
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/gallery-fixtures/images");
+      const figure = gallery(page);
+      await select(figure, 2);
+      await page.keyboard.press("Tab");
+      const previews = figure.locator("button[data-preview]:visible");
+      await expect(previews).toHaveCount(2);
+      for (const preview of await previews.all()) {
+        await preview.focus();
+        await expect(preview).toBeFocused();
+        const bounds = await preview.boundingBox();
+        if (!bounds) throw new Error("Missing gallery preview bounds");
+        expect(bounds.width).toBeGreaterThanOrEqual(44);
+        expect(bounds.height).toBeGreaterThanOrEqual(44);
+        expect(bounds.x).toBeGreaterThanOrEqual(0);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+
+        const side = await preview.getAttribute("data-side");
+        const x =
+          side === "left"
+            ? Math.floor(bounds.x)
+            : Math.ceil(bounds.x + bounds.width) - 1;
+        await preview.evaluate((element: HTMLElement) => element.blur());
+        const unfocused = await page.screenshot({ animations: "disabled" });
+        await preview.focus();
+        await expect(preview).toHaveCSS("outline-width", "2px");
+        const focused = await page.screenshot({ animations: "disabled" });
+        const visiblePixels = await page.evaluate(
+          async ({ before, after, x, top, bottom, side }) => {
+            const decode = async (base64: string) => {
+              const bytes = Uint8Array.from(atob(base64), (char) =>
+                char.charCodeAt(0),
+              );
+              return createImageBitmap(
+                new Blob([bytes], { type: "image/png" }),
+              );
+            };
+            const [unfocusedImage, focusedImage] = await Promise.all([
+              decode(before),
+              decode(after),
+            ]);
+            const canvas = document.createElement("canvas");
+            canvas.width = focusedImage.width;
+            canvas.height = focusedImage.height;
+            const context = canvas.getContext("2d");
+            if (!context) throw new Error("Canvas unavailable");
+            context.drawImage(unfocusedImage, 0, 0);
+            const oldPixels = context.getImageData(
+              0,
+              0,
+              canvas.width,
+              canvas.height,
+            ).data;
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(focusedImage, 0, 0);
+            const newPixels = context.getImageData(
+              0,
+              0,
+              canvas.width,
+              canvas.height,
+            ).data;
+            const scale = canvas.width / innerWidth;
+            let maxCount = 0;
+            for (let offset = 0; offset < 3; offset++) {
+              const column = Math.floor(
+                (x + (side === "left" ? offset : -offset)) * scale,
+              );
+              let count = 0;
+              for (
+                let y = Math.max(0, Math.ceil(top * scale));
+                y < Math.min(canvas.height, Math.floor(bottom * scale));
+                y++
+              ) {
+                const index = (y * canvas.width + column) * 4;
+                if (
+                  Math.abs(newPixels[index]! - 181) < 10 &&
+                  Math.abs(newPixels[index + 1]! - 231) < 10 &&
+                  Math.abs(newPixels[index + 2]! - 255) < 10 &&
+                  (Math.abs(newPixels[index]! - oldPixels[index]!) > 10 ||
+                    Math.abs(newPixels[index + 1]! - oldPixels[index + 1]!) >
+                      10 ||
+                    Math.abs(newPixels[index + 2]! - oldPixels[index + 2]!) >
+                      10)
+                ) {
+                  count++;
+                }
+              }
+              maxCount = Math.max(maxCount, count);
+            }
+            unfocusedImage.close();
+            focusedImage.close();
+            return maxCount;
+          },
+          {
+            before: unfocused.toString("base64"),
+            after: focused.toString("base64"),
+            x,
+            side,
+            top: bounds.y + 20,
+            bottom: bounds.y + bounds.height - 20,
+          },
+        );
+        expect(visiblePixels, `${width}px ${side} preview`).toBeGreaterThan(10);
+      }
+    }
+  });
 
   test("should use existing presentations for empty and single galleries", async ({
     page,
@@ -512,6 +649,47 @@ test.describe("Stacked gallery fixtures", () => {
       "aria-label",
       "Screen 3, item 3 of 3",
     );
+  });
+
+  test("should keep video play and retry controls usable at each target width", async ({
+    page,
+  }) => {
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/gallery-fixtures/video-first");
+      const play = gallery(page).getByRole("button", {
+        name: "Play Recording 1",
+        exact: true,
+      });
+      await play.focus();
+      await expect(play).toHaveCSS("outline-style", "solid");
+      await expect(play).toHaveCSS("outline-width", "2px");
+      const playBounds = await play.boundingBox();
+      if (!playBounds) throw new Error("Missing video play bounds");
+      expect(playBounds.width).toBeGreaterThanOrEqual(24);
+      expect(playBounds.height).toBeGreaterThanOrEqual(44);
+      expect(playBounds.x).toBeGreaterThanOrEqual(0);
+      expect(playBounds.x + playBounds.width).toBeLessThanOrEqual(width);
+
+      await page.goto("/gallery-fixtures/missing-video");
+      const figure = gallery(page);
+      await select(figure, 2);
+      const retry = figure.getByRole("button", { name: "Try again" });
+      await expect(retry).toBeVisible();
+      await page.keyboard.press("Tab");
+      await retry.focus();
+      await expect(retry).toHaveCSS("outline-style", "solid");
+      await expect(retry).toHaveCSS("outline-width", "2px");
+      const retryBounds = await retry.boundingBox();
+      if (!retryBounds) throw new Error("Missing video retry bounds");
+      expect(retryBounds.width).toBeGreaterThanOrEqual(24);
+      expect(retryBounds.height).toBeGreaterThanOrEqual(44);
+      expect(retryBounds.x).toBeGreaterThanOrEqual(0);
+      expect(retryBounds.x + retryBounds.width).toBeLessThanOrEqual(width);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    }
   });
 
   test("should replace a broken poster without treating it as a video error", async ({
