@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/api-contracts",
+  "description": "Validate external input and deliberately select public fields.",
+  "requires": []
+}

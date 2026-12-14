@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/database",
+  "description": "Protect stored invariants and verify changes against existing data.",
+  "requires": []
+}

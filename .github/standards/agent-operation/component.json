@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/agent-operation",
+  "description": "Protect concurrent work and keep agent actions within authorised scope.",
+  "requires": []
+}

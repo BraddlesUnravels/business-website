@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/async-and-reliability",
+  "description": "Keep operations consistent under timeouts, cancellation and partial failure.",
+  "requires": []
+}

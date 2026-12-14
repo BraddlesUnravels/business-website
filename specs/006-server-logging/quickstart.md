@@ -1,8 +1,9 @@
 # Quickstart: Centralized Qwik Server Error Handling and HTTP Logging
 
-**Status**: Validation guide for the owner-approved implementation. Product
-implementation has not started in this task; release and deployment are not
-authorized.
+**Status**: Validation guide for the owner-approved implementation. The SSR
+and API implementation slices are in place; independent review, full
+integrated CI and Docker/container validation passed on the approved
+candidate. Release and deployment are not authorized.
 
 ## Prerequisites
 
@@ -15,6 +16,18 @@ authorized.
   change is part of this feature.
 
 ## Planned focused validation
+
+For a locally formatted built-Bun server, run:
+
+```sh
+bun run build.docker
+bun run serve:pretty
+```
+
+`serve:pretty` pipes application-owned stdout JSON through the development-only
+Pino Pretty CLI. The `bun run serve` invocation banner may remain on stderr;
+it is not part of the JSON stdout stream. Stop the server with the process
+interrupt normally.
 
 1. Run focused logger, error classification and request-context unit tests:
 
@@ -82,7 +95,6 @@ bun run ci
 
 This command removes `dist/`. Confirm output ownership before running it and
 do not run it concurrently with another build. Record actual results.
-Disposable probes already verified plugin discovery, request correlation,
-status preservation, Pino field formatting, sanitization and a production-
-only Bun install. See [research.md](research.md) for evidence and unverified
-boundaries. Final container and implementation-specific checks remain unrun.
+Disposable planning probes are recorded in [research.md](research.md).
+Implementation checks and their limitations are recorded in the work records;
+independent review, integrated CI and container validation remain pending.

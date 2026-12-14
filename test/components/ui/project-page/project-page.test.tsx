@@ -1,6 +1,6 @@
 import { createDOM } from "@builder.io/qwik/testing";
 import { renderToString } from "@builder.io/qwik/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ProjectPage } from "~/components/ui/project-page/project-page";
 import { ProjectRelatedLinks } from "~/components/ui/project-page/related-links";
 import { ProjectSection } from "~/components/ui/project-page/section";
@@ -10,6 +10,15 @@ import type {
   ProjectImage,
   ProjectSection as SectionData,
 } from "~/content/types";
+
+vi.mock("focus-trap", () => ({
+  createFocusTrap: () => ({
+    activate: () => undefined,
+    deactivate: () => undefined,
+    pause: () => undefined,
+    unpause: () => undefined,
+  }),
+}));
 
 const leadImage: ProjectImage = {
   src: "/lead-1200.webp",

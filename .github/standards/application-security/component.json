@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/application-security",
+  "description": "Enforce access at trusted boundaries and protect sensitive data.",
+  "requires": []
+}

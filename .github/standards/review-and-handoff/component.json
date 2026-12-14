@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/review-and-handoff",
+  "description": "Tie findings, verification and handoff to the change actually reviewed.",
+  "requires": []
+}

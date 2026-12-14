@@ -20,7 +20,7 @@ export default extendConfig(baseConfig, () => {
     plugins: [
       // SSG is disabled until a verified canonical domain is configured.
       // Enabling SSG without a real origin embeds placeholder hostnames.
-      bunServerAdapter(),
+      bunServerAdapter({ ssg: null }),
       precompressAssets(),
     ],
   };

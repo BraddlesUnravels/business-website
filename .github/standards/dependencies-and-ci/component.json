@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/dependencies-and-ci",
+  "description": "Keep builds reproducible and constrain workflow permissions.",
+  "requires": []
+}

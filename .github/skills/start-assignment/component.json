@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "skill/start-assignment",
+  "description": "Reads the assigned brief first and identifies relevant prior work by assignment, shared contract or interface.",
+  "requires": []
+}

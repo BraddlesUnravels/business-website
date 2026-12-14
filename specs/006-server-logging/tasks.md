@@ -23,8 +23,8 @@ slices; they do not add requirements.
 **Purpose**: Add the approved logger dependencies and configure SSR-only
 adapter behavior before feature implementation.
 
-- [ ] T001 [P] Add `pino@10.4.0` as a production dependency and `pino-pretty@13.2.0` as a development dependency in `package.json` and `bun.lock` using Bun 1.4.5.
-- [ ] T002 [P] Pass `ssg: null` to `bunServerAdapter({ ssg: null })` in `adapters/bun/vite.config.ts`, preserving the existing working-tree change, and verify the build does not prerender route HTML.
+- [x] T001 [P] Add `pino@10.4.0` as a production dependency and `pino-pretty@13.2.0` as a development dependency in `package.json` and `bun.lock` using Bun 1.4.5.
+- [x] T002 [P] Pass `ssg: null` to `bunServerAdapter({ ssg: null })` in `adapters/bun/vite.config.ts`, preserving the existing working-tree change, and verify the build does not prerender route HTML.
 
 ---
 
@@ -35,8 +35,8 @@ required by all user stories.
 
 **Checkpoint**: Complete setup and foundational tasks before user-story work.
 
-- [ ] T003 [P] Implement the server-only Pino facade and typed event constructors in `src/lib/server/logger.ts`, explicitly formatting string `level`, ISO `timestamp`, and `message`; add focused contract/privacy tests in `test/lib/server-logging.test.ts` against `specs/006-server-logging/contracts/log-record.schema.json`.
-- [ ] T004 [P] Implement immutable request-scoped `AsyncLocalStorage` context in `src/lib/server/request-context.ts` and concurrency tests in `test/lib/server-request-context.test.ts`; implement `RequestContext.requestId` and `RequestContext.startedAt` as defined in `specs/006-server-logging/data-model.md#requestcontext`.
+- [x] T003 [P] Implement the server-only Pino facade and typed event constructors in `src/lib/server/logger.ts`, explicitly formatting string `level`, ISO `timestamp`, and `message`; add focused contract/privacy tests in `test/lib/server-logging.test.ts` against `specs/006-server-logging/contracts/log-record.schema.json`.
+- [x] T004 [P] Implement immutable request-scoped `AsyncLocalStorage` context in `src/lib/server/request-context.ts` and concurrency tests in `test/lib/server-request-context.test.ts`; implement `RequestContext.requestId` and `RequestContext.startedAt` as defined in `specs/006-server-logging/data-model.md#requestcontext`.
 
 ---
 
@@ -55,9 +55,9 @@ application-owned logs or the generic response.
 
 ### Implementation
 
-- [ ] T005 [US1] Implement the shared finite error classifier and response policy in `src/lib/server/error-handler.ts`, with unit cases in `test/lib/server-error-handler.test.ts` for built-in `Error` categories, unknown subclasses, non-Error throws, safe codes, and omission of messages/stacks.
-- [ ] T006 [US1] Implement the standard file-based `onRequest` middleware in `src/routes/plugin.ts`, wrapping `await event.next()`; preserve `AbortMessage` and intentional `ServerError`, handle unexpected errors once, and use the generic 500 path only before response commitment. Add middleware contract tests in `test/routes/server-plugin.test.ts`.
-- [ ] T007 [US1] Add a disposable Qwik runtime error fixture under `test/fixtures/server-logging/` and an execution harness in `scripts/check-server-logging-errors.ts` to verify controlled loader/action/SSR failures, safe responses, one error event, intentional `ServerError` preservation, and documented framework/post-commit limitations without shipping probe routes in production.
+- [x] T005 [US1] Implement the shared finite error classifier and response policy in `src/lib/server/error-handler.ts`, with unit cases in `test/lib/server-error-handler.test.ts` for built-in `Error` categories, unknown subclasses, non-Error throws, safe codes, and omission of messages/stacks.
+- [x] T006 [US1] Implement the standard file-based `onRequest` middleware in `src/routes/plugin.ts`, wrapping `await event.next()`; preserve `AbortMessage` and intentional `ServerError`, handle unexpected errors once, and use the generic 500 path only before response commitment. Add middleware contract tests in `test/routes/server-plugin.test.ts`.
+- [x] T007 [US1] Add a disposable Qwik runtime error fixture under `test/fixtures/server-logging/` and an execution harness in `scripts/check-server-logging-errors.ts` to verify controlled loader/action/SSR failures, safe responses, one error event, intentional `ServerError` preservation, and documented framework/post-commit limitations without shipping probe routes in production.
 
 **Checkpoint**: The Qwik plugin and shared policy handle observable errors
 without changing public Qwik control flow or expanding framework coupling.
@@ -78,8 +78,8 @@ remain untouched.
 
 ### Implementation
 
-- [ ] T008 [P] [US2] Wrap the complete ordered fetch flow in `src/entry.bun.ts` with one request boundary using `src/lib/server/request-context.ts` and `src/lib/server/error-handler.ts`; record actual returned status and response-ready duration once, including early media/static returns, without reading or buffering bodies or logging raw paths.
-- [ ] T009 [P] [US2] Add a built-Bun HTTP integration harness in `scripts/check-server-logging-http.ts` with assertions in `test/routes/http-logging.test.ts` for page 200, not-found 404, health GET/HEAD, static/precompressed and media/range responses, controlled failures, status/severity accuracy, response-ready timing, secret-canary absence and concurrent ID correlation.
+- [x] T008 [P] [US2] Wrap the complete ordered fetch flow in `src/entry.bun.ts` with one request boundary using `src/lib/server/request-context.ts` and `src/lib/server/error-handler.ts`; record actual returned status and response-ready duration once, including early media/static returns, without reading or buffering bodies or logging raw paths.
+- [x] T009 [P] [US2] Add a built-Bun HTTP integration harness in `scripts/check-server-logging-http.ts` with assertions in `test/routes/http-logging.test.ts` for page 200, not-found 404, health GET/HEAD, static/precompressed and media/range responses, controlled failures, status/severity accuracy, response-ready timing, secret-canary absence and concurrent ID correlation.
 
 **Checkpoint**: The outer boundary covers all existing response branches
 without changing response, cache, compression, range or streaming behavior.
@@ -99,8 +99,8 @@ data or client state.
 
 ### Implementation
 
-- [ ] T010 [P] [US3] Mark `DEMO_ACCESS_LINK_UNCONFIGURED` in the request's Qwik `sharedMap` before the existing `fail(503, …)` in `src/routes/projects/[slug]/index.tsx`; have `src/routes/plugin.ts` emit the allowlisted `action.failure` event after downstream processing, without logging or throwing in the action.
-- [ ] T011 [P] [US3] Extend `playwright/theme-demo-unconfigured.case.ts` to assert the preserved 503 UX, exactly one correlated diagnostic event, and absence of the diagnostic code from the action response and client state.
+- [x] T010 [P] [US3] Mark `DEMO_ACCESS_LINK_UNCONFIGURED` in the request's Qwik `sharedMap` before the existing `fail(503, …)` in `src/routes/projects/[slug]/index.tsx`; have `src/routes/plugin.ts` emit the allowlisted `action.failure` event after downstream processing, without logging or throwing in the action.
+- [x] T011 [P] [US3] Extend `playwright/theme-demo-unconfigured.case.ts` to assert the preserved 503 UX, exactly one correlated diagnostic event, and absence of the diagnostic code from the action response and client state.
 
 **Checkpoint**: The expected action failure remains an action result, not an
 unexpected exception.
@@ -120,9 +120,9 @@ dependencies run without Pino Pretty.
 
 ### Implementation
 
-- [ ] T012 [P] [US4] Replace application-owned startup, uncaught-exception and unhandled-rejection console diagnostics in `src/entry.bun.ts` with the shared logger; preserve Bun's non-zero fatal behavior and verify delivery in `scripts/check-server-process-logging.ts` and `test/lib/server-process-logging.test.ts`.
-- [ ] T013 [P] [US4] Add a built-Bun local formatting command to `package.json` that pipes `bun run serve` stdout through `pino-pretty --messageKey message`, and document its use and expected stderr/stdout behavior in `specs/006-server-logging/quickstart.md`.
-- [ ] T014 [US4] Verify the local formatting command preserves schema fields and levels, and verify a production-only install serves without `pino-pretty`, using `scripts/check-server-logging-output.ts`.
+- [x] T012 [P] [US4] Replace application-owned startup, uncaught-exception and unhandled-rejection console diagnostics in `src/entry.bun.ts` with the shared logger; preserve Bun's non-zero fatal behavior and verify delivery in `scripts/check-server-process-logging.ts` and `test/lib/server-process-logging.test.ts`.
+- [x] T013 [P] [US4] Add a built-Bun local formatting command to `package.json` that pipes `bun run serve` stdout through `pino-pretty --messageKey message`, and document its use and expected stderr/stdout behavior in `specs/006-server-logging/quickstart.md`.
+- [x] T014 [US4] Verify the local formatting command preserves schema fields and levels, and verify a production-only install serves without `pino-pretty`, using `scripts/check-server-logging-output.ts`.
 
 **Checkpoint**: Process diagnostics and local formatting use the same event
 contract; production Pino output remains raw JSON.
@@ -134,9 +134,15 @@ contract; production Pino output remains raw JSON.
 **Purpose**: Verify the approved feature end-to-end, including production
 packaging and independent review.
 
-- [ ] T015 Build the production-only image from `docker/Dockerfile` and verify application-owned stdout events are newline-delimited schema-valid JSON without a `pino-pretty` runtime dependency, using `scripts/check-server-logging-container.sh`.
-- [ ] T016 Obtain an independent review of the implementation against `specs/006-server-logging/spec.md` and `specs/006-server-logging/plan.md`; resolve findings and record the approved candidate in `.project/work-records/006-implementation-review.md`.
-- [ ] T017 Run the focused commands and full acceptance sequence in `specs/006-server-logging/quickstart.md` on the approved candidate, including `bun run test.unit`, `bun run test.e2e`, and `bun run ci`; record Docker availability and all skipped checks.
+- [x] T015 Build the production-only image from `docker/Dockerfile` and verify application-owned stdout events are newline-delimited schema-valid JSON without a `pino-pretty` runtime dependency, using `scripts/check-server-logging-container.sh`.
+- [x] T016 Obtain an independent review of the implementation against `specs/006-server-logging/spec.md` and `specs/006-server-logging/plan.md`; resolve findings and record the approved candidate in `.project/work-records/006-implementation-review.md`.
+- [x] T017 Run the focused commands and full acceptance sequence in `specs/006-server-logging/quickstart.md` on the approved candidate, including `bun run test.unit`, `bun run test.e2e`, and `bun run ci`; record Docker availability and all skipped checks.
+
+**T015 completed:** Docker/Colima was available at
+`unix:///Volumes/NetacSSD/colima/default/docker.sock`. The production image
+passed the `pino-pretty` absence check and the container stdout validator
+accepted 3 newline-delimited schema-valid application log records, including
+startup and HTTP events.
 
 ---
 
