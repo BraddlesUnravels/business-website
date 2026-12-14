@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:business-website:server-log-record",
+  "title": "Business website server log record",
+  "description": "Draft schema for one newline-delimited JSON record emitted to stdout. This is not an Azure table schema.",
+  "type": "object",
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "level": {
+      "enum": ["debug", "info", "warn", "error"]
+    },
+    "service": {
+      "const": "business-website"
+    },
+    "event": {
+      "enum": [
+        "server.started",
+        "http.request",
+        "server.error",
+        "action.failure",
+        "process.unhandled_rejection",
+        "process.uncaught_exception"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "description": "Static, safe text selected by event; never raw exception or request text."
+    },
+    "context": {
+      "type": "object"
+    }
+  },
+  "required": ["timestamp", "level", "service", "event", "message", "context"],
+  "oneOf": [
+    {
+      "properties": {
+        "event": { "const": "server.started" },
+        "level": { "const": "info" },
+        "message": { "const": "Server started" },
+        "context": {
+          "type": "object",
+          "properties": {
+            "port": { "type": "integer", "minimum": 1, "maximum": 65535 }
+          },
+          "required": ["port"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "event": { "const": "http.request" },
+        "message": { "const": "HTTP request handled" },
+        "context": {
+          "type": "object",
+          "properties": {
+            "request_id": { "type": "string", "format": "uuid" },
+            "method": { "type": "string", "pattern": "^[A-Z]{1,16}$" },
+            "route": {
+              "type": "string",
+              "description": "Trusted route template or coarse category; never a raw path or URL."
+            },
+            "outcome": { "enum": ["response_returned", "request_failed"] },
+            "status_code": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            },
+            "duration_ms": { "type": "number", "minimum": 0 }
+          },
+          "required": [
+            "request_id",
+            "method",
+            "route",
+            "outcome",
+            "duration_ms"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "context": {
+              "properties": {
+                "outcome": { "const": "response_returned" },
+                "status_code": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 599
+                }
+              },
+              "required": ["status_code"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "context": {
+              "properties": {
+                "outcome": { "const": "request_failed" }
+              },
+              "not": { "required": ["status_code"] }
+            }
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "context": {
+                "properties": {
+                  "outcome": { "const": "request_failed" }
+                },
+                "required": ["outcome"]
+              }
+            }
+          },
+          "then": { "properties": { "level": { "const": "error" } } },
+          "else": {
+            "if": {
+              "properties": {
+                "context": {
+                  "properties": {
+                    "status_code": { "minimum": 500 }
+                  },
+                  "required": ["status_code"]
+                }
+              }
+            },
+            "then": { "properties": { "level": { "const": "error" } } },
+            "else": { "properties": { "level": { "const": "info" } } }
+          }
+        }
+      ]
+    },
+    {
+      "properties": {
+        "event": { "const": "server.error" },
+        "level": { "const": "error" },
+        "message": { "const": "Server operation failed" },
+        "context": {
+          "type": "object",
+          "properties": {
+            "request_id": { "type": "string", "format": "uuid" },
+            "error_type": {
+              "enum": [
+                "Error",
+                "TypeError",
+                "RangeError",
+                "ReferenceError",
+                "SyntaxError",
+                "URIError",
+                "EvalError",
+                "UnknownError",
+                "NonError"
+              ]
+            },
+            "error_code": {
+              "enum": ["INTERNAL_ERROR", "UNKNOWN_ERROR"]
+            }
+          },
+          "required": ["error_type"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "event": { "const": "action.failure" },
+        "level": { "const": "error" },
+        "message": { "const": "Demo action unavailable" },
+        "context": {
+          "type": "object",
+          "properties": {
+            "request_id": { "type": "string", "format": "uuid" },
+            "diagnostic_code": {
+              "enum": ["DEMO_ACCESS_LINK_UNCONFIGURED"]
+            }
+          },
+          "required": ["request_id", "diagnostic_code"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "event": { "const": "process.unhandled_rejection" },
+        "level": { "const": "error" },
+        "message": { "const": "Unhandled rejection" },
+        "context": {
+          "type": "object",
+          "properties": {
+            "request_id": { "type": "string", "format": "uuid" },
+            "error_type": {
+              "enum": [
+                "Error",
+                "TypeError",
+                "RangeError",
+                "ReferenceError",
+                "SyntaxError",
+                "URIError",
+                "EvalError",
+                "UnknownError",
+                "NonError"
+              ]
+            },
+            "error_code": {
+              "enum": ["INTERNAL_ERROR", "UNKNOWN_ERROR"]
+            }
+          },
+          "required": ["error_type"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "event": { "const": "process.uncaught_exception" },
+        "level": { "const": "error" },
+        "message": { "const": "Uncaught exception" },
+        "context": {
+          "type": "object",
+          "properties": {
+            "request_id": { "type": "string", "format": "uuid" },
+            "error_type": {
+              "enum": [
+                "Error",
+                "TypeError",
+                "RangeError",
+                "ReferenceError",
+                "SyntaxError",
+                "URIError",
+                "EvalError",
+                "UnknownError",
+                "NonError"
+              ]
+            },
+            "error_code": {
+              "enum": ["INTERNAL_ERROR", "UNKNOWN_ERROR"]
+            }
+          },
+          "required": ["error_type"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

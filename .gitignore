@@ -4,10 +4,13 @@ node_modules
 # Build
 dist
 server
+!src/lib/server/
+!src/lib/server/*.ts
 tmp
 build
 tsc-out
 inspiration
+.project
 
 # Caches and logs
 .cache
@@ -36,6 +39,7 @@ test-results
 
 # Tmp Files
 FILE-BY-FILE-CHANGES.md
+
 *.tmp
 *.temp
 *.bak

@@ -32,8 +32,18 @@ test.describe("Stacked gallery fixtures", () => {
       exact: true,
     });
     await expect(preview).toBeFocused();
-    await page.keyboard.press("Enter");
+    await preview.press("Enter");
     await expect(figure.getByRole("group")).toBeFocused();
+    await expect(figure.getByRole("group")).toHaveAttribute(
+      "aria-label",
+      "Screen 2, item 2 of 3",
+    );
+    await expect(
+      figure.getByRole("button", {
+        name: "Show item 1 of 3, image: Screen 1",
+        exact: true,
+      }),
+    ).toBeVisible();
     await page.keyboard.press("Shift+Tab");
     await expect(
       figure.getByRole("button", {
@@ -41,10 +51,6 @@ test.describe("Stacked gallery fixtures", () => {
         exact: true,
       }),
     ).toBeFocused();
-    await expect(figure.getByRole("group")).toHaveAttribute(
-      "aria-label",
-      "Screen 2, item 2 of 3",
-    );
   });
 
   test("should support tapping a narrow preview and no-script sequential media", async ({

@@ -28,7 +28,7 @@ export const useProject = routeLoader$(async ({ params, status }) => {
 
 // Builds the demo link (with access code) on the server only, then redirects.
 export const useDemoAccessRedirect = routeAction$(
-  (_, { env, fail, params, redirect }) => {
+  (_, { env, fail, params, redirect, sharedMap }) => {
     if (params.slug !== DEMO_ACCESS_SLUG) {
       return fail(404, { message: "No live demo is available for this page." });
     }
@@ -38,7 +38,7 @@ export const useDemoAccessRedirect = routeAction$(
     );
 
     if (!link) {
-      console.error("Demo access link is not configured.");
+      sharedMap.set("DEMO_ACCESS_LINK_UNCONFIGURED", true);
       return fail(503, {
         message:
           "The live demo is unavailable right now. Please try again later.",

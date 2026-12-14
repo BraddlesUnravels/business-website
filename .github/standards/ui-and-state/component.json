@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/ui-and-state",
+  "description": "Give state a clear owner and make interactions usable by keyboard.",
+  "requires": []
+}

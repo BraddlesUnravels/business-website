@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/review-iteration",
+  "description": "Resolve review findings independently and escalate persistent issues to the developer.",
+  "requires": []
+}

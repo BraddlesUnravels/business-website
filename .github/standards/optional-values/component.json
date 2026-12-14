@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/optional-values",
+  "description": "Prefer undefined internally and preserve meaningful absence at boundaries.",
+  "requires": []
+}

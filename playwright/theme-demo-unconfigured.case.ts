@@ -17,11 +17,19 @@ import { isolationCommand } from "./theme-demo-unconfigured-isolation";
 
 const port = 4178;
 const origin = `http://127.0.0.1:${port}`;
+const diagnosticCode = "DEMO_ACCESS_LINK_UNCONFIGURED";
+const unavailableMessage =
+  "The live demo is unavailable right now. Please try again later.";
+const rawRequestData: string[] = [];
 let server: ChildProcess | undefined;
 let serverClosed: Promise<void> | undefined;
 let isolated: string | undefined;
 let nextRequest = 0;
 let blockedRedirects = 0;
+const logRecords: Record<string, unknown>[] = [];
+const logRecordListeners = new Set<() => void>();
+let stdoutRemainder = "";
+let stdoutParseError: Error | undefined;
 const pending = new Map<
   number,
   {
@@ -39,6 +47,110 @@ type TransportResponse = {
 };
 
 const isolation = isolationCommand();
+
+function recordContext(
+  record: Record<string, unknown>,
+): Record<string, unknown> {
+  const context = record.context;
+  return typeof context === "object" && context !== null
+    ? (context as Record<string, unknown>)
+    : {};
+}
+
+function captureProductionStdout(chunk: Buffer) {
+  stdoutRemainder += chunk.toString("utf8");
+  let newline = stdoutRemainder.indexOf("\n");
+  while (newline !== -1) {
+    const line = stdoutRemainder.slice(0, newline);
+    stdoutRemainder = stdoutRemainder.slice(newline + 1);
+    if (line.length > 0) {
+      try {
+        const parsed: unknown = JSON.parse(line);
+        if (
+          typeof parsed !== "object" ||
+          parsed === null ||
+          Array.isArray(parsed)
+        ) {
+          throw new Error("Production stdout record is not a JSON object");
+        }
+        logRecords.push(parsed as Record<string, unknown>);
+      } catch (error) {
+        stdoutParseError =
+          error instanceof Error
+            ? error
+            : new Error("Invalid production stdout JSON");
+      }
+    }
+    for (const listener of logRecordListeners) listener();
+    newline = stdoutRemainder.indexOf("\n");
+  }
+}
+
+async function waitForActionDiagnostic(startIndex: number) {
+  const timeoutAt = Date.now() + 5_000;
+
+  while (Date.now() < timeoutAt) {
+    if (stdoutParseError) throw stdoutParseError;
+
+    const newRecords = logRecords.slice(startIndex);
+    const actionRecords = newRecords.filter(
+      (record) =>
+        record.event === "action.failure" &&
+        recordContext(record).diagnostic_code === diagnosticCode,
+    );
+    if (actionRecords.length > 1) {
+      throw new Error("More than one demo action diagnostic was emitted");
+    }
+
+    const actionRecord = actionRecords[0];
+    if (actionRecord) {
+      const requestId = recordContext(actionRecord).request_id;
+      const matchingOutcomes = newRecords.filter(
+        (record) =>
+          record.event === "http.request" &&
+          recordContext(record).request_id === requestId &&
+          recordContext(record).status_code === 503,
+      );
+      if (matchingOutcomes.length > 1) {
+        throw new Error("More than one 503 HTTP outcome matched the action");
+      }
+      if (matchingOutcomes.length === 1) {
+        return { actionRecord, httpRecord: matchingOutcomes[0] };
+      }
+    }
+
+    await new Promise<void>((resolve) => {
+      const listener = () => {
+        logRecordListeners.delete(listener);
+        clearTimeout(timeout);
+        resolve();
+      };
+      const timeout = setTimeout(listener, Math.max(1, timeoutAt - Date.now()));
+      logRecordListeners.add(listener);
+    });
+  }
+
+  throw new Error("Timed out waiting for the correlated demo action logs");
+}
+
+function assertLogPrivacy() {
+  expect(stdoutParseError).toBeUndefined();
+  const serializedLogs = JSON.stringify(logRecords);
+  expect(serializedLogs).not.toContain("test-code");
+  expect(serializedLogs).not.toContain("demo.example.test");
+  for (const rawValue of rawRequestData) {
+    expect(serializedLogs).not.toContain(rawValue);
+  }
+
+  const diagnosticRecords = logRecords.filter((record) =>
+    JSON.stringify(record).includes(diagnosticCode),
+  );
+  expect(diagnosticRecords.length).toBeGreaterThan(0);
+  for (const record of diagnosticRecords) {
+    expect(record.event).toBe("action.failure");
+    expect(recordContext(record).diagnostic_code).toBe(diagnosticCode);
+  }
+}
 
 async function assertSandboxDeniesConnections() {
   const probe = createServer((socket) => socket.destroy());
@@ -171,8 +283,9 @@ test.beforeAll(async () => {
   server = spawn(isolation.executable, [...isolation.args, "bun", transport], {
     cwd: isolated,
     env,
-    stdio: ["ignore", "ignore", "ignore", "ipc"],
+    stdio: ["ignore", "pipe", "ignore", "ipc"],
   });
+  server.stdout?.on("data", captureProductionStdout);
   serverClosed = new Promise<void>((resolve) => {
     server?.once("close", () => resolve());
   });
@@ -239,6 +352,10 @@ test.afterAll(async () => {
   }
   // Only this run's mkdtemp allocation is removed, and only after server exit.
   if (isolated) rmSync(isolated, { recursive: true, force: true });
+  if (stdoutRemainder.length > 0) {
+    throw new Error("Production stdout ended with an incomplete JSON line");
+  }
+  assertLogPrivacy();
 });
 
 test.beforeEach(async ({ context }) => {
@@ -249,6 +366,11 @@ test.beforeEach(async ({ context }) => {
       if (!server?.connected) throw new Error("Isolated transport unavailable");
       const request = route.request();
       const body = request.postDataBuffer();
+      rawRequestData.push(url.href);
+      rawRequestData.push(JSON.stringify(request.headers()));
+      if (body && body.length >= 4) {
+        rawRequestData.push(body.toString("utf8"));
+      }
       const id = ++nextRequest;
       const response = await new Promise<TransportResponse>(
         (resolve, reject) => {
@@ -295,6 +417,7 @@ for (const activation of ["keyboard", "touch"] as const) {
 
     test("shows the existing unavailable dialog on 503", async ({ page }) => {
       await page.goto("/projects/access-control-demo");
+      const firstNewLog = logRecords.length;
       const response = page.waitForResponse(
         (result) =>
           new URL(result.url()).searchParams.has("qaction") &&
@@ -306,12 +429,62 @@ for (const activation of ["keyboard", "touch"] as const) {
         await button.focus();
         await page.keyboard.press("Enter");
       }
-      expect((await response).status()).toBe(503);
+      const actionResponse = await response;
+      expect(actionResponse.status()).toBe(503);
+      const actionHtml = await actionResponse.text();
+      expect(actionHtml).toContain(unavailableMessage);
+      expect(actionHtml).not.toContain(diagnosticCode);
+
+      const { actionRecord, httpRecord } =
+        await waitForActionDiagnostic(firstNewLog);
+      const actionContext = recordContext(actionRecord);
+      const httpContext = recordContext(httpRecord);
+      expect(actionRecord.event).toBe("action.failure");
+      expect(actionRecord.level).toBe("error");
+      expect(actionContext.diagnostic_code).toBe(diagnosticCode);
+      expect(typeof actionContext.request_id).toBe("string");
+      expect(actionContext.request_id).toBeTruthy();
+      expect(httpRecord.event).toBe("http.request");
+      expect(httpRecord.level).toBe("error");
+      expect(httpContext.status_code).toBe(503);
+      expect(httpContext.request_id).toBe(actionContext.request_id);
+      expect(
+        logRecords
+          .slice(firstNewLog)
+          .filter(
+            (record) =>
+              record.event === "action.failure" &&
+              recordContext(record).request_id === actionContext.request_id,
+          ),
+      ).toHaveLength(1);
+      expect(
+        logRecords
+          .slice(firstNewLog)
+          .filter(
+            (record) =>
+              record.event === "action.failure" &&
+              recordContext(record).diagnostic_code === diagnosticCode,
+          ),
+      ).toHaveLength(1);
+      expect(
+        logRecords
+          .slice(firstNewLog)
+          .filter(
+            (record) =>
+              record.event === "http.request" &&
+              recordContext(record).request_id === actionContext.request_id &&
+              recordContext(record).status_code === 503,
+          ),
+      ).toHaveLength(1);
+      assertLogPrivacy();
+
       const dialog = page.getByRole("alertdialog");
       await expect(dialog).toBeVisible();
-      await expect(dialog).toContainText(
-        "The live demo is unavailable right now. Please try again later.",
+      await expect(dialog).toContainText(unavailableMessage);
+      expect(await page.locator("body").innerText()).not.toContain(
+        diagnosticCode,
       );
+      expect(await page.content()).not.toContain(diagnosticCode);
       const close = dialog.getByRole("button", { name: "Close" });
       if (activation === "touch") await close.tap();
       else await close.press("Enter");

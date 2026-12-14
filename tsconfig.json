@@ -21,6 +21,13 @@
       "~/*": ["./src/*"]
     }
   },
-  "include": ["src", "test", "playwright", "./*.d.ts", "./*.config.ts"],
-  "exclude": ["scripts/**"]
+  "include": [
+    "src",
+    "test",
+    "playwright",
+    "scripts",
+    "./*.d.ts",
+    "./*.config.ts"
+  ],
+  "exclude": []
 }

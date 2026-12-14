@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/readability",
+  "description": "Keep the main flow visible and extract code by responsibility.",
+  "requires": []
+}

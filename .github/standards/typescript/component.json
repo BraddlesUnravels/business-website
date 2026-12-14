@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "standard/typescript",
+  "description": "Make contracts explicit and keep local types easy to understand.",
+  "requires": []
+}
